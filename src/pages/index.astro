@@ -1,174 +1,89 @@
 ---
-import path from "path";
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-import { parseCurriculum, buildCurriculumIndex } from "../../scripts/lib/parser";
-
-import fs from "fs";
-const contentDir = path.resolve("content");
-const curriculumPath = path.join(contentDir, "curriculum.md");
-const currContent = fs.readFileSync(curriculumPath, "utf8");
-const chapters = parseCurriculum(currContent);
-
-// Read all chapter contents
-const chapterContents: Record<string, string | null> = {};
-for (const chapter of chapters) {
-  const filePath = path.join(contentDir, chapter.file);
-  try {
-    chapterContents[chapter.file] = fs.readFileSync(filePath, "utf8");
-  } catch {
-    chapterContents[chapter.file] = null;
-  }
-}
-
-// Prepare chapter entries with exist status and description
-const chapterEntries = buildCurriculumIndex(chapters, chapterContents);
 ---
 
-<BaseLayout title="Curriculum Index" description="Colloquial Cantonese course reader and living curriculum roadmap.">
-  <div class="index-header">
-    <span class="index-subtitle">廣東話 Course Reader</span>
-    <h1 class="index-title">Curriculum Index</h1>
-    <p class="index-desc">
-      A spiraled and integrated Cantonese learning curriculum. Select a chapter below to start reading.
-    </p>
-  </div>
-
-  <div class="chapters-list">
-    {chapterEntries.map((chapter) => (
-      <div class:list={["cantonese-example-card", "chapter-card", { "is-missing": !chapter.exists }]} data-chapter-card={chapter.id}>
-        <div class="chapter-card-header">
-          <div class="chapter-badge-group">
-            <span class="chapter-badge">Chapter {chapter.chapter}</span>
-          </div>
-          {!chapter.exists && (
-            <span class="coming-soon-badge">Coming Soon</span>
-          )}
+<BaseLayout
+  title="Stories"
+  description="229 graded spoken Hong Kong Cantonese stories ordered for smooth daily comprehension."
+>
+  <section class="daily-grid" aria-label="Today's study focus">
+    <article class="card daily-card" id="today-story-card">
+      <div>
+        <div class="daily-eyebrow">Today&apos;s Story</div>
+        <div id="today-story-body">
+          <p class="muted" style="margin-top: 0.4rem;">Loading stories...</p>
         </div>
-        
-        {chapter.exists ? (
-          <h3 class="chapter-title">
-            <a href={`/cantonese/chapter/${chapter.id}/`} class="chapter-link">
-              {chapter.title}
-            </a>
-          </h3>
-        ) : (
-          <h3 class="chapter-title is-muted">
-            {chapter.title}
-          </h3>
-        )}
-        
-        <p class="chapter-desc">
-          {chapter.description || "No description available."}
-        </p>
       </div>
-    ))}
-  </div>
+      <div id="today-story-actions"></div>
+    </article>
 
-  <style>
-    .index-header {
-      margin-bottom: 2rem;
-    }
-    .index-subtitle {
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-color);
-    }
-    .index-title {
-      margin-top: 0.2rem;
-      margin-bottom: 0.5rem;
-    }
-    .index-desc {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-      font-style: italic;
-      margin-bottom: 0;
-    }
-    .chapters-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .chapter-card {
-      border-left-color: var(--accent-color);
-      opacity: 1;
-      padding: 0.8rem 1rem;
-      margin-bottom: 0;
-    }
-    .chapter-card.is-missing {
-      border-left-color: var(--border-color);
-      opacity: 0.6;
-    }
-    .chapter-card.is-unlocked {
-      border-left-color: var(--secondary-color);
-    }
-    .chapter-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.2rem;
-    }
-    .chapter-badge-group {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .chapter-badge {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-    .coming-soon-badge {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      background: var(--border-color);
-      padding: 0.1rem 0.4rem;
-      border-radius: 3px;
-    }
-    .chapter-title {
-      margin: 0 0 0.4rem 0;
-    }
-    .chapter-title.is-muted {
-      color: var(--text-muted);
-    }
-    .chapter-link {
-      color: var(--text-color);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.15s ease;
-    }
-    .chapter-link:hover {
-      border-color: var(--text-color);
-    }
-    .chapter-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.45;
-    }
-  </style>
+    <article class="card daily-card vocab-card" id="today-vocab-card">
+      <div>
+        <div class="daily-eyebrow">Daily Vocabulary (Core Top 1,000)</div>
+        <div id="today-vocab-body">
+          <p class="muted" style="margin-top: 0.4rem;">Loading vocabulary...</p>
+        </div>
+      </div>
+      <div id="today-vocab-actions"></div>
+    </article>
+  </section>
 
-  <script>
-    import { getUnlockedChapters } from "../client/sys/storage";
+  <section aria-labelledby="library-heading">
+    <div
+      style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.65rem;"
+    >
+      <h1 id="library-heading" style="margin-bottom: 0;">Story Library</h1>
+      <span id="library-count" class="muted" style="font-size: 0.88rem;">
+        229 graded stories
+      </span>
+    </div>
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const unlocked = getUnlockedChapters();
-      
-      const cards = document.querySelectorAll('[data-chapter-card]');
-      cards.forEach(card => {
-        const chId = card.getAttribute('data-chapter-card');
-        if (chId && unlocked.includes(chId)) {
-          card.classList.add('is-unlocked');
-        }
-      });
-    });
-  </script>
+    <div class="card filter-panel">
+      <div
+        class="chip-row"
+        id="level-filter-row"
+        role="group"
+        aria-label="Filter by difficulty level"
+      >
+        <button type="button" class="chip active" data-level="all">
+          All Levels
+        </button>
+        <button type="button" class="chip" data-level="1">Lv 1</button>
+        <button type="button" class="chip" data-level="2">Lv 2</button>
+        <button type="button" class="chip" data-level="3">Lv 3</button>
+        <button type="button" class="chip" data-level="4">Lv 4</button>
+        <button type="button" class="chip" data-level="5">Lv 5</button>
+        <button type="button" class="chip" data-level="6">Lv 6</button>
+        <button type="button" class="chip" data-level="7">Lv 7</button>
+      </div>
+
+      <div class="search-row">
+        <label for="story-search-input" class="sr-only">Search stories</label>
+        <input
+          id="story-search-input"
+          type="search"
+          class="text-input"
+          placeholder="Search Cantonese title, English title, or ID..."
+        />
+        <label class="toggle-label">
+          <input type="checkbox" id="filter-adult-only" />
+          Teen/Adult
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="filter-verified-only" />
+          Verified English
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="filter-hide-completed" />
+          Hide Completed
+        </label>
+      </div>
+    </div>
+
+    <div id="story-library-grid" class="story-grid">
+      <p class="muted">Loading story library...</p>
+    </div>
+  </section>
+
+  <script src="../client/home-ui.ts"></script>
 </BaseLayout>

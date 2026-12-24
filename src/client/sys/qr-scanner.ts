@@ -39,7 +39,7 @@ export function startScanner(
         );
       };
     })
-    .catch((err) => {
+    .catch((err: unknown) => {
       console.error("Webcam access error:", err);
       onStatus("Camera access denied or unavailable.");
       stopScanner(video, videoWrapper);

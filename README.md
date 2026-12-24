@@ -1,81 +1,65 @@
-# Colloquial Cantonese Course
+# 廣東話 Cantonese Stories & Vocabulary
 
-A comprehensive manual and course designed to take learners from zero to
-confident conversational fluency in everyday Cantonese.
+A static, free-to-host Hong Kong Cantonese learning web app built on
+linguist-vetted graded stories and native human narration.
 
----
+## Curriculum & Learning Loop
 
-## 1. Vision & Goals
+- **229 Graded Stories (Levels 1–7)**: Imported from
+  [Ham Baang Laang (冚唪唥粵文)](https://hambaanglaang.hk) via the cleaned
+  [ChinVocab HBL package](https://chinvocab.com/hbl), ordered in greedy _i+1_
+  sequence so each story introduces the fewest unseen words.
+- **Native Hong Kong Human Audio**: 6,727 volume-normalized per-sentence MP3
+  recordings served from the companion static repository
+  [`ehlesmes/cantonese-audio`](https://github.com/ehlesmes/cantonese-audio) on
+  GitHub Pages (`$0` hosting).
+- **Story-Unlocked Core Top-1,000 SRS**: Completing a story unlocks its unseen
+  Core Top-1,000 spoken Cantonese words into a calm, capped SM-2 spaced
+  repetition queue (default **25 cards/session**, configurable 5–100, with a
+  "Keep Going (+15)" option).
+- **Listening-First Scaffolding**: Toggle **Blind Listen Mode**, **Jyutping**
+  ruby annotations, **English** translations, **Standard Written Chinese**
+  (when available), playback speed (`0.75×`, `1×`, `1.25×`), and single-line
+  looping.
+- **Offline-First & Device Sync**: Progress is saved in `localStorage` with
+  JSON backup export/import and peer-to-peer QR/WebRTC or offline-code sync.
 
-- **Zero to Conversational**: No prior knowledge required. Focuses on daily
-  colloquial Cantonese (spoken forms) rather than formal written Chinese.
-- **Agile Curriculum**: Topics cover eating out, slang, split-verbs, particles,
-  and modern workplace/tech terms.
-- **Interactive Course Reader**: A static Astro-powered web application that
-  turns plain content files into an interactive learning portal (complete with
-  hover vocabulary definitions, translation toggles, and revealable exercises
-  that expand to show the correct answer and explanation).
+## Architecture (Functional Core, Imperative Shell)
 
----
+- `src/utils/` & `scripts/lib/`: Pure, deterministic logic with **100% unit
+  test coverage** (`srs.ts`, `readiness.ts`, `audio-sequence.ts`,
+  `vocab-filter.ts`, `state-modifiers.ts`, `sync.ts`, `webrtc.ts`,
+  `hbl-transform.ts`, `hbl-vocab.ts`).
+- `src/client/sys/`: Thin side-effect wrappers (`storage.ts`,
+  `audio-player.ts`, `dom.ts`, `qr-scanner.ts`) with **100% mocked test
+  coverage**.
+- `src/pages/` & `src/client/`: Thin Astro static pages and client UI
+  controllers (`index.astro`, `story/[id].astro`, `vocab.astro`,
+  `settings.astro`).
 
-## 2. Project Structure
+## Development Commands
 
+```bash
+npm ci
+npm run dev                  # Start local Astro dev server
+npm run test -- --coverage   # Run Vitest unit suite (100% coverage required)
+npm run typecheck            # Run tsc --noEmit && astro check (0 hints)
+npm run lint                 # Run ESLint
+npm run build                # Typecheck + version + portability + static build
+npm run test:e2e             # Run Playwright end-to-end tests
+npm run deploy               # Build and publish dist/ to gh-pages
 ```
-cantonese/
-├── content/              # Raw Cantonese chapters, dictionary, and curriculum
-├── scripts/              # Validation, registry, and vocabulary tracking scripts
-├── src/                  # Astro web application source (components, pages, styles)
-├── README.md             # Project overview (this file)
-├── eslint.config.js      # Linting configuration
-└── package.json          # Dependency definition and script wrappers
+
+To refresh the generated story and vocabulary JSON from ChinVocab:
+
+```bash
+npm run import:hbl
 ```
 
----
+## Licensing & Attribution
 
-### Development & Operations
-
-- **Start local server**: `npm run dev` (Runs Astro development server at
-  `http://localhost:4321`)
-- **Build static export**: `npm run build` (Compiles the static application into
-  `dist/`)
-- **Preview build locally**: `npm run preview` (Serves the production build
-  locally)
-- **Deploy to GitHub Pages**: `npm run deploy` (Compiles the static website and
-  publishes the `dist/` folder, including `.nojekyll`, to the remote `gh-pages`
-  branch)
-
-### TTS Generation & Audio Assets
-
-We pre-generate high-quality neural Cantonese audio using Microsoft Azure's
-premium voice `zh-HK-HiuMaanNeural` at build time.
-
-- **Generate all missing TTS audio**: `npm run tts:generate` (Requires local
-  `.env` with `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` set)
-- **Generate with limits**:
-  - Limit total API synthesis calls: `node scripts/generate-tts.js --limit 50`
-  - Limit to the first $N$ chapters: `node scripts/generate-tts.js --chapters 5`
-- **Skip TTS generation during build/deploy**: Set `SKIP_TTS=true` environment
-  variable, e.g.:
-  ```bash
-  SKIP_TTS=true npm run build
-  SKIP_TTS=true npm run deploy
-  ```
-
-### Content & Database Management
-
-- **Validate Chapters**: `npm run validate` (Verifies chapter formatting,
-  annotations, and schema portability)
-- **Register Vocab**: `npm run vocab:register -- --json '...'` (Registers new
-  vocabulary in database)
-- **Verify Vocab**: `npm run vocab:verify -- content/XX-chapter.md` (Checks if
-  chapter words are in the database)
-- **Track Vocab**: `npm run track` (Compiles vocabulary database changes)
-
-### Testing Suite
-
-- **Unit & Integration Tests**: `npm run test` (Executes the Vitest unit test
-  suite)
-- **E2E Visual Regression Tests**: `npx playwright test` (Runs Playwright visual
-  assertion tests against baseline snapshots)
-- **Update Visual Baseline**: `npx playwright test --update-snapshots` (Updates
-  reference screenshots when layout changes are verified and intended)
+Story texts, glosses, and native audio recordings are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by
+[Ham Baang Laang (冚唪唥粵文)](https://hambaanglaang.hk) and
+[ChinVocab](https://chinvocab.com/hbl). Every story page displays its
+per-story creator attribution and link to the original HBL publication.

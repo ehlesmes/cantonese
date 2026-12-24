@@ -82,7 +82,9 @@ function applyStyle(element: HTMLElement | SVGElement, v: unknown) {
 function applyDataset(element: HTMLElement | SVGElement, v: unknown) {
   if (typeof v !== "object" || v === null) return;
   const htmlEl = element as HTMLElement;
-  for (const [dataKey, dataVal] of Object.entries(v)) {
+  for (const [dataKey, dataVal] of Object.entries(
+    v as Record<string, unknown>,
+  )) {
     if (dataVal !== undefined && dataVal !== null) {
       htmlEl.dataset[dataKey] = String(dataVal);
     }

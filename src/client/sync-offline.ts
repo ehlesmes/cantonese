@@ -1,5 +1,6 @@
+import type { AppState } from "../types/index.js";
 import { serializeState, deserializeState } from "../utils/sync.js";
-import { getLocalState, type LocalState } from "./sys/storage.js";
+import { getAppState } from "./sys/storage.js";
 
 export function initOfflineFallback({
   exportStringInput,
@@ -14,20 +15,18 @@ export function initOfflineFallback({
   importStringTextarea: HTMLTextAreaElement;
   importSubmitBtn: HTMLButtonElement;
   syncOfflineError: HTMLElement;
-  onImportState: (state: LocalState) => void;
+  onImportState: (state: AppState) => void;
 }) {
-  // Generate code on demand
   exportStringInput.addEventListener("focus", async () => {
     if (!exportStringInput.value) {
-      const localState = getLocalState();
+      const localState = getAppState();
       exportStringInput.value = await serializeState(localState);
     }
   });
 
-  // Copy to Clipboard (Offline Fallback)
   copyBtn.addEventListener("click", async () => {
     if (!exportStringInput.value) {
-      const localState = getLocalState();
+      const localState = getAppState();
       exportStringInput.value = await serializeState(localState);
     }
     exportStringInput.select();
@@ -43,10 +42,9 @@ export function initOfflineFallback({
           copyBtn.style.backgroundColor = "";
         }, 2000);
       })
-      .catch((err) => console.error("Failed to copy:", err));
+      .catch((err: unknown) => console.error("Failed to copy:", err));
   });
 
-  // Offline Import Manual Paste Submit
   importSubmitBtn.addEventListener("click", async () => {
     syncOfflineError.style.display = "none";
     const val = importStringTextarea.value.trim();

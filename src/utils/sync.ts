@@ -1,17 +1,60 @@
-import type { SrsStateMap, CompactSyncPayload } from "../types";
-import type { LocalState } from "../client/sys/storage.js";
+import {
+  DEFAULT_USER_SETTINGS,
+  type AppState,
+  type CompactSyncPayload,
+  type SrsCard,
+  type SrsCardMap,
+  type UserSettings,
+} from "../types/index.js";
 
-// Shorthand mapper keys to keep URL/QR payloads compact
-const SHORT_KEYS = {
-  chapters: "c" as const,
-  srs: "s" as const,
-  vocab: "v" as const,
-  timestamp: "t" as const,
-};
+export function createEmptyAppState(nowMs: number = 0): AppState {
+  return {
+    completedStories: [],
+    srs: {},
+    savedWords: [],
+    skippedWords: [],
+    settings: { ...DEFAULT_USER_SETTINGS },
+    updatedAt: nowMs,
+  };
+}
 
-/**
- * Fallback to encode a Uint8Array to a URL-safe Base64 string (no padding).
- */
+function readBoolSetting(
+  obj: Record<string, unknown>,
+  key: keyof UserSettings,
+): boolean {
+  return typeof obj[key] === "boolean"
+    ? obj[key]
+    : (DEFAULT_USER_SETTINGS[key] as boolean);
+}
+
+export function sanitizeSettings(raw: unknown): UserSettings {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { ...DEFAULT_USER_SETTINGS };
+  }
+  const obj = raw as Record<string, unknown>;
+  const dailyRaw = Number(obj["dailySessionSize"]);
+  const dailySessionSize =
+    Number.isFinite(dailyRaw) && dailyRaw >= 5 && dailyRaw <= 100
+      ? Math.round(dailyRaw)
+      : DEFAULT_USER_SETTINGS.dailySessionSize;
+
+  const rateRaw = Number(obj["playbackRate"]);
+  const playbackRate =
+    rateRaw === 0.75 || rateRaw === 1 || rateRaw === 1.25
+      ? rateRaw
+      : DEFAULT_USER_SETTINGS.playbackRate;
+
+  return {
+    dailySessionSize,
+    showJyutping: readBoolSetting(obj, "showJyutping"),
+    showEnglish: readBoolSetting(obj, "showEnglish"),
+    blindListen: readBoolSetting(obj, "blindListen"),
+    showSwc: readBoolSetting(obj, "showSwc"),
+    playbackRate,
+    unlockAllVocab: readBoolSetting(obj, "unlockAllVocab"),
+  };
+}
+
 export function bytesToBase64Url(bytes: Uint8Array): string {
   let binary = "";
   for (let i = 0; i < bytes.length; i++) {
@@ -20,9 +63,6 @@ export function bytesToBase64Url(bytes: Uint8Array): string {
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
 
-/**
- * Fallback to decode a URL-safe Base64 string into a Uint8Array.
- */
 export function base64UrlToBytes(str: string): Uint8Array {
   let cleanStr = str.replace(/-/g, "+").replace(/_/g, "/");
   while (cleanStr.length % 4) {
@@ -36,20 +76,6 @@ export function base64UrlToBytes(str: string): Uint8Array {
   return bytes;
 }
 
-interface ExtendedUint8Array extends Uint8Array {
-  toBase64?(options?: { alphabet?: string; omitPadding?: boolean }): string;
-}
-
-interface ExtendedUint8ArrayConstructor {
-  fromBase64?(
-    str: string,
-    options?: { alphabet?: string; lastChunkHandling?: string },
-  ): Uint8Array;
-}
-
-/**
- * Compresses raw text using CompressionStream (deflate).
- */
 async function compressData(jsonStr: string): Promise<Uint8Array> {
   const bytes = new TextEncoder().encode(jsonStr);
   if (typeof CompressionStream !== "undefined") {
@@ -59,253 +85,193 @@ async function compressData(jsonStr: string): Promise<Uint8Array> {
         controller.close();
       },
     });
-    const compressedStream = stream.pipeThrough(
+    const compressed = stream.pipeThrough(
       new CompressionStream("deflate") as unknown as TransformStream<
         Uint8Array,
         Uint8Array
       >,
     );
-    const buffer = await new Response(compressedStream).arrayBuffer();
+    const buffer = await new Response(compressed).arrayBuffer();
     return new Uint8Array(buffer);
   }
-  throw new Error("CompressionStream is not supported by this browser");
+  return bytes;
 }
 
-/**
- * Decompresses bytes using DecompressionStream (deflate).
- */
 async function decompressData(bytes: Uint8Array): Promise<string> {
   if (typeof DecompressionStream !== "undefined") {
-    const stream = new ReadableStream<Uint8Array>({
-      start(controller) {
-        controller.enqueue(bytes);
-        controller.close();
-      },
-    });
-    const decompressedStream = stream.pipeThrough(
-      new DecompressionStream("deflate") as unknown as TransformStream<
-        Uint8Array,
-        Uint8Array
-      >,
-    );
-    const buffer = await new Response(decompressedStream).arrayBuffer();
-    return new TextDecoder().decode(buffer);
-  }
-  throw new Error("DecompressionStream is not supported by this browser");
-}
-
-function compactSrsMap(
-  srsMap: SrsStateMap | undefined,
-): Record<string, number> {
-  const compacted: Record<string, number> = {};
-  const keys = Object.keys(srsMap || {});
-  for (let i = 0; i < keys.length; i++) {
-    const id = keys[i]!;
-    const item = srsMap![id];
-    if (typeof item?.level === "number") {
-      compacted[id] = item.level;
-    }
-  }
-  return compacted;
-}
-
-function decodeBase64UrlBytes(cleanStr: string): Uint8Array {
-  const uint8Const = Uint8Array as unknown as ExtendedUint8ArrayConstructor;
-  if (typeof uint8Const.fromBase64 === "function") {
     try {
-      return uint8Const.fromBase64(cleanStr, {
-        alphabet: "base64url",
-        lastChunkHandling: "loose",
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(bytes);
+          controller.close();
+        },
       });
+      const decompressed = stream.pipeThrough(
+        new DecompressionStream("deflate") as unknown as TransformStream<
+          Uint8Array,
+          Uint8Array
+        >,
+      );
+      const buffer = await new Response(decompressed).arrayBuffer();
+      return new TextDecoder("utf-8", { fatal: true }).decode(buffer);
     } catch {
-      // Fallback
+      // Fallback to raw UTF-8
     }
   }
-  return base64UrlToBytes(cleanStr);
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
-/**
- * Compacts and serializes progress state into a URL-safe Base64 string (Gzipped)
- */
-export async function serializeState(
-  state: LocalState,
-  timestamp: number = Date.now(),
-): Promise<string> {
-  const compacted: CompactSyncPayload = {
-    [SHORT_KEYS.chapters]: state.chapters,
-    [SHORT_KEYS.srs]: compactSrsMap(state.srs),
-    [SHORT_KEYS.vocab]: compactSrsMap(state.vocab),
-    [SHORT_KEYS.timestamp]: timestamp,
+function packSrsMap(
+  srs: SrsCardMap,
+): Record<string, [number, number, number, number, number, number]> {
+  const out: Record<string, [number, number, number, number, number, number]> =
+    {};
+  for (const [id, c] of Object.entries(srs)) {
+    out[id] = [
+      c.interval,
+      Math.round(c.ease * 100),
+      c.reps,
+      c.lapses,
+      c.due,
+      c.lastReviewed,
+    ];
+  }
+  return out;
+}
+
+function unpackSrsTuple(val: unknown): SrsCard | null {
+  if (!Array.isArray(val) || val.length < 6) return null;
+  return {
+    interval: Number(val[0]) || 0,
+    ease: Math.round(Number(val[1]) || 250) / 100,
+    reps: Number(val[2]) || 0,
+    lapses: Number(val[3]) || 0,
+    due: Number(val[4]) || 0,
+    lastReviewed: Number(val[5]) || 0,
   };
-
-  const jsonStr = JSON.stringify(compacted);
-  let bytes: Uint8Array;
-  try {
-    bytes = await compressData(jsonStr);
-  } catch {
-    bytes = new TextEncoder().encode(jsonStr);
-  }
-
-  const extBytes = bytes as ExtendedUint8Array;
-  if (typeof extBytes.toBase64 === "function") {
-    try {
-      return extBytes.toBase64({ alphabet: "base64url", omitPadding: true });
-    } catch {
-      // Fallback
-    }
-  }
-
-  return bytesToBase64Url(bytes);
 }
 
-/**
- * Deserializes and validates a progress string back into a standard state object (handles Gzipped/raw formats)
- */
-export async function decompressPayload(
-  decodedBytes: Uint8Array,
+function unpackSrsMap(raw: unknown): SrsCardMap {
+  const out: SrsCardMap = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+
+  for (const [id, val] of Object.entries(raw as Record<string, unknown>)) {
+    const card = unpackSrsTuple(val);
+    if (card) out[id] = card;
+  }
+  return out;
+}
+
+function filterStringArray(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  return (raw as unknown[]).filter(
+    (item): item is string => typeof item === "string",
+  );
+}
+
+export async function serializeState(
+  state: AppState,
+  timestamp: number = state.updatedAt,
 ): Promise<string> {
-  try {
-    return await decompressData(decodedBytes);
-  } catch {
-    try {
-      return new TextDecoder("utf-8", { fatal: true }).decode(decodedBytes);
-    } catch {
-      throw new Error("Decompression and decoding failed");
-    }
-  }
-}
-
-export function parseSrsMap(
-  rawData: unknown,
-  skipLegacyId: boolean = false,
-): SrsStateMap {
-  const result: SrsStateMap = {};
-  if (rawData && typeof rawData === "object" && !Array.isArray(rawData)) {
-    for (const [id, val] of Object.entries(
-      rawData as Record<string, unknown>,
-    )) {
-      if (skipLegacyId && id.startsWith("ch")) continue;
-
-      if (typeof val === "number") {
-        result[id] = { level: val };
-      } else if (Array.isArray(val) && val.length >= 1) {
-        result[id] = {
-          level: Number(val[0] ?? 1),
-        };
-      }
-    }
-  }
-  return result;
+  const payload: CompactSyncPayload = {
+    v: 2,
+    cs: state.completedStories,
+    sr: packSrsMap(state.srs),
+    sw: state.savedWords,
+    sk: state.skippedWords,
+    st: state.settings,
+    t: timestamp,
+  };
+  const bytes = await compressData(JSON.stringify(payload));
+  return bytesToBase64Url(bytes);
 }
 
 export async function deserializeState(
   serializedStr: string,
-): Promise<LocalState | null> {
+): Promise<AppState | null> {
   if (typeof serializedStr !== "string" || !serializedStr.trim()) {
     return null;
   }
-
   try {
-    const cleanStr = serializedStr
+    const clean = serializedStr
       .trim()
       .replace(/ /g, "+")
       .replace(/\+/g, "-")
       .replace(/\//g, "_");
+    const bytes = base64UrlToBytes(clean);
+    const jsonStr = await decompressData(bytes);
+    const parsed = JSON.parse(jsonStr) as unknown;
 
-    const decodedBytes = decodeBase64UrlBytes(cleanStr);
-    const rawStr = await decompressPayload(decodedBytes);
-    const compacted = JSON.parse(rawStr) as unknown;
-
-    if (
-      !compacted ||
-      typeof compacted !== "object" ||
-      Array.isArray(compacted)
-    ) {
-      throw new Error("Invalid payload structure");
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return null;
     }
+    const obj = parsed as Record<string, unknown>;
+    if (obj["v"] !== 2) return null;
 
-    const payload = compacted as Record<string, unknown>;
-    const rawChapters = payload[SHORT_KEYS.chapters] || [];
-
-    const chapters = Array.isArray(rawChapters)
-      ? (rawChapters as unknown[]).filter(
-          (c): c is string => typeof c === "string",
-        )
-      : [];
-
+    const hasSettings = obj["st"] !== undefined;
     return {
-      chapters,
-      srs: parseSrsMap(payload[SHORT_KEYS.srs], true),
-      vocab: parseSrsMap(payload[SHORT_KEYS.vocab], false),
-      timestamp:
-        typeof payload[SHORT_KEYS.timestamp] === "number"
-          ? (payload[SHORT_KEYS.timestamp] as number)
-          : 0,
+      completedStories: filterStringArray(obj["cs"]),
+      srs: unpackSrsMap(obj["sr"]),
+      savedWords: filterStringArray(obj["sw"]),
+      skippedWords: filterStringArray(obj["sk"]),
+      settings: hasSettings
+        ? sanitizeSettings(obj["st"])
+        : { ...DEFAULT_USER_SETTINGS },
+      updatedAt: hasSettings && typeof obj["t"] === "number" ? obj["t"] : 0,
     };
-  } catch (err) {
-    console.error("Deserialize error:", err);
+  } catch {
     return null;
   }
 }
 
-/**
- * Smart-merges imported state with the current local state
- */
-export function mergeStates(
-  local: LocalState,
-  imported: LocalState,
-): LocalState {
-  const merged: LocalState = {
-    chapters: [],
-    srs: {},
-    vocab: {},
-  };
-
-  // Merge unlocked chapters (Union), filtering legacy numeric progress
-  const allChapters = [...local.chapters, ...imported.chapters].filter(
-    (c) => typeof c === "string",
-  );
-
-  merged.chapters = [...new Set(allChapters)].sort();
-
-  // Merge helper for key-value stores (latest timestamp wins)
-  const mergeStore = (
-    localStore: SrsStateMap,
-    importedStore: SrsStateMap,
-  ): SrsStateMap => {
-    const mergedStore: SrsStateMap = {};
-    const allKeys = new Set([
-      ...Object.keys(localStore || {}),
-      ...Object.keys(importedStore || {}),
-    ]);
-
-    for (const id of allKeys) {
-      const localItem = localStore?.[id];
-      const importedItem = importedStore?.[id];
-
-      if (localItem && importedItem) {
-        // Both exist: since we don't have timestamps anymore, keep the highest level
-        mergedStore[id] = {
-          level: Math.max(localItem.level, importedItem.level),
-        };
-      } else {
-        // Only one exists: keep it
-        const item = importedItem || localItem;
-        mergedStore[id] = item!;
-      }
-    }
-    return mergedStore;
-  };
-
-  merged.srs = mergeStore(local.srs, imported.srs);
-  merged.vocab = mergeStore(local.vocab, imported.vocab);
-
-  return merged;
+function pickNewerCard(a: SrsCard, b: SrsCard): SrsCard {
+  if (b.lastReviewed > a.lastReviewed) return b;
+  if (a.lastReviewed > b.lastReviewed) return a;
+  return b.reps >= a.reps ? b : a;
 }
 
-/**
- * Extracts WebRTC token from a URL if possible, otherwise returns the raw string.
- */
+export function mergeStates(local: AppState, imported: AppState): AppState {
+  const completedStories = [
+    ...new Set([...local.completedStories, ...imported.completedStories]),
+  ].sort();
+
+  const skippedWords = [
+    ...new Set([...local.skippedWords, ...imported.skippedWords]),
+  ].sort();
+  const skippedSet = new Set(skippedWords);
+
+  const savedWords = [...new Set([...local.savedWords, ...imported.savedWords])]
+    .filter((w) => !skippedSet.has(w))
+    .sort();
+
+  const srs: SrsCardMap = {};
+  const allIds = new Set([
+    ...Object.keys(local.srs),
+    ...Object.keys(imported.srs),
+  ]);
+  for (const id of allIds) {
+    const a = local.srs[id];
+    const b = imported.srs[id];
+    if (a && b) {
+      srs[id] = pickNewerCard(a, b);
+    } else {
+      srs[id] = (a ?? b)!;
+    }
+  }
+
+  return {
+    completedStories,
+    srs,
+    savedWords,
+    skippedWords,
+    settings:
+      imported.updatedAt > local.updatedAt
+        ? { ...imported.settings }
+        : { ...local.settings },
+    updatedAt: Math.max(local.updatedAt, imported.updatedAt),
+  };
+}
+
 export function extractRTCToken(tokenRaw: string): string {
   try {
     const url = new URL(tokenRaw);
@@ -316,25 +282,28 @@ export function extractRTCToken(tokenRaw: string): string {
 }
 
 export interface MergeMetrics {
-  chapters: { local: number; merged: number };
-  phrases: { local: number; merged: number };
-  vocab: { local: number; merged: number };
+  stories: { local: number; merged: number };
+  srs: { local: number; merged: number };
+  savedWords: { local: number; merged: number };
 }
 
-/**
- * Calculates local vs merged progress metrics for confirmation UI display.
- */
 export function calculateMergeMetrics(
-  local: LocalState,
-  imported: LocalState,
+  local: AppState,
+  imported: AppState,
 ): MergeMetrics {
   const merged = mergeStates(local, imported);
-  const countKeys = (obj: Record<string, unknown> | null | undefined) =>
-    Object.keys(obj || {}).length;
-
   return {
-    chapters: { local: local.chapters.length, merged: merged.chapters.length },
-    phrases: { local: countKeys(local.srs), merged: countKeys(merged.srs) },
-    vocab: { local: countKeys(local.vocab), merged: countKeys(merged.vocab) },
+    stories: {
+      local: local.completedStories.length,
+      merged: merged.completedStories.length,
+    },
+    srs: {
+      local: Object.keys(local.srs).length,
+      merged: Object.keys(merged.srs).length,
+    },
+    savedWords: {
+      local: local.savedWords.length,
+      merged: merged.savedWords.length,
+    },
   };
 }

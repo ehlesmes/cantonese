@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+import type { AppState, SDPCoordinates } from "../types/index.js";
 import {
   mergeStates,
   serializeState,
@@ -6,12 +7,7 @@ import {
   extractRTCToken,
   calculateMergeMetrics,
 } from "../utils/sync.js";
-import {
-  getLocalState,
-  saveLocalState,
-  type LocalState,
-} from "./sys/storage.js";
-import type { SDPCoordinates } from "../types/index.js";
+import { getAppState, saveAppState } from "./sys/storage.js";
 import { unpackSDPData } from "../utils/webrtc.js";
 import {
   startWebRTC,
@@ -31,7 +27,6 @@ import {
 } from "./sys/dom.js";
 
 class SyncUIController {
-  // DOM Elements
   private overlay = getEl("sync-modal-overlay");
   private closeBtn = getEl("sync-modal-close");
   private tabShowBtn = getEl("tab-show-btn");
@@ -61,17 +56,17 @@ class SyncUIController {
   private importSubmitBtn = getButtonElement("sync-import-submit-btn");
   private syncOfflineError = getEl("sync-offline-error");
   private confirmView = getEl("sync-confirm-view");
-  private confirmChaptersLocal = getEl("confirm-chapters-local");
-  private confirmChaptersMerged = getEl("confirm-chapters-merged");
+  private confirmStoriesLocal = getEl("confirm-stories-local");
+  private confirmStoriesMerged = getEl("confirm-stories-merged");
   private confirmSrsLocal = getEl("confirm-srs-local");
   private confirmSrsMerged = getEl("confirm-srs-merged");
-  private confirmVocabLocal = getEl("confirm-vocab-local");
-  private confirmVocabMerged = getEl("confirm-vocab-merged");
+  private confirmSavedLocal = getEl("confirm-saved-local");
+  private confirmSavedMerged = getEl("confirm-saved-merged");
   private confirmYesBtn = getEl("sync-confirm-yes");
   private confirmNoBtn = getEl("sync-confirm-no");
   private confirmStatusText = getEl("confirm-status-text");
 
-  private currentImportState: LocalState | null = null;
+  private currentImportState: AppState | null = null;
 
   public init() {
     this.setupModalNavigation();
@@ -83,7 +78,9 @@ class SyncUIController {
   private setupModalNavigation() {
     window.addEventListener("click", (e) => {
       if (e.target instanceof Element) {
-        const triggerBtn = e.target.closest("#sync-trigger-btn");
+        const triggerBtn = e.target.closest(
+          "#sync-trigger-btn, [data-open-sync]",
+        );
         if (triggerBtn) {
           e.preventDefault();
           this.openModal();
@@ -95,7 +92,6 @@ class SyncUIController {
     this.overlay.addEventListener("click", (e) => {
       if (e.target === this.overlay) this.closeModal();
     });
-
     this.tabShowBtn.addEventListener("click", () => this.switchTab("show"));
     this.tabScanBtn.addEventListener("click", () => this.switchTab("scan"));
   }
@@ -104,7 +100,7 @@ class SyncUIController {
     this.overlay.classList.add("open");
     this.overlay.setAttribute("aria-hidden", "false");
     this.resetSync();
-    this.startWebRTCSync(true);
+    void this.startWebRTCSync(true);
   }
 
   private closeModal() {
@@ -118,38 +114,33 @@ class SyncUIController {
   private updateStatus(text: string, isError = false) {
     this.syncStatusText.textContent = text;
     this.syncStatusText.style.color = isError
-      ? "#ff3b30"
+      ? "#c0392b"
       : "var(--accent-color)";
   }
 
   private switchTab(tab: "show" | "scan") {
-    if (tab === "show") {
-      this.tabShowBtn.classList.add("active");
-      this.tabShowBtn.setAttribute("aria-selected", "true");
-      this.tabScanBtn.classList.remove("active");
-      this.tabScanBtn.setAttribute("aria-selected", "false");
-      this.tabShowContent.style.display = "flex";
-      this.tabScanContent.style.display = "none";
-      stopScanner(this.video, this.videoWrapper);
-    } else {
-      this.tabShowBtn.classList.remove("active");
-      this.tabShowBtn.setAttribute("aria-selected", "false");
-      this.tabScanBtn.classList.add("active");
-      this.tabScanBtn.setAttribute("aria-selected", "true");
-      this.tabShowContent.style.display = "none";
-      this.tabScanContent.style.display = "flex";
+    const isShow = tab === "show";
+    this.tabShowBtn.classList.toggle("active", isShow);
+    this.tabShowBtn.setAttribute("aria-selected", String(isShow));
+    this.tabScanBtn.classList.toggle("active", !isShow);
+    this.tabScanBtn.setAttribute("aria-selected", String(!isShow));
+    this.tabShowContent.style.display = isShow ? "flex" : "none";
+    this.tabScanContent.style.display = isShow ? "none" : "flex";
 
-      if (this.answerQrSection.style.display !== "flex") {
-        startScanner(
-          this.video,
-          this.videoWrapper,
-          this.hiddenCanvas,
-          (status: string) => {
-            this.scannerStatus.textContent = status;
-          },
-          (code) => this.handleScannedCode(code),
-        );
-      }
+    if (isShow) {
+      stopScanner(this.video, this.videoWrapper);
+    } else if (this.answerQrSection.style.display !== "flex") {
+      startScanner(
+        this.video,
+        this.videoWrapper,
+        this.hiddenCanvas,
+        (status: string) => {
+          this.scannerStatus.textContent = status;
+        },
+        (code) => {
+          void this.handleScannedCode(code);
+        },
+      );
     }
   }
 
@@ -158,9 +149,7 @@ class SyncUIController {
       getEl("sync-main-view").style.display = "none";
       this.syncOfflineView.style.display = "flex";
       stopScanner(this.video, this.videoWrapper);
-
-      const localState = getLocalState();
-      this.exportStringInput.value = await serializeState(localState);
+      this.exportStringInput.value = await serializeState(getAppState());
     });
 
     this.syncOfflineCloseBtn.addEventListener("click", () => {
@@ -175,12 +164,12 @@ class SyncUIController {
       importStringTextarea: this.importStringTextarea,
       importSubmitBtn: this.importSubmitBtn,
       syncOfflineError: this.syncOfflineError,
-      onImportState: (state: LocalState) => this.showConfirmView(state),
+      onImportState: (state: AppState) => this.showConfirmView(state),
     });
 
     this.syncResetBtn.addEventListener("click", () => {
       this.resetSync();
-      this.startWebRTCSync(true);
+      void this.startWebRTCSync(true);
     });
   }
 
@@ -189,15 +178,36 @@ class SyncUIController {
     this.updateStatus("Preparing WebRTC connection...");
     this.syncQrWrapper.style.display = "none";
     this.syncResetBtn.style.display = "none";
-
     this.scannerSection.style.display = "flex";
     this.answerQrSection.style.display = "none";
     this.scanInstructions.style.display = "block";
-
     this.syncOfflineError.style.display = "none";
-
     stopScanner(this.video, this.videoWrapper);
     this.switchTab("show");
+  }
+
+  private renderQrCanvas(
+    canvas: HTMLCanvasElement,
+    loadingEl: HTMLElement,
+    payload: string,
+    readyStatus: string,
+  ) {
+    canvas.style.display = "none";
+    loadingEl.style.display = "block";
+    QRCode.toCanvas(
+      canvas,
+      payload,
+      { width: 200, margin: 1, errorCorrectionLevel: "L" },
+      (err) => {
+        if (err) {
+          loadingEl.textContent = "Failed to generate QR";
+        } else {
+          loadingEl.style.display = "none";
+          canvas.style.display = "block";
+          this.updateStatus(readyStatus);
+        }
+      },
+    );
   }
 
   private getWebrtcCallbacks() {
@@ -205,51 +215,27 @@ class SyncUIController {
       onStatusUpdate: (text: string, err?: boolean) =>
         this.updateStatus(text, err),
       onQRReady: (url: string) => {
-        this.qrCanvas.style.display = "none";
-        this.qrLoadingText.style.display = "block";
-        this.qrLoadingText.textContent = "Generating QR code...";
         this.syncQrWrapper.style.display = "flex";
-
-        QRCode.toCanvas(
+        this.qrLoadingText.textContent = "Generating QR code...";
+        this.renderQrCanvas(
           this.qrCanvas,
+          this.qrLoadingText,
           url,
-          { width: 200, margin: 1, errorCorrectionLevel: "L" },
-          (err) => {
-            if (err) {
-              this.qrLoadingText.textContent = "Failed to generate QR";
-            } else {
-              this.qrLoadingText.style.display = "none";
-              this.qrCanvas.style.display = "block";
-              this.updateStatus("Waiting for connection...");
-            }
-          },
+          "Waiting for connection...",
         );
         this.syncResetBtn.style.display = "block";
       },
       onAnswerReady: (token: string) => {
-        this.answerQrCanvas.style.display = "none";
-        this.answerQrLoadingText.style.display = "block";
         this.answerQrLoadingText.textContent = "Generating Answer QR...";
         this.syncResetBtn.style.display = "block";
-
-        QRCode.toCanvas(
+        this.renderQrCanvas(
           this.answerQrCanvas,
+          this.answerQrLoadingText,
           token,
-          { width: 200, margin: 1, errorCorrectionLevel: "L" },
-          (err) => {
-            if (err) {
-              this.answerQrLoadingText.textContent = "Failed to generate QR";
-            } else {
-              this.answerQrLoadingText.style.display = "none";
-              this.answerQrCanvas.style.display = "block";
-              this.updateStatus(
-                "Answer generated. Scan it on your other device.",
-              );
-            }
-          },
+          "Answer generated. Scan it on your other device.",
         );
       },
-      onSyncDataReceived: (state: LocalState) => {
+      onSyncDataReceived: (state: AppState) => {
         this.closeModal();
         this.showConfirmView(state);
       },
@@ -273,7 +259,6 @@ class SyncUIController {
           this.scannerSection.style.display = "none";
           this.answerQrSection.style.display = "flex";
           this.scanInstructions.style.display = "none";
-
           await this.startWebRTCSync(false, data);
         } else if (data.t === "a" && localRole === "initiator") {
           stopScanner(this.video, this.videoWrapper);
@@ -289,21 +274,21 @@ class SyncUIController {
     }
   }
 
-  private showConfirmView(importedState: LocalState) {
+  private showConfirmView(importedState: AppState) {
     this.currentImportState = importedState;
     this.confirmStatusText.style.display = "none";
-    const localState = getLocalState();
-    const metrics = calculateMergeMetrics(localState, importedState);
+    const metrics = calculateMergeMetrics(getAppState(), importedState);
 
-    this.confirmChaptersLocal.textContent = String(metrics.chapters.local);
-    this.confirmChaptersMerged.textContent = String(metrics.chapters.merged);
-    this.confirmSrsLocal.textContent = String(metrics.phrases.local);
-    this.confirmSrsMerged.textContent = String(metrics.phrases.merged);
-    this.confirmVocabLocal.textContent = String(metrics.vocab.local);
-    this.confirmVocabMerged.textContent = String(metrics.vocab.merged);
+    this.confirmStoriesLocal.textContent = String(metrics.stories.local);
+    this.confirmStoriesMerged.textContent = String(metrics.stories.merged);
+    this.confirmSrsLocal.textContent = String(metrics.srs.local);
+    this.confirmSrsMerged.textContent = String(metrics.srs.merged);
+    this.confirmSavedLocal.textContent = String(metrics.savedWords.local);
+    this.confirmSavedMerged.textContent = String(metrics.savedWords.merged);
 
     this.confirmView.style.display = "flex";
     this.overlay.classList.add("open");
+    this.overlay.setAttribute("aria-hidden", "false");
   }
 
   private hideConfirmView() {
@@ -315,31 +300,26 @@ class SyncUIController {
 
   private setupConfirmScreen() {
     this.confirmNoBtn.addEventListener("click", () => this.hideConfirmView());
-
     this.confirmYesBtn.addEventListener("click", () => {
-      if (this.currentImportState) {
-        this.confirmStatusText.style.display = "none";
-        const localState = getLocalState();
-        const merged = mergeStates(localState, this.currentImportState);
+      if (!this.currentImportState) return;
+      this.confirmStatusText.style.display = "none";
+      const merged = mergeStates(getAppState(), this.currentImportState);
+      if (saveAppState(merged)) {
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete("rtc");
+        cleanUrl.searchParams.delete("import");
+        window.history.replaceState({}, document.title, cleanUrl.toString());
 
-        const success = saveLocalState(merged);
-        if (success) {
-          const cleanUrl = new URL(window.location.href);
-          cleanUrl.searchParams.delete("rtc");
-          cleanUrl.searchParams.delete("import");
-          window.history.replaceState({}, document.title, cleanUrl.toString());
-
-          this.confirmStatusText.textContent =
-            "Progress successfully merged! Reloading...";
-          this.confirmStatusText.style.color = "#34c759";
-          this.confirmStatusText.style.display = "block";
-          setTimeout(() => window.location.reload(), 1500);
-        } else {
-          this.confirmStatusText.textContent =
-            "Failed to write progress to local storage.";
-          this.confirmStatusText.style.color = "#ff3b30";
-          this.confirmStatusText.style.display = "block";
-        }
+        this.confirmStatusText.textContent =
+          "Progress successfully merged! Reloading...";
+        this.confirmStatusText.style.color = "var(--secondary-color)";
+        this.confirmStatusText.style.display = "block";
+        setTimeout(() => window.location.reload(), 1200);
+      } else {
+        this.confirmStatusText.textContent =
+          "Failed to write progress to local storage.";
+        this.confirmStatusText.style.color = "#c0392b";
+        this.confirmStatusText.style.display = "block";
       }
     });
   }
@@ -351,43 +331,42 @@ class SyncUIController {
       const cleanUrl = new URL(window.location.href);
       cleanUrl.searchParams.delete("rtc");
       window.history.replaceState({}, document.title, cleanUrl.toString());
-
-      (async () => {
-        try {
-          const data = unpackSDPData(rtcParam);
-          if (data && data.t === "o") {
-            this.overlay.classList.add("open");
-            this.overlay.setAttribute("aria-hidden", "false");
-            this.resetSync();
-
-            this.switchTab("scan");
-            this.scannerSection.style.display = "none";
-            this.answerQrSection.style.display = "flex";
-            this.scanInstructions.style.display = "none";
-
-            this.updateStatus("Scanned Offer URL. Generating Answer...");
-            await this.startWebRTCSync(false, data);
-          }
-        } catch (e) {
-          console.error("Failed to parse incoming RTC offer:", e);
-        }
-      })();
+      void this.handleIncomingRtcOffer(rtcParam);
     }
 
     const importParam = params.get("import");
     if (importParam) {
-      (async () => {
-        const state = await deserializeState(importParam);
-        if (state) {
-          setTimeout(() => {
-            this.showConfirmView(state);
-          }, 300);
-        } else {
-          const cleanUrl = new URL(window.location.href);
-          cleanUrl.searchParams.delete("import");
-          window.history.replaceState({}, document.title, cleanUrl.toString());
-        }
-      })();
+      void this.handleIncomingImportParam(importParam);
+    }
+  }
+
+  private async handleIncomingRtcOffer(rtcParam: string) {
+    try {
+      const data = unpackSDPData(rtcParam);
+      if (data && data.t === "o") {
+        this.overlay.classList.add("open");
+        this.overlay.setAttribute("aria-hidden", "false");
+        this.resetSync();
+        this.switchTab("scan");
+        this.scannerSection.style.display = "none";
+        this.answerQrSection.style.display = "flex";
+        this.scanInstructions.style.display = "none";
+        this.updateStatus("Scanned Offer URL. Generating Answer...");
+        await this.startWebRTCSync(false, data);
+      }
+    } catch (e) {
+      console.error("Failed to parse incoming RTC offer:", e);
+    }
+  }
+
+  private async handleIncomingImportParam(importParam: string) {
+    const state = await deserializeState(importParam);
+    if (state) {
+      setTimeout(() => this.showConfirmView(state), 200);
+    } else {
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("import");
+      window.history.replaceState({}, document.title, cleanUrl.toString());
     }
   }
 }
@@ -395,6 +374,9 @@ class SyncUIController {
 export function init() {
   new SyncUIController().init();
 }
-if (document.readyState === "loading")
+
+if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", init);
-else init();
+} else {
+  init();
+}

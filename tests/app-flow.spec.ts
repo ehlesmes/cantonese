@@ -1,0 +1,150 @@
+import { test, expect } from "./coverage-fixture.js";
+
+test.describe("Core Learning Flow E2E Tests", () => {
+  test.beforeEach(async ({ page }) => {
+    // Intercept external audio requests so E2E tests are fast and offline-safe
+    await page.route("https://ehlesmes.github.io/cantonese-audio/**", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "audio/mpeg",
+        body: Buffer.alloc(0),
+      }),
+    );
+
+    await page.goto("/cantonese/", { waitUntil: "networkidle" });
+    await page.evaluate(() => {
+      localStorage.clear();
+    });
+  });
+
+  test("filters stories on Home, reads and completes Story #1, and reviews unlocked vocab", async ({
+    page,
+  }) => {
+    await page.goto("/cantonese/");
+
+    // Today's Focus renders first recommended story
+    await expect(page.locator("#today-story-body")).toContainText("Level 1");
+    await expect(page.locator("#story-library-grid .story-card")).toHaveCount(
+      229,
+    );
+
+    // Level filter works
+    await page.locator('#level-filter-row button[data-level="1"]').click();
+    await expect(page.locator("#story-library-grid .story-card")).toHaveCount(
+      22,
+    );
+
+    // Navigate to Today's Story
+    await page.locator("#today-story-actions a").click();
+    await expect(page).toHaveURL(/\/cantonese\/story\/\d+\//);
+
+    // Wait for client script hydration on static story page
+    const reader = page.locator("#story-reader");
+    await expect(reader).toHaveAttribute("data-ready", "true");
+
+    // Scaffolding toggles update reader classes and persist
+    await page.locator("#toggle-blind-btn").click();
+    await expect(reader).toHaveClass(/blind-listen/);
+    const firstCard = page.locator(".sentence-card").first();
+    await firstCard.locator(".sentence-play-btn").click();
+    await expect(firstCard).not.toHaveClass(/peeked/);
+    await firstCard.locator(".sentence-body").click();
+    await expect(firstCard).toHaveClass(/peeked/);
+    await page.locator("#toggle-blind-btn").click();
+    await expect(reader).not.toHaveClass(/blind-listen/);
+
+    await page.locator("#toggle-jyutping-btn").click();
+    await expect(reader).toHaveClass(/hide-jyutping/);
+    await page.locator("#toggle-jyutping-btn").click();
+
+    // Tap a Cantonese word to open word inspector popover and save it
+    const firstWord = page.locator(".word-token").first();
+    await expect(firstWord).toBeVisible();
+    await firstWord.click();
+    const popover = page.locator("#word-popover");
+    await expect(popover).toHaveClass(/open/);
+    await page.locator("#popover-save-btn").click();
+    await expect(page.locator("#popover-save-btn")).toContainText("Saved");
+    await page.locator("#popover-close-btn").click();
+    await expect(popover).not.toHaveClass(/open/);
+
+    // Complete story to unlock its Core Top-1,000 vocabulary
+    const completeBtn = page.locator("#complete-story-btn");
+    await completeBtn.click();
+    await expect(page.locator("#story-done-badge")).toBeVisible();
+
+    // Go to Vocabulary & SRS page and review a card
+    await page.locator("#post-complete-vocab-link").click();
+    await expect(page).toHaveURL(/\/cantonese\/vocab\//);
+    await expect(page.locator("#review-stage")).toBeVisible();
+    await expect(page.locator("#review-word-zh")).not.toBeEmpty();
+
+    // Reveal answer and grade "Good"
+    await page.locator("#review-reveal-btn").click();
+    await expect(page.locator("#review-answer-panel")).toBeVisible();
+    await page.locator('button[data-rating="good"]').click();
+
+    // Verify Word Explorer tab works and renders Core Top 1,000 list
+    await page.locator("#tab-explorer-btn").click();
+    await expect(page.locator("#panel-explorer")).toBeVisible();
+    await expect(
+      page.locator("#explorer-list .vocab-row").first(),
+    ).toBeVisible();
+
+    // Verify state persisted to localStorage
+    const savedState = await page.evaluate(() => {
+      const raw = localStorage.getItem("cantonese_hbl_state_v2");
+      return raw
+        ? (JSON.parse(raw) as {
+            completedStories: string[];
+            srs: Record<string, unknown>;
+          })
+        : null;
+    });
+    expect(savedState).not.toBeNull();
+    expect(savedState?.completedStories.length).toBe(1);
+    expect(Object.keys(savedState?.srs ?? {}).length).toBe(1);
+  });
+
+  test("saving a word in Word Explorer refreshes Daily Review when switching back", async ({
+    page,
+  }) => {
+    await page.goto("/cantonese/vocab/");
+    await expect(page.locator("#review-empty")).toBeVisible();
+
+    await page.locator("#tab-explorer-btn").click();
+    const firstRow = page.locator("#explorer-list .vocab-row").first();
+    await expect(firstRow).toBeVisible();
+    await firstRow.getByRole("button", { name: "+ Save" }).click();
+
+    await page.locator("#tab-review-btn").click();
+    await expect(page.locator("#review-stage")).toBeVisible();
+    await expect(page.locator("#review-progress-label")).toContainText(
+      "Card 1 of 1",
+    );
+  });
+
+  test("persists daily session size and reader settings on Settings page", async ({
+    page,
+  }) => {
+    await page.goto("/cantonese/settings/");
+
+    await page.locator('[data-preset-size="40"]').click();
+    await expect(page.locator("#setting-session-size")).toHaveValue("40");
+    await page.locator("#setting-unlock-all").check();
+    await page.locator('[data-speed="0.75"]').click();
+
+    await page.reload();
+    await expect(page.locator("#setting-session-size")).toHaveValue("40");
+    await expect(page.locator("#setting-unlock-all")).toBeChecked();
+    await expect(page.locator('[data-speed="0.75"]')).toHaveClass(/active/);
+
+    // With unlockAllVocab enabled, Vocab review queue immediately has 40 cards
+    await page.goto("/cantonese/vocab/");
+    await expect(page.locator("#review-progress-label")).toContainText(
+      "Card 1 of 40",
+    );
+  });
+});
+
+export {};

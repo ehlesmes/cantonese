@@ -1,17 +1,17 @@
-import type { SDPCoordinates } from "../types/index.js";
+import type { AppState, SDPCoordinates } from "../types/index.js";
 import { packSDPData, parseSDP, rebuildSDP } from "../utils/webrtc.js";
 import { serializeState, deserializeState } from "../utils/sync.js";
-import { getLocalState, type LocalState } from "./sys/storage.js";
+import { getAppState } from "./sys/storage.js";
 
 let pc: RTCPeerConnection | null = null;
 let dc: RTCDataChannel | null = null;
-export let localRole: "initiator" | "receiver" | null = null; // 'initiator' or 'receiver'
+export let localRole: "initiator" | "receiver" | null = null;
 
 interface WebRTCCallbacks {
   onStatusUpdate: (msg: string, isError?: boolean) => void;
   onQRReady: (url: string) => void;
   onAnswerReady: (token: string) => void;
-  onSyncDataReceived: (state: LocalState) => void;
+  onSyncDataReceived: (state: AppState) => void;
 }
 
 export function cleanupWebRTC() {
@@ -41,7 +41,6 @@ export async function startWebRTC(
 
     pc.oniceconnectionstatechange = () => {
       if (!pc) return;
-      console.log(`ICE Connection State: ${pc.iceConnectionState}`);
       if (pc.iceConnectionState === "connected") {
         onStatusUpdate("Connected! Exchanging progress...");
       } else if (
@@ -62,9 +61,9 @@ export async function startWebRTC(
       onStatusUpdate("Gathering candidates...");
       await gatherCandidates();
 
-      if (pc.localDescription && pc.localDescription.sdp) {
+      if (pc.localDescription?.sdp) {
         const parsed = parseSDP(pc.localDescription.sdp);
-        parsed.t = "o"; // tag as offer
+        parsed.t = "o";
         const token = packSDPData(parsed);
 
         const syncUrl = new URL(window.location.href);
@@ -92,9 +91,9 @@ export async function startWebRTC(
       onStatusUpdate("Gathering candidates...");
       await gatherCandidates();
 
-      if (pc.localDescription && pc.localDescription.sdp) {
+      if (pc.localDescription?.sdp) {
         const parsed = parseSDP(pc.localDescription.sdp);
-        parsed.t = "a"; // tag as answer
+        parsed.t = "a";
         const token = packSDPData(parsed);
         onAnswerReady(token);
       }
@@ -138,17 +137,13 @@ function setupDataChannel(
   onSyncDataReceived: WebRTCCallbacks["onSyncDataReceived"],
 ) {
   channel.onopen = async () => {
-    console.log("WebRTC Data Channel open!");
     onStatusUpdate("Exchanging progress...");
-
-    // Fetch and send our local state
-    const localState = getLocalState();
+    const localState = getAppState();
     const serialized = await serializeState(localState);
     channel.send(serialized);
   };
 
   channel.onmessage = async (event: MessageEvent<string>) => {
-    console.log("WebRTC state received!");
     const remotePayload = event.data;
     try {
       const state = await deserializeState(remotePayload);
@@ -162,9 +157,5 @@ function setupDataChannel(
       console.error("Failed to parse remote progress:", e);
       onStatusUpdate("Sync failed to parse.", true);
     }
-  };
-
-  channel.onclose = () => {
-    console.log("Data channel closed");
   };
 }

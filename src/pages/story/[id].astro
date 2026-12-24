@@ -1,0 +1,311 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import storiesIndexRaw from "../../data/stories-index.json";
+import type { StoryDetail, StoryIndexItem } from "../../types/index.js";
+
+export function getStaticPaths() {
+  const stories = storiesIndexRaw as StoryIndexItem[];
+  return stories.map((item, idx) => ({
+    params: { id: item.id },
+    props: {
+      storyIndexItem: item,
+      prevStory: idx > 0 ? stories[idx - 1] : null,
+      nextStory: idx + 1 < stories.length ? stories[idx + 1] : null,
+    },
+  }));
+}
+
+const { storyIndexItem, prevStory, nextStory } = Astro.props;
+const detailPath = path.resolve(
+  `src/data/stories/${storyIndexItem.id}.json`,
+);
+const story = JSON.parse(fs.readFileSync(detailPath, "utf-8")) as StoryDetail;
+
+const clientMeta = {
+  id: story.id,
+  order: story.order,
+  level: story.level,
+  hasSwc: story.hasSwc,
+  top1000Ids: story.top1000Ids,
+  sentenceNums: story.sentences.map((s) => s.sent),
+  nextStoryId: nextStory ? nextStory.id : null,
+};
+---
+
+<BaseLayout
+  title={`${story.titleC} — ${story.titleE}`}
+  description={`Level ${story.level} Cantonese graded story: ${story.titleE}`}
+>
+  <div class="story-header">
+    <a href="/cantonese/" class="story-breadcrumb">&larr; All Stories</a>
+    <h1 class="story-title-c">{story.titleC}</h1>
+    <div class="story-title-e">{story.titleE}</div>
+    <div class="daily-meta-row">
+      <span class="badge badge-accent">Level {story.level}</span>
+      <span class="badge">Story #{story.order}</span>
+      <span class="badge">{story.sentences.length} sentences</span>
+      {story.adult && <span class="badge">Teen/Adult</span>}
+      {
+        !story.verifTransl && (
+          <span class="badge badge-warning">Auto-translated English</span>
+        )
+      }
+      <span id="story-done-badge" class="badge badge-success" style="display: none;">
+        ✓ Completed
+      </span>
+    </div>
+  </div>
+
+  <div class="audio-bar" role="region" aria-label="Story audio and reading controls">
+    <div class="audio-controls-row">
+      <div class="audio-btn-group">
+        <button
+          id="audio-play-btn"
+          type="button"
+          class="btn btn-primary btn-sm"
+          aria-label="Play or pause story audio"
+        >
+          ▶ Play
+        </button>
+        <button
+          id="audio-prev-btn"
+          type="button"
+          class="btn btn-sm"
+          aria-label="Previous sentence"
+        >
+          ⏮ Prev
+        </button>
+        <button
+          id="audio-next-btn"
+          type="button"
+          class="btn btn-sm"
+          aria-label="Next sentence"
+        >
+          Next ⏭
+        </button>
+        <span id="audio-counter" class="audio-counter">
+          1 / {story.sentences.length}
+        </span>
+      </div>
+
+      <div class="audio-btn-group">
+        <button
+          id="audio-loop-btn"
+          type="button"
+          class="chip"
+          aria-pressed="false"
+        >
+          Loop Line
+        </button>
+        <button
+          id="audio-speed-btn"
+          type="button"
+          class="chip"
+          aria-label="Cycle playback speed"
+        >
+          1×
+        </button>
+      </div>
+    </div>
+
+    <div class="scaffold-row" role="group" aria-label="Reading display options">
+      <button
+        id="toggle-blind-btn"
+        type="button"
+        class="chip"
+        aria-pressed="false"
+      >
+        Blind Listen
+      </button>
+      <button
+        id="toggle-jyutping-btn"
+        type="button"
+        class="chip active"
+        aria-pressed="true"
+      >
+        Jyutping
+      </button>
+      <button
+        id="toggle-english-btn"
+        type="button"
+        class="chip active"
+        aria-pressed="true"
+      >
+        English
+      </button>
+      {
+        story.hasSwc && (
+          <button
+            id="toggle-swc-btn"
+            type="button"
+            class="chip"
+            aria-pressed="false"
+          >
+            Written Chinese
+          </button>
+        )
+      }
+    </div>
+
+    <div id="audio-error-banner" class="audio-error-banner" role="alert"></div>
+  </div>
+
+  {
+    !story.verifTransl && (
+      <div class="auto-transl-banner">
+        Sentence translations for this story are machine-drafted and may be
+        rough. Tap any Cantonese word to inspect its verified Ham Baang Laang
+        gloss.
+      </div>
+    )
+  }
+
+  <section id="story-reader" class="story-reader" aria-label="Story text">
+    <div class="sentences-list">
+      {
+        story.sentences.map((sentence, idx) => (
+          <article
+            class="sentence-card"
+            data-sent-index={idx}
+            data-sent-num={sentence.sent}
+          >
+            <button
+              type="button"
+              class="sentence-play-btn"
+              data-play-index={idx}
+              aria-label={`Play sentence ${idx + 1}`}
+              title={`Play sentence ${idx + 1}`}
+            >
+              ▶
+            </button>
+            <div class="sentence-body">
+              <div class="sentence-canto">
+                {sentence.tokens.map((tok) =>
+                  tok.w ? (
+                    <button
+                      type="button"
+                      class="word-token"
+                      data-word-id={tok.w}
+                      data-word-jp={tok.jp}
+                      data-word-gloss={tok.e}
+                    >
+                      <ruby>
+                        {tok.c}
+                        <rt>{tok.jp}</rt>
+                      </ruby>
+                    </button>
+                  ) : (
+                    <span class="punct-token">{tok.c}</span>
+                  ),
+                )}
+              </div>
+              <div class="sentence-english">{sentence.e}</div>
+              {sentence.swc && (
+                <div class="sentence-swc">Written: {sentence.swc}</div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    id="completion-section"
+    class="card completion-card"
+    aria-labelledby="completion-heading"
+  >
+    <h2 id="completion-heading">Finish Story &amp; Unlock Vocabulary</h2>
+    <p id="completion-summary" class="muted" style="font-size: 0.9rem;">
+      Finishing this story unlocks its unseen Core Top-1,000 words into your
+      daily SRS queue. Uncheck any words you already know well.
+    </p>
+    <div id="unlock-words-container" class="unlock-list"></div>
+    <div
+      id="completion-actions"
+      style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;"
+    >
+      <button id="complete-story-btn" type="button" class="btn btn-secondary">
+        ✓ Mark Story Complete
+      </button>
+      <a
+        id="post-complete-vocab-link"
+        href="/cantonese/vocab/"
+        class="btn btn-primary"
+        style="display: none;"
+      >
+        Review Unlocked Vocabulary &rarr;
+      </a>
+      {
+        nextStory && (
+          <a href={`/cantonese/story/${nextStory.id}/`} class="btn">
+            Next Story: {nextStory.titleC} &rarr;
+          </a>
+        )
+      }
+      {
+        prevStory && (
+          <a href={`/cantonese/story/${prevStory.id}/`} class="btn btn-sm">
+            &larr; Previous Story
+          </a>
+        )
+      }
+    </div>
+  </section>
+
+  <aside class="story-attrib-card" aria-label="Story attribution">
+    <p>
+      <strong>Attribution (CC BY 4.0):</strong>{" "}
+      {story.attribs || "Ham Baang Laang Graded Readers"} &middot;{" "}
+      <a href={story.hblUrl} target="_blank" rel="noopener noreferrer">
+        View original on Ham Baang Laang
+      </a>
+    </p>
+  </aside>
+
+  <div
+    id="word-popover"
+    class="word-popover"
+    role="dialog"
+    aria-label="Word details"
+    aria-hidden="true"
+  >
+    <div class="word-popover-head">
+      <div>
+        <div id="popover-word-zh" class="word-popover-term"></div>
+        <div id="popover-word-jp" class="word-popover-jp"></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.4rem;">
+        <span id="popover-word-badge" class="badge"></span>
+        <button
+          id="popover-close-btn"
+          type="button"
+          class="btn btn-sm"
+          aria-label="Close word details"
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+    <div id="popover-word-gloss" class="word-popover-gloss"></div>
+    <div id="popover-word-alts" class="word-popover-alts"></div>
+    <div class="word-popover-actions">
+      <button id="popover-save-btn" type="button" class="btn btn-primary btn-sm">
+        + Save to SRS
+      </button>
+      <button id="popover-skip-btn" type="button" class="btn btn-sm">
+        Mark Known (Skip)
+      </button>
+    </div>
+  </div>
+
+  <script
+    is:inline
+    id="story-meta"
+    type="application/json"
+    set:html={JSON.stringify(clientMeta)}
+  ></script>
+  <script src="../../client/story-ui.ts"></script>
+</BaseLayout>

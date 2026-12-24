@@ -18,7 +18,7 @@ describe("Sys DOM Utilities Spec", () => {
   test("el() should construct a basic element", () => {
     const div = el("div", { className: "test-class", textContent: "Hello" });
     expect(div.tagName).toBe("DIV");
-    expect(div.className).toBe("test-class");
+    expect(div.getAttribute("class")).toBe("test-class");
     expect(div.textContent).toBe("Hello");
   });
 

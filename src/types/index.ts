@@ -1,115 +1,161 @@
-// Spaced Repetition System (SRS) State
-export interface SrsCardState {
-  level: number;
+export const AUDIO_BASE_URL =
+  "https://ehlesmes.github.io/cantonese-audio/stories";
+
+export type SrsRating = "again" | "hard" | "good" | "easy";
+
+export type WordMasteryStatus =
+  "unseen" | "waiting" | "learning" | "mastered" | "skipped";
+
+export interface SrsCard {
+  interval: number;
+  ease: number;
+  reps: number;
+  lapses: number;
+  due: number;
+  lastReviewed: number;
 }
 
-export type SrsStateMap = Record<string, SrsCardState>;
+export type SrsCardMap = Record<string, SrsCard>;
 
-// Progress Storage Structure
-export interface UserProgress {
-  unlockedChapters: string[];
-  phraseSrs: SrsStateMap;
-  vocabSrs: SrsStateMap;
+export interface UserSettings {
+  dailySessionSize: number;
+  showJyutping: boolean;
+  showEnglish: boolean;
+  blindListen: boolean;
+  showSwc: boolean;
+  playbackRate: number;
+  unlockAllVocab: boolean;
 }
 
-// Compact Sync Structure for QR Codes and URL payloads
+export const DEFAULT_USER_SETTINGS: UserSettings = {
+  dailySessionSize: 25,
+  showJyutping: true,
+  showEnglish: true,
+  blindListen: false,
+  showSwc: false,
+  playbackRate: 1,
+  unlockAllVocab: false,
+};
+
+export interface AppState {
+  completedStories: string[];
+  srs: SrsCardMap;
+  savedWords: string[];
+  skippedWords: string[];
+  settings: UserSettings;
+  updatedAt: number;
+}
+
 export interface CompactSyncPayload {
-  c?: string[]; // Unlocked Chapters (compact format)
-  s?: Record<string, number>; // Phrase SRS map: level
-  v?: Record<string, number>; // Vocab SRS map: level
-  t?: number; // Timestamp
+  v: 2;
+  cs?: string[];
+  sr?: Record<string, [number, number, number, number, number, number]>;
+  sw?: string[];
+  sk?: string[];
+  st?: UserSettings;
+  t?: number;
 }
 
-// Lexicon and Vocabulary Definitions
-export interface VocabItem {
+export interface StoryToken {
+  c: string;
+  jp: string;
+  e: string;
+  w?: string;
+}
+
+export interface StorySentence {
+  sent: number;
+  pg: number;
+  c: string;
+  e: string;
+  verifTransl: boolean;
+  swc?: string;
+  tokens: StoryToken[];
+}
+
+export interface StoryIndexItem {
   id: string;
-  characters: string;
-  jyutping: string;
-  translation: string;
-  chapterId?: string;
-  type?: "vocab" | "phrase";
+  order: number;
+  level: number;
+  titleC: string;
+  titleE: string;
+  adult: boolean;
+  verifTransl: boolean;
+  hasSwc: boolean;
+  sentenceCount: number;
+  wordIds: string[];
+  top1000Ids: string[];
+  hblUrl: string;
+  attribs: string;
 }
 
-// Parser Outputs
-export interface ParsedBlock {
-  type: "prose" | "cantonese" | "dialog" | "exercise" | "other";
-  content: string;
-  startLine: number;
-  endLine: number;
-}
-
-export interface ChapterFrontmatter {
+export interface StoryDetail {
   id: string;
-  title: string;
-  description: string;
+  order: number;
+  level: number;
+  titleC: string;
+  titleE: string;
+  adult: boolean;
+  verifTransl: boolean;
+  hasSwc: boolean;
+  hblUrl: string;
+  attribs: string;
+  top1000Ids: string[];
+  sentences: StorySentence[];
 }
 
-export interface ParsedChapter {
-  frontmatter: ChapterFrontmatter;
-  blocks: ParsedBlock[];
+export interface VocabExample {
+  storyId: string;
+  storyOrder: number;
+  sent: number;
+  c: string;
+  jp: string;
+  e: string;
 }
 
-export interface RawParsedChapter {
-  frontmatter: Record<string, unknown> | null;
-  blocks: ParsedBlock[];
+export interface VocabEntry {
+  id: string;
+  rank: number;
+  isCore: boolean;
+  jp: string;
+  gloss: string;
+  altGlosses: string[];
+  storyCount: number;
+  examples: VocabExample[];
 }
 
-export interface SemanticUnit {
-  raw: string;
-  characters: string;
-  jyutping: string;
-  translation: string;
-  index: number;
-  startLine?: number;
-  blockType?: string;
+export interface VocabDataset {
+  coreCount: number;
+  totalCount: number;
+  words: VocabEntry[];
 }
 
-// WebRTC coordination packet
+export type VocabMetaEntry = Omit<VocabEntry, "examples">;
+
+export interface VocabMetaDataset {
+  coreCount: number;
+  totalCount: number;
+  words: VocabMetaEntry[];
+}
+
+export interface StoryReadiness {
+  storyId: string;
+  totalWords: number;
+  knownWords: number;
+  unseenCoreCount: number;
+  readinessPct: number;
+}
+
+export interface ReviewCardItem {
+  word: VocabEntry;
+  kind: "due" | "new";
+  example: VocabExample | null;
+}
+
 export interface SDPCoordinates {
   t: "o" | "a";
   u: string;
   p: string;
   f: string;
   c: [string, number][];
-}
-
-// Markdown options
-export interface CompileMarkdownOptions {
-  inline?: boolean;
-  breaks?: boolean;
-}
-
-// Client-side UI Data Models
-export interface PracticeItemBase {
-  id: string;
-  chapter: string;
-  chapterNumber: number;
-  chapterTitle: string;
-  practiceType: "vocab" | "phrase";
-}
-
-export interface ClientVocab extends PracticeItemBase {
-  practiceType: "vocab";
-  character: string;
-  jyutping: string;
-  translation: string;
-  occurrences: number;
-}
-
-export interface ClientExample extends PracticeItemBase {
-  practiceType: "phrase";
-  cantoneseRaw: string;
-  english: string;
-  tokens: string[];
-  type: "example" | "dialog";
-  audioHash: string;
-  tokenHashes: Record<string, string>;
-}
-
-export interface ClientChapterData {
-  id: string;
-  number: number;
-  title: string;
-  phrases: string[];
-  vocab: string[];
 }

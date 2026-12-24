@@ -1,0 +1,209 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Vocabulary & SRS"
+  description="Calm spaced-repetition Cantonese vocabulary review powered by native Ham Baang Laang example sentences."
+>
+  <div
+    style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem;"
+  >
+    <h1 style="margin-bottom: 0;">Vocabulary &amp; SRS</h1>
+    <div class="tabs-bar" role="tablist" aria-label="Vocabulary views" style="margin-bottom: 0;">
+      <button
+        id="tab-review-btn"
+        type="button"
+        class="tab-btn active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-review"
+      >
+        Daily Review
+      </button>
+      <button
+        id="tab-explorer-btn"
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-explorer"
+      >
+        Word Explorer
+      </button>
+    </div>
+  </div>
+
+  <section class="srs-summary-grid" aria-label="Vocabulary statistics">
+    <div class="stat-card">
+      <div id="stat-due" class="stat-card-value">0</div>
+      <div class="stat-card-label">Due Today</div>
+    </div>
+    <div class="stat-card">
+      <div id="stat-waiting" class="stat-card-value">0</div>
+      <div class="stat-card-label">Unlocked Waiting</div>
+    </div>
+    <div class="stat-card">
+      <div id="stat-learning" class="stat-card-value">0</div>
+      <div class="stat-card-label">Learning</div>
+    </div>
+    <div class="stat-card">
+      <div id="stat-mastered" class="stat-card-value">0 / 1,000</div>
+      <div class="stat-card-label">Core Mastered</div>
+    </div>
+  </section>
+
+  <!-- DAILY REVIEW PANEL -->
+  <section id="panel-review" role="tabpanel" aria-labelledby="tab-review-btn">
+    <div id="review-loading" class="card" style="text-align: center;">
+      <p class="muted">Loading vocabulary dataset...</p>
+    </div>
+
+    <div id="review-empty" class="card" style="display: none; text-align: center;">
+      <h2 id="review-empty-title">You&apos;re all caught up!</h2>
+      <p id="review-empty-desc" class="muted" style="margin-bottom: 1rem;"></p>
+      <div style="display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap;">
+        <button id="review-keep-going-btn" type="button" class="btn btn-primary" style="display: none;">
+          Keep Going (+15 Cards)
+        </button>
+        <a id="review-story-cta" href="/cantonese/" class="btn btn-secondary">
+          Read Today&apos;s Story &rarr;
+        </a>
+        <a href="/cantonese/settings/" class="btn">Session Settings</a>
+      </div>
+    </div>
+
+    <div id="review-stage" style="display: none;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; font-size: 0.86rem;"
+      >
+        <span id="review-progress-label" class="muted">Card 1 of 25</span>
+        <span id="review-card-kind" class="badge badge-accent">Due</span>
+      </div>
+      <div class="progress-track" style="margin-bottom: 1rem;">
+        <div id="review-progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <article class="card review-card">
+        <div id="review-rank-badge" class="badge">Core #1</div>
+        <div id="review-word-zh" class="review-word-zh"></div>
+
+        <div class="review-audio-row">
+          <button
+            id="review-play-audio-btn"
+            type="button"
+            class="btn btn-sm"
+            aria-label="Play native example sentence audio"
+          >
+            🔊 Play Example Sentence
+          </button>
+          <button
+            id="review-skip-word-btn"
+            type="button"
+            class="btn btn-sm"
+            title="Mark this word as already known and skip it from SRS"
+          >
+            Already Know (Skip)
+          </button>
+        </div>
+        <div id="review-audio-error" class="audio-error-banner" role="alert"></div>
+
+        <div id="review-front-actions" style="margin-top: 1rem;">
+          <button id="review-reveal-btn" type="button" class="btn btn-primary">
+            Show Answer (Space)
+          </button>
+        </div>
+
+        <div id="review-answer-panel" class="review-answer-panel" style="display: none;">
+          <div id="review-jp" class="review-jp"></div>
+          <div id="review-gloss" class="review-gloss"></div>
+          <div id="review-alts" class="muted" style="font-size: 0.88rem;"></div>
+
+          <div id="review-example-box" class="review-example-box">
+            <div id="review-example-c" class="review-example-c"></div>
+            <div id="review-example-jp" class="review-example-jp"></div>
+            <div id="review-example-e" class="review-example-e"></div>
+            <div style="margin-top: 0.4rem; font-size: 0.8rem;">
+              <a id="review-example-link" href="/cantonese/">Open source story &rarr;</a>
+            </div>
+          </div>
+
+          <div class="rating-grid" role="group" aria-label="Rate your recall">
+            <button type="button" class="rating-btn again" data-rating="again">
+              Again
+              <small id="interval-again">1d</small>
+            </button>
+            <button type="button" class="rating-btn hard" data-rating="hard">
+              Hard
+              <small id="interval-hard">1d</small>
+            </button>
+            <button type="button" class="rating-btn good" data-rating="good">
+              Good
+              <small id="interval-good">1d</small>
+            </button>
+            <button type="button" class="rating-btn easy" data-rating="easy">
+              Easy
+              <small id="interval-easy">4d</small>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WORD EXPLORER PANEL -->
+  <section
+    id="panel-explorer"
+    role="tabpanel"
+    aria-labelledby="tab-explorer-btn"
+    style="display: none;"
+  >
+    <div class="card filter-panel">
+      <div class="chip-row" id="explorer-scope-row" role="group" aria-label="Word list scope">
+        <button type="button" class="chip active" data-scope="core">
+          Core Top 1,000
+        </button>
+        <button type="button" class="chip" data-scope="saved">
+          Saved &amp; Active
+        </button>
+        <button type="button" class="chip" data-scope="all">
+          All Story Words
+        </button>
+      </div>
+
+      <div class="search-row">
+        <label for="explorer-search-input" class="sr-only">Search vocabulary</label>
+        <input
+          id="explorer-search-input"
+          type="search"
+          class="text-input"
+          placeholder="Search Chinese, Jyutping, or English..."
+        />
+        <label for="explorer-status-select" class="sr-only">Filter by status</label>
+        <select id="explorer-status-select" class="text-input" style="flex: 0 0 auto; min-width: 150px;">
+          <option value="all">All Statuses</option>
+          <option value="mastered">Mastered</option>
+          <option value="learning">Learning</option>
+          <option value="waiting">Unlocked Waiting</option>
+          <option value="unseen">Unseen</option>
+          <option value="skipped">Skipped</option>
+        </select>
+      </div>
+    </div>
+
+    <div
+      style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;"
+    >
+      <span id="explorer-count" class="muted" style="font-size: 0.86rem;"></span>
+    </div>
+
+    <div id="explorer-list" class="vocab-list"></div>
+    <div style="text-align: center; margin-top: 1rem;">
+      <button id="explorer-more-btn" type="button" class="btn" style="display: none;">
+        Load More Words
+      </button>
+    </div>
+  </section>
+
+  <script src="../client/vocab-ui.ts"></script>
+</BaseLayout>

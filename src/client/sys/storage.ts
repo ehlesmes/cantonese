@@ -1,132 +1,106 @@
-import type { SrsStateMap } from "../../types/index.js";
+import {
+  DEFAULT_USER_SETTINGS,
+  type AppState,
+  type SrsCard,
+  type SrsCardMap,
+} from "../../types/index.js";
+import { createEmptyAppState, sanitizeSettings } from "../../utils/sync.js";
 
-export function getUnlockedChapters(): string[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const stored = localStorage.getItem("cantonese_unlocked_chapters");
-    if (stored) {
-      const parsed: unknown = JSON.parse(stored);
-      return Array.isArray(parsed)
-        ? parsed.filter((c: unknown): c is string => typeof c === "string")
-        : [];
-    }
-  } catch (e) {
-    console.error("Failed to read unlocked chapters:", e);
-  }
-  return [];
+export const APP_STATE_STORAGE_KEY = "cantonese_hbl_state_v2";
+
+function parseSrsCard(value: unknown): SrsCard | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const obj = value as Record<string, unknown>;
+  return {
+    interval: Number(obj["interval"]) || 0,
+    ease: Number(obj["ease"]) || 2.5,
+    reps: Number(obj["reps"]) || 0,
+    lapses: Number(obj["lapses"]) || 0,
+    due: Number(obj["due"]) || 0,
+    lastReviewed: Number(obj["lastReviewed"]) || 0,
+  };
 }
 
-export function saveUnlockedChapters(chapters: string[]): boolean {
+function parseSrsObject(raw: unknown): SrsCardMap {
+  const out: SrsCardMap = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
+    const card = parseSrsCard(value);
+    if (card) out[id] = card;
+  }
+  return out;
+}
+
+function parseStringList(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  return (raw as unknown[]).filter((v): v is string => typeof v === "string");
+}
+
+export function getAppState(): AppState {
+  if (typeof window === "undefined") {
+    return createEmptyAppState(0);
+  }
+  try {
+    const raw = localStorage.getItem(APP_STATE_STORAGE_KEY);
+    if (!raw) return createEmptyAppState(0);
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return createEmptyAppState(0);
+    }
+    const obj = parsed as Record<string, unknown>;
+    return {
+      completedStories: parseStringList(obj["completedStories"]),
+      srs: parseSrsObject(obj["srs"]),
+      savedWords: parseStringList(obj["savedWords"]),
+      skippedWords: parseStringList(obj["skippedWords"]),
+      settings: sanitizeSettings(obj["settings"]),
+      updatedAt: typeof obj["updatedAt"] === "number" ? obj["updatedAt"] : 0,
+    };
+  } catch (err) {
+    console.error("Failed to read app state:", err);
+    return createEmptyAppState(0);
+  }
+}
+
+export function saveAppState(state: AppState): boolean {
   if (typeof window === "undefined") return false;
   try {
-    localStorage.setItem(
-      "cantonese_unlocked_chapters",
-      JSON.stringify(chapters),
-    );
+    localStorage.setItem(APP_STATE_STORAGE_KEY, JSON.stringify(state));
     return true;
-  } catch (e) {
-    console.error("Failed to save unlocked chapters:", e);
+  } catch (err) {
+    console.error("Failed to save app state:", err);
     return false;
   }
 }
 
-export function getPhraseSRS(): SrsStateMap {
-  if (typeof window === "undefined") return {};
-  try {
-    const stored = localStorage.getItem("cantonese_srs_state");
-    if (stored) {
-      const parsed: unknown = JSON.parse(stored);
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-        return parsed as SrsStateMap;
-      }
-    }
-  } catch (e) {
-    console.error("Failed to read phrase SRS state:", e);
-  }
-  return {};
-}
-
-export function savePhraseSRS(state: SrsStateMap): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    localStorage.setItem("cantonese_srs_state", JSON.stringify(state));
-    return true;
-  } catch (e) {
-    console.error("Failed to save phrase SRS state:", e);
-    return false;
-  }
-}
-
-export function getVocabSRS(): SrsStateMap {
-  if (typeof window === "undefined") return {};
-  try {
-    const stored = localStorage.getItem("cantonese_vocab_srs_state");
-    if (stored) {
-      const parsed: unknown = JSON.parse(stored);
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-        return parsed as SrsStateMap;
-      }
-    }
-  } catch (e) {
-    console.error("Failed to read vocab SRS state:", e);
-  }
-  return {};
-}
-
-export function saveVocabSRS(state: SrsStateMap): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    localStorage.setItem("cantonese_vocab_srs_state", JSON.stringify(state));
-    return true;
-  } catch (e) {
-    console.error("Failed to save vocab SRS state:", e);
-    return false;
-  }
-}
-
-export function clearAllProgress(): void {
+export function clearAppState(): void {
   if (typeof window === "undefined") return;
-  localStorage.removeItem("cantonese_unlocked_chapters");
-  localStorage.removeItem("cantonese_srs_state");
-  localStorage.removeItem("cantonese_vocab_srs_state");
+  localStorage.removeItem(APP_STATE_STORAGE_KEY);
 }
 
-export interface LocalState {
-  chapters: string[];
-  srs: SrsStateMap;
-  vocab: SrsStateMap;
-  timestamp?: number;
+export function exportAppStateJson(state: AppState): string {
+  return JSON.stringify(state, null, 2);
 }
 
-/**
- * Reads local storage progress states
- */
-export function getLocalState(): LocalState {
-  const chapters = getUnlockedChapters();
-  const srs = getPhraseSRS();
-  const vocab = getVocabSRS();
-
-  return { chapters, srs, vocab };
-}
-
-/**
- * Saves merged progress back into local storage
- */
-export function saveLocalState(state: LocalState): boolean {
-  if (typeof window !== "undefined") {
-    try {
-      const chSuccess = saveUnlockedChapters(state.chapters);
-      const srsSuccess = savePhraseSRS(state.srs);
-      const vocabSuccess = saveVocabSRS(state.vocab);
-
-      if (!chSuccess || !srsSuccess || !vocabSuccess) {
-        throw new Error("One or more storage saves failed");
-      }
-      return true;
-    } catch (e) {
-      console.error("Failed to save state to localStorage:", e);
-      return false;
+export function parseImportedAppStateJson(jsonStr: string): AppState | null {
+  try {
+    const parsed = JSON.parse(jsonStr) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return null;
     }
+    const obj = parsed as Record<string, unknown>;
+    return {
+      completedStories: parseStringList(obj["completedStories"]),
+      srs: parseSrsObject(obj["srs"]),
+      savedWords: parseStringList(obj["savedWords"]),
+      skippedWords: parseStringList(obj["skippedWords"]),
+      settings:
+        obj["settings"] !== undefined
+          ? sanitizeSettings(obj["settings"])
+          : { ...DEFAULT_USER_SETTINGS },
+      updatedAt: typeof obj["updatedAt"] === "number" ? obj["updatedAt"] : 0,
+    };
+  } catch {
+    return null;
   }
-  return false;
 }

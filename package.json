@@ -1,26 +1,18 @@
 {
   "name": "cantonese-course",
-  "version": "1.0.0",
-  "description": "Colloquial Cantonese course content validator and vocabulary database tracker.",
+  "version": "2.0.0",
+  "description": "Graded Hong Kong Cantonese stories and spaced-repetition vocabulary app powered by Ham Baang Laang.",
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "test:e2e:coverage": "rm -rf .nyc_output coverage-e2e && COVERAGE=true playwright test && npx nyc report --temp-dir .nyc_output --reporter text --reporter html --report-dir coverage-e2e",
-    "validate": "tsx scripts/validate-format.ts && tsx scripts/validate-portability.ts",
+    "import:hbl": "tsx scripts/import-hbl.ts",
     "validate:portability": "tsx scripts/validate-portability.ts",
-    "track": "tsx scripts/track-vocabulary.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "vocab:register": "tsx scripts/register-word.ts",
-    "vocab:register-missing": "tsx scripts/register-missing.ts",
-    "vocab:verify": "tsx scripts/verify-chapter-vocab.ts",
-    "vocab:verify-all": "tsx scripts/verify-chapter-vocab.ts",
-    "vocab:lookup": "tsx scripts/lookup.ts",
-    "vocab:build-ref": "tsx scripts/build-reference-list.ts",
-    "vocab:eval": "tsx scripts/evaluate-coverage.ts",
     "dev": "astro dev",
-    "tts:generate": "tsx scripts/generate-tts.ts",
-    "build": "npm run typecheck && tsx scripts/generate-version.ts && tsx scripts/generate-tts.ts && npm run vocab:verify-all && npm run validate && astro build --force",
+    "build": "npm run typecheck && tsx scripts/generate-version.ts && npm run validate:portability && astro build --force",
     "preview": "astro preview",
     "deploy": "npm run build && gh-pages -d dist --dotfiles",
     "typecheck": "tsc --noEmit && astro check",
@@ -30,7 +22,6 @@
     "@astrojs/check": "^0.9.9",
     "@eslint/js": "^9.3.0",
     "@playwright/test": "^1.61.0",
-    "@types/marked": "^5.0.2",
     "@types/node": "^26.1.1",
     "@types/qrcode": "^1.5.6",
     "@vitest/coverage-v8": "^4.1.10",
@@ -54,9 +45,6 @@
   "dependencies": {
     "astro": "^6.4.7",
     "jsqr": "^1.4.0",
-    "marked": "^18.0.5",
-    "qrcode": "^1.5.4",
-    "yaml": "^2.9.0",
-    "zod": "^4.4.3"
+    "qrcode": "^1.5.4"
   }
 }

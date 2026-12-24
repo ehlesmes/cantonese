@@ -1,235 +1,117 @@
-/**
- * @vitest-environment jsdom
- */
-import { describe, test, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
-  getUnlockedChapters,
-  saveUnlockedChapters,
-  getPhraseSRS,
-  savePhraseSRS,
-  getVocabSRS,
-  saveVocabSRS,
-  clearAllProgress,
-  getLocalState,
-  saveLocalState,
+  APP_STATE_STORAGE_KEY,
+  clearAppState,
+  exportAppStateJson,
+  getAppState,
+  parseImportedAppStateJson,
+  saveAppState,
 } from "./storage.js";
+import { createEmptyAppState } from "../../utils/sync.js";
 
-describe("Storage Utilities Spec", () => {
+describe("sys/storage", () => {
   beforeEach(() => {
-    if (typeof localStorage === "undefined" || !localStorage.clear) {
-      let store: Record<string, string> = {};
-      global.localStorage = {
-        getItem: (key: string) => store[key] || null,
-        setItem: (key: string, value: unknown) => (store[key] = String(value)),
-        removeItem: (key: string) => delete store[key],
-        clear: () => (store = {}),
-        length: 0,
-        key: () => null,
-      };
-    }
+    vi.stubGlobal("window", {});
     localStorage.clear();
+  });
+
+  afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
-  test("should handle missing localStorage (SSR fallback)", () => {
-    // Temporarily hide window object to simulate SSR
-    const originalWindow = global.window;
-    // @ts-expect-error Testing SSR fallback
-    delete global.window;
+  it("returns empty defaults when SSR (no window) or storage is empty/malformed", () => {
+    vi.stubGlobal("window", undefined);
+    expect(getAppState().completedStories).toEqual([]);
+    expect(saveAppState(createEmptyAppState())).toBe(false);
+    clearAppState();
 
-    expect(getUnlockedChapters()).toEqual([]);
-    expect(saveUnlockedChapters(["test"])).toBe(false);
+    vi.stubGlobal("window", {});
+    expect(getAppState().completedStories).toEqual([]);
 
-    expect(getPhraseSRS()).toEqual({});
-    expect(savePhraseSRS({ a: { level: 1 } })).toBe(false);
+    localStorage.setItem(APP_STATE_STORAGE_KEY, "[]");
+    expect(getAppState().completedStories).toEqual([]);
 
-    expect(getVocabSRS()).toEqual({});
-    expect(saveVocabSRS({ b: { level: 2 } })).toBe(false);
-
-    expect(() => clearAllProgress()).not.toThrow();
-
-    // Restore window
-    global.window = originalWindow;
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    localStorage.setItem(APP_STATE_STORAGE_KEY, "{bad-json");
+    expect(getAppState().completedStories).toEqual([]);
+    expect(errSpy).toHaveBeenCalled();
   });
 
-  test("should return empty array if unlocked chapters JSON parses to a non-array value", () => {
+  it("saves, reads, clears, exports, and parses AppState", () => {
+    const state = createEmptyAppState(500);
+    state.completedStories = ["00001"];
+    state.savedWords = ["買嘢"];
+    state.skippedWords = ["好"];
+    state.srs["我"] = {
+      interval: 3,
+      ease: 2.5,
+      reps: 2,
+      lapses: 0,
+      due: 20010,
+      lastReviewed: 20007,
+    };
+
+    expect(saveAppState(state)).toBe(true);
+    const loaded = getAppState();
+    expect(loaded.completedStories).toEqual(["00001"]);
+    expect(loaded.srs["我"]).toEqual(state.srs["我"]);
+    expect(loaded.updatedAt).toBe(500);
+
+    // Handle partial/non-object fields inside stored JSON
     localStorage.setItem(
-      "cantonese_unlocked_chapters",
-      JSON.stringify({ notAnArray: true }),
+      APP_STATE_STORAGE_KEY,
+      JSON.stringify({
+        completedStories: ["00001", 123],
+        srs: {
+          bad: "x",
+          zero: {},
+        },
+        savedWords: "not-array",
+        skippedWords: null,
+        updatedAt: "bad",
+      }),
     );
-    expect(getUnlockedChapters()).toEqual([]);
-  });
+    const partial = getAppState();
+    expect(partial.completedStories).toEqual(["00001"]);
+    expect(partial.srs["zero"]).toEqual({
+      interval: 0,
+      ease: 2.5,
+      reps: 0,
+      lapses: 0,
+      due: 0,
+      lastReviewed: 0,
+    });
+    expect(partial.srs["bad"]).toBeUndefined();
+    expect(partial.updatedAt).toBe(0);
 
-  test("should load and save unlocked chapters correctly", () => {
-    const chapters = ["chap1", "chap2"];
-    expect(saveUnlockedChapters(chapters)).toBe(true);
-    expect(getUnlockedChapters()).toEqual(chapters);
-  });
-
-  test("should fallback gracefully if localStorage contains corrupted JSON for chapters", () => {
-    localStorage.setItem("cantonese_unlocked_chapters", "{ invalid_json: ");
-    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-
-    expect(getUnlockedChapters()).toEqual([]);
-    expect(spy).toHaveBeenCalled();
-  });
-
-  test("should filter out invalid chapter types", () => {
+    // Non-object srs field
     localStorage.setItem(
-      "cantonese_unlocked_chapters",
-      JSON.stringify(["valid", 123, null]),
+      APP_STATE_STORAGE_KEY,
+      JSON.stringify({ srs: ["not-obj"] }),
     );
-    expect(getUnlockedChapters()).toEqual(["valid"]);
+    expect(getAppState().srs).toEqual({});
+
+    clearAppState();
+    expect(localStorage.getItem(APP_STATE_STORAGE_KEY)).toBeNull();
+
+    const json = exportAppStateJson(state);
+    expect(parseImportedAppStateJson(json)?.completedStories).toEqual([
+      "00001",
+    ]);
+    expect(parseImportedAppStateJson("{}")?.settings.dailySessionSize).toBe(25);
+    expect(parseImportedAppStateJson("[]")).toBeNull();
+    expect(parseImportedAppStateJson("bad")).toBeNull();
   });
 
-  test("should load and save Phrase SRS state correctly", () => {
-    const state = { "phrase-1": { level: 2 } };
-    expect(savePhraseSRS(state)).toBe(true);
-    expect(getPhraseSRS()).toEqual(state);
-  });
-
-  test("should fallback gracefully if phrase SRS state is corrupted", () => {
-    localStorage.setItem("cantonese_srs_state", "undefined");
-    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-
-    expect(getPhraseSRS()).toEqual({});
-    expect(spy).toHaveBeenCalled();
-  });
-
-  test("should fallback gracefully if vocab SRS state is corrupted", () => {
-    localStorage.setItem("cantonese_vocab_srs_state", "invalid-json");
-    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-
-    expect(getVocabSRS()).toEqual({});
-    expect(spy).toHaveBeenCalled();
-  });
-
-  test("should clear all progress", () => {
-    saveUnlockedChapters(["c1"]);
-    savePhraseSRS({ p1: { level: 1 } });
-    saveVocabSRS({ v1: { level: 1 } });
-
-    clearAllProgress();
-
-    expect(getUnlockedChapters()).toEqual([]);
-    expect(getPhraseSRS()).toEqual({});
-    expect(getVocabSRS()).toEqual({});
-  });
-
-  test("should handle QuotaExceededError when saving", () => {
-    vi.spyOn(global.localStorage, "setItem").mockImplementation(() => {
-      throw new Error("QuotaExceededError");
-    });
-    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-
-    expect(saveUnlockedChapters(["c1"])).toBe(false);
-    expect(spy).toHaveBeenCalledWith(
-      expect.stringContaining("Failed to save unlocked chapters"),
-      expect.any(Error),
-    );
-
-    expect(savePhraseSRS({ p1: { level: 1 } })).toBe(false);
-    expect(spy).toHaveBeenCalledWith(
-      expect.stringContaining("Failed to save phrase SRS state"),
-      expect.any(Error),
-    );
-
-    expect(saveVocabSRS({ v1: { level: 1 } })).toBe(false);
-    expect(spy).toHaveBeenCalledWith(
-      expect.stringContaining("Failed to save vocab SRS state"),
-      expect.any(Error),
-    );
-  });
-
-  describe("Compound Local State Storage", () => {
-    test("saveLocalState writes merged state to localStorage", () => {
-      if (typeof localStorage === "undefined" || !localStorage.clear) {
-        let store: Record<string, string> = {};
-        global.localStorage = {
-          getItem: (key: string) => store[key] || null,
-          setItem: (key: string, value: unknown) =>
-            (store[key] = String(value)),
-          removeItem: (key: string) => delete store[key],
-          clear: () => (store = {}),
-          length: 0,
-          key: () => null,
-        } as Storage;
-      }
-      localStorage.clear();
-      const state = {
-        chapters: ["chap1"],
-        srs: { "phr-1": { level: 1 } },
-        vocab: { "vocab-1": { level: 2 } },
-      };
-
-      const success = saveLocalState(state);
-      expect(success).toBe(true);
-
-      expect(localStorage.getItem("cantonese_unlocked_chapters")).toContain(
-        "chap1",
-      );
-      expect(localStorage.getItem("cantonese_srs_state")).toContain("phr-1");
-      expect(localStorage.getItem("cantonese_vocab_srs_state")).toContain(
-        "vocab-1",
-      );
-    });
-
-    test("saveLocalState handles QuotaExceededError and returns false", () => {
-      vi.spyOn(global.localStorage, "setItem").mockImplementation(() => {
-        throw new Error("QuotaExceededError");
-      });
-
-      const state = { chapters: [], srs: {}, vocab: {} };
-      const success = saveLocalState(state);
-      expect(success).toBe(false);
-
-      vi.restoreAllMocks();
-    });
-
-    test("saveLocalState returns false when window is undefined", () => {
-      const originalWindow = global.window;
-      // @ts-expect-error Testing SSR fallback
-      delete global.window;
-
-      const state = { chapters: [], srs: {}, vocab: {} };
-      const success = saveLocalState(state);
-      expect(success).toBe(false);
-
-      global.window = originalWindow;
-    });
-
-    test("getLocalState retrieves data from localStorage", () => {
-      localStorage.clear();
-      localStorage.setItem(
-        "cantonese_unlocked_chapters",
-        JSON.stringify(["chap1"]),
-      );
-      localStorage.setItem(
-        "cantonese_srs_state",
-        JSON.stringify({ "phr-1": { level: 2 } }),
-      );
-      localStorage.setItem(
-        "cantonese_vocab_srs_state",
-        JSON.stringify({ "v-1": { level: 3 } }),
-      );
-
-      const localState = getLocalState();
-      expect(localState.chapters).toEqual(["chap1"]);
-      expect(localState.srs["phr-1"]?.level).toBe(2);
-      expect(localState.vocab["v-1"]?.level).toBe(3);
-    });
-
-    test("getLocalState handles exceptions and returns defaults", () => {
-      vi.spyOn(global.localStorage, "getItem").mockImplementation(() => {
-        throw new Error("Localstorage read block");
-      });
-      const localState = getLocalState();
-      expect(localState.chapters).toEqual([]);
-      expect(localState.srs).toEqual({});
-      expect(localState.vocab).toEqual({});
-      vi.restoreAllMocks();
-    });
+  it("handles localStorage.setItem errors gracefully", () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const origSet = localStorage.setItem;
+    localStorage.setItem = () => {
+      throw new Error("quota");
+    };
+    expect(saveAppState(createEmptyAppState())).toBe(false);
+    expect(errSpy).toHaveBeenCalled();
+    localStorage.setItem = origSet;
   });
 });
-
-export {};

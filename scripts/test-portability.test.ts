@@ -174,8 +174,8 @@ describe("Project Portability Validator Spec", () => {
     vi.spyOn(portability, "runCheck").mockReturnValue([]);
 
     let logOutput = "";
-    console.log = (msg) => {
-      logOutput += msg + "\n";
+    console.log = (msg?: unknown) => {
+      logOutput += String(msg) + "\n";
     };
 
     try {
@@ -220,8 +220,8 @@ describe("Project Portability Validator Spec", () => {
     });
 
     let errOutput = "";
-    console.error = (msg) => {
-      errOutput += msg + "\n";
+    console.error = (msg?: unknown) => {
+      errOutput += String(msg) + "\n";
     };
 
     try {

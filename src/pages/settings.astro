@@ -1,0 +1,196 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Settings & Credits"
+  description="Configure daily review session size, reading defaults, JSON progress backups, and curriculum credits."
+>
+  <h1>Settings &amp; Credits</h1>
+
+  <div class="settings-stack">
+    <section class="card" aria-labelledby="study-settings-heading">
+      <h2 id="study-settings-heading">Daily Study Settings</h2>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Calm Daily Review Session Size</div>
+          <div class="setting-desc">
+            Maximum cards per vocabulary review round (5–100, default 25). You
+            can always click &ldquo;Keep Going (+15)&rdquo; afterwards.
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+          <input
+            id="setting-session-size"
+            type="number"
+            min="5"
+            max="100"
+            step="1"
+            value="25"
+            class="text-input"
+            style="width: 84px; flex: 0 0 auto; text-align: center;"
+            aria-label="Daily review session size"
+          />
+          <button type="button" class="chip" data-preset-size="15">15</button>
+          <button type="button" class="chip" data-preset-size="25">25</button>
+          <button type="button" class="chip" data-preset-size="40">40</button>
+          <button type="button" class="chip" data-preset-size="60">60</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Unlock All Vocabulary Immediately</div>
+          <div class="setting-desc">
+            By default, Core Top-1,000 words unlock as you complete stories. Turn
+            this on to review words in frequency order without finishing stories
+            first.
+          </div>
+        </div>
+        <label class="toggle-label">
+          <input id="setting-unlock-all" type="checkbox" />
+          Enabled
+        </label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="reader-settings-heading">
+      <h2 id="reader-settings-heading">Story Reader Defaults</h2>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Show Jyutping Romanization</div>
+          <div class="setting-desc">Display tone-marked Jyutping above Cantonese characters.</div>
+        </div>
+        <label class="toggle-label">
+          <input id="setting-show-jyutping" type="checkbox" checked />
+          Enabled
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Show English Translations</div>
+          <div class="setting-desc">Show sentence translations beneath Cantonese lines.</div>
+        </div>
+        <label class="toggle-label">
+          <input id="setting-show-english" type="checkbox" checked />
+          Enabled
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Start Stories in Blind Listen Mode</div>
+          <div class="setting-desc">Blur text by default so you train listening comprehension first.</div>
+        </div>
+        <label class="toggle-label">
+          <input id="setting-blind-listen" type="checkbox" />
+          Enabled
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Show Standard Written Chinese</div>
+          <div class="setting-desc">Show Standard Written Chinese parallels when a story includes them.</div>
+        </div>
+        <label class="toggle-label">
+          <input id="setting-show-swc" type="checkbox" />
+          Enabled
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Default Audio Speed</div>
+          <div class="setting-desc">Applies to story playback and vocabulary example sentences.</div>
+        </div>
+        <div class="chip-row" id="setting-speed-row" role="group" aria-label="Audio playback speed">
+          <button type="button" class="chip" data-speed="0.75">0.75×</button>
+          <button type="button" class="chip active" data-speed="1">1×</button>
+          <button type="button" class="chip" data-speed="1.25">1.25×</button>
+        </div>
+      </div>
+
+      <div id="settings-saved-msg" class="status-message text-sage" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="backup-heading">
+      <h2 id="backup-heading">Progress Backup &amp; Device Sync</h2>
+      <p class="muted" style="font-size: 0.9rem; margin-bottom: 0.9rem;">
+        Your progress is stored locally in this browser. Export a JSON backup
+        anytime or sync directly with another device over QR/WebRTC.
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+        <button id="export-json-btn" type="button" class="btn btn-primary">
+          Download JSON Backup
+        </button>
+        <label class="btn" style="cursor: pointer;">
+          Import JSON Backup
+          <input
+            id="import-json-input"
+            type="file"
+            accept="application/json,.json"
+            style="display: none;"
+          />
+        </label>
+        <button type="button" class="btn" data-open-sync="true">
+          Sync via QR / Code
+        </button>
+        <button id="reset-progress-btn" type="button" class="btn btn-danger">
+          Reset All Progress
+        </button>
+      </div>
+
+      <div id="backup-status-msg" class="status-message" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="credits" aria-labelledby="credits-heading">
+      <h2 id="credits-heading">Curriculum Attribution &amp; Open Licenses</h2>
+      <p style="font-size: 0.92rem; margin-bottom: 0.65rem;">
+        This app is built on open-licensed, linguist-vetted Hong Kong Cantonese
+        learning materials:
+      </p>
+      <ul style="margin-left: 1.25rem; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.45rem;">
+        <li>
+          <strong>
+            <a href="https://hambaanglaang.hk" target="_blank" rel="noopener noreferrer">
+              Ham Baang Laang (冚唪唥粵文)
+            </a>
+          </strong>{" "}
+          — 229 graded spoken Hong Kong Cantonese stories, illustrations,
+          glosses, and native human narrations, licensed under{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+            CC BY 4.0
+          </a>.
+        </li>
+        <li>
+          <strong>
+            <a href="https://chinvocab.com/hbl" target="_blank" rel="noopener noreferrer">
+              ChinVocab HBL Graded Reader Package
+            </a>
+          </strong>{" "}
+          — cleaned sentence segmentation, greedy <em>i+1</em> reading order,
+          and volume-normalized per-sentence audio clips, licensed under{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+            CC BY 4.0
+          </a>.
+        </li>
+        <li>
+          <strong>Spoken Conversation Frequency Reference</strong> — blended
+          with Ham Baang Laang corpus frequency to highlight the Core Top-1,000
+          everyday spoken Hong Kong Cantonese words (referencing open Cantonese
+          spoken frequency data and{" "}
+          <a href="https://words.hk" target="_blank" rel="noopener noreferrer">
+            Words.hk
+          </a>).
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="../client/settings-ui.ts"></script>
+</BaseLayout>

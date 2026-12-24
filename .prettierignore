@@ -6,3 +6,6 @@ coverage-e2e
 tmp
 test-results
 package-lock.json
+
+src/data/
+public/data/
