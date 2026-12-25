@@ -313,6 +313,133 @@ test.describe("Core Learning Flow E2E Tests", () => {
     await expect(page.locator("#unlock-expand-btn")).toBeVisible();
     await expect(page.locator("#unlock-list-wrap")).toHaveClass(/has-overflow/);
   });
+
+  test("vocab review does not auto-play and pronounces only the word on click", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+
+    const audioRequests: string[] = [];
+    await page.route(
+      "https://ehlesmes.github.io/cantonese-audio/**",
+      (route) => {
+        audioRequests.push(route.request().url());
+        return route.fulfill({
+          status: 200,
+          contentType: "audio/mpeg",
+          body: Buffer.alloc(0),
+        });
+      },
+    );
+
+    // Stub speechSynthesis + SpeechSynthesisUtterance with a Hong Kong Cantonese voice
+    await page.addInitScript(() => {
+      const spoken: Array<{ text: string; lang: string; rate: number }> = [];
+      (window as unknown as { __spoken: typeof spoken }).__spoken = spoken;
+      const fakeVoice = {
+        default: true,
+        lang: "zh-HK",
+        localService: true,
+        name: "Sinji",
+        voiceURI: "Sinji",
+      };
+      class FakeUtterance {
+        public lang = "";
+        public rate = 1;
+        public voice: unknown = null;
+        public onerror: ((ev: unknown) => void) | null = null;
+        public constructor(public text: string) {}
+      }
+      Object.defineProperty(window, "SpeechSynthesisUtterance", {
+        configurable: true,
+        value: FakeUtterance,
+      });
+      Object.defineProperty(window, "speechSynthesis", {
+        configurable: true,
+        value: {
+          getVoices: () => [fakeVoice],
+          cancel: () => {},
+          speak: (u: { text: string; lang: string; rate: number }) => {
+            spoken.push({ text: u.text, lang: u.lang, rate: u.rate });
+          },
+        },
+      });
+    });
+
+    // Enable all vocab so we have multiple cards ready immediately
+    await page.goto("/cantonese/settings/");
+    await page.locator("#setting-unlock-all").check();
+    await page.goto("/cantonese/vocab/");
+
+    await expect(page.locator("#review-stage")).toBeVisible();
+    await expect(page.locator("#review-play-audio-btn")).toContainText(
+      "Pronounce Word",
+    );
+    await expect(page.locator("#review-play-example-btn")).toBeHidden();
+
+    // Opening review must NOT auto-play anything
+    expect(audioRequests).toHaveLength(0);
+    const spokenInitially = await page.evaluate(
+      () =>
+        (window as unknown as { __spoken: Array<{ text: string }> }).__spoken
+          .length,
+    );
+    expect(spokenInitially).toBe(0);
+
+    // Clicking "Pronounce Word" speaks ONLY the word/character, not the full sentence
+    const firstWord = (
+      (await page.locator("#review-word-zh").textContent()) ?? ""
+    ).trim();
+    await page.locator("#review-play-audio-btn").click();
+    const spokenAfterClick = await page.evaluate(
+      () =>
+        (
+          window as unknown as {
+            __spoken: Array<{ text: string; lang: string }>;
+          }
+        ).__spoken,
+    );
+    expect(spokenAfterClick).toEqual([
+      { text: firstWord, lang: "zh-HK", rate: 1 },
+    ]);
+    expect(audioRequests).toHaveLength(0);
+
+    // Reveal answer -> optional Play Sentence button becomes visible, still no auto-play
+    await page.locator("#review-reveal-btn").click();
+    await expect(page.locator("#review-play-example-btn")).toBeVisible();
+    expect(audioRequests).toHaveLength(0);
+
+    // Grading "Good" advances to card 2 and must NOT auto-play either speech or sentence MP3
+    await page.locator('button[data-rating="good"]').click();
+    await expect(page.locator("#review-progress-label")).toContainText(
+      "Card 2 of",
+    );
+    expect(audioRequests).toHaveLength(0);
+    const spokenCountAfterAdvance = await page.evaluate(
+      () =>
+        (window as unknown as { __spoken: Array<{ text: string }> }).__spoken
+          .length,
+    );
+    expect(spokenCountAfterAdvance).toBe(1);
+
+    // Clicking speaker icon in Word Explorer also speaks ONLY the word
+    await page.locator("#tab-explorer-btn").click();
+    const firstRow = page.locator("#explorer-list .vocab-row").first();
+    const explorerWord = (
+      (await firstRow.getAttribute("data-word-id")) ?? ""
+    ).trim();
+    await firstRow
+      .getByRole("button", { name: `Pronounce ${explorerWord}` })
+      .click();
+    const spokenFinal = await page.evaluate(
+      () =>
+        (window as unknown as { __spoken: Array<{ text: string }> }).__spoken,
+    );
+    expect(spokenFinal[spokenFinal.length - 1]?.text).toBe(explorerWord);
+    expect(audioRequests).toHaveLength(0);
+    expect(pageErrors).toEqual([]);
+  });
 });
 
 export {};

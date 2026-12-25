@@ -1505,6 +1505,16 @@ h3 {
   margin-top: 0.2rem;
 }
 
+.review-example-footer {
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
 .rating-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

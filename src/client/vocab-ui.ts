@@ -16,51 +16,28 @@ import {
   loadStoriesIndex,
   loadVocabDataset,
 } from "./data-loader.js";
-import {
-  createAudioClipPlayer,
-  type AudioClipPlayer,
-} from "./sys/audio-player.js";
+import type { AudioClipPlayer } from "./sys/audio-player.js";
 import { getButtonElement, getEl } from "./sys/dom.js";
+import type { CantoneseSpeechSpeaker } from "./sys/speech.js";
 import { getAppState, saveAppState } from "./sys/storage.js";
 import { initVocabExplorer } from "./vocab-explorer.js";
 import {
+  createVocabAudioServices,
+  formatSpeechUnavailableMessage,
   renderExampleSection,
   renderIntervalPreviews,
+  setupTabSwitching,
   updateSummaryStats,
 } from "./vocab-render.js";
 
 const EXTRA_ROUND_SIZE = 15;
-
-function setupTabSwitching(
-  onReviewOpen: () => void,
-  onExplorerOpen: () => void,
-) {
-  const tabReviewBtn = getButtonElement("tab-review-btn");
-  const tabExplorerBtn = getButtonElement("tab-explorer-btn");
-  const reviewPanel = getEl("panel-review");
-  const explorerPanel = getEl("panel-explorer");
-
-  const setTab = (tab: "review" | "explorer") => {
-    const isReview = tab === "review";
-    tabReviewBtn.classList.toggle("active", isReview);
-    tabReviewBtn.setAttribute("aria-selected", String(isReview));
-    tabExplorerBtn.classList.toggle("active", !isReview);
-    tabExplorerBtn.setAttribute("aria-selected", String(!isReview));
-    reviewPanel.style.display = isReview ? "block" : "none";
-    explorerPanel.style.display = isReview ? "none" : "block";
-    if (isReview) onReviewOpen();
-    else onExplorerOpen();
-  };
-
-  tabReviewBtn.addEventListener("click", () => setTab("review"));
-  tabExplorerBtn.addEventListener("click", () => setTab("explorer"));
-}
 
 class ReviewSessionController {
   private reviewStage = getEl("review-stage");
   private reviewEmpty = getEl("review-empty");
   private keepGoingBtn = getButtonElement("review-keep-going-btn");
   private playAudioBtn = getButtonElement("review-play-audio-btn");
+  private playExampleBtn = getButtonElement("review-play-example-btn");
   private toggleJpBtn = getButtonElement("review-toggle-jp-btn");
   private jpEl = getEl("review-jp");
   private revealBtn = getButtonElement("review-reveal-btn");
@@ -79,6 +56,7 @@ class ReviewSessionController {
     private vocab: VocabEntry[],
     private stories: StoryIndexItem[],
     private player: AudioClipPlayer,
+    private speaker: CantoneseSpeechSpeaker,
     private getState: () => AppState,
     private setState: (next: AppState) => void,
   ) {}
@@ -86,6 +64,11 @@ class ReviewSessionController {
   public init() {
     this.bindEvents();
     this.startSession();
+  }
+
+  public stopAudio() {
+    this.player.pause();
+    this.speaker.cancel();
   }
 
   public startSession(limitOverride?: number) {
@@ -101,10 +84,29 @@ class ReviewSessionController {
     this.renderCurrentCard();
   }
 
+  private pronounceCurrentWord() {
+    const card = this.queue[this.index];
+    if (!card) return;
+    this.audioErrorEl.style.display = "none";
+    this.player.pause();
+    const result = this.speaker.speakWord(
+      card.word.id,
+      this.getState().settings.playbackRate,
+    );
+    if (!result.ok) {
+      this.audioErrorEl.textContent = formatSpeechUnavailableMessage(
+        result.reason,
+        Boolean(card.example),
+      );
+      this.audioErrorEl.style.display = "block";
+    }
+  }
+
   private playCurrentExample() {
     const card = this.queue[this.index];
     if (!card?.example) return;
     this.audioErrorEl.style.display = "none";
+    this.speaker.cancel();
     const url = getStoryAudioUrl(card.example.storyId, card.example.sent);
     void this.player.play(url, this.getState().settings.playbackRate);
   }
@@ -148,6 +150,7 @@ class ReviewSessionController {
   }
 
   private renderCurrentCard() {
+    this.stopAudio();
     const state = this.getState();
     updateSummaryStats(this.vocab, this.stories, state);
     const item = this.queue[this.index];
@@ -177,7 +180,6 @@ class ReviewSessionController {
       ? `Core Top 1,000 · #${item.word.rank}`
       : `Story Word · #${item.word.rank}`;
     getEl("review-word-zh").textContent = item.word.id;
-    this.playAudioBtn.style.display = item.example ? "inline-flex" : "none";
 
     this.jpEl.textContent = item.word.jp;
     this.syncJyutpingVisibility();
@@ -188,13 +190,6 @@ class ReviewSessionController {
         : "";
     renderExampleSection(item);
     renderIntervalPreviews(item.word.id, state);
-
-    const nextCard = this.queue[this.index + 1];
-    if (nextCard?.example) {
-      this.player.preload(
-        getStoryAudioUrl(nextCard.example.storyId, nextCard.example.sent),
-      );
-    }
   }
 
   private syncJyutpingVisibility() {
@@ -229,11 +224,13 @@ class ReviewSessionController {
     this.reviewedThisRound++;
     this.index++;
     this.renderCurrentCard();
-    if (this.queue[this.index]?.example) this.playCurrentExample();
   }
 
   private bindEvents() {
     this.playAudioBtn.addEventListener("click", () =>
+      this.pronounceCurrentWord(),
+    );
+    this.playExampleBtn.addEventListener("click", () =>
       this.playCurrentExample(),
     );
     this.toggleJpBtn.addEventListener("click", () => {
@@ -299,16 +296,7 @@ async function initVocabPage() {
   const setState = (next: AppState) => {
     state = next;
   };
-
-  const audioErrorEl = getEl("review-audio-error");
-  const player = createAudioClipPlayer({
-    onError: () => {
-      audioErrorEl.textContent =
-        "Example audio could not be played. Check your connection.";
-      audioErrorEl.style.display = "block";
-    },
-  });
-  window.addEventListener("beforeunload", () => player.destroy());
+  const { player, reviewSpeaker, explorerSpeaker } = createVocabAudioServices();
 
   try {
     const [stories, vocabDataset] = await Promise.all([
@@ -321,6 +309,7 @@ async function initVocabPage() {
       vocabDataset.words,
       stories,
       player,
+      reviewSpeaker,
       getState,
       setState,
     );
@@ -330,7 +319,7 @@ async function initVocabPage() {
       setState,
       vocab: vocabDataset.words,
       stories,
-      player,
+      speaker: explorerSpeaker,
       onStateMutated: () => {
         explorerDirty = true;
         updateSummaryStats(vocabDataset.words, stories, state);
@@ -339,12 +328,16 @@ async function initVocabPage() {
 
     setupTabSwitching(
       () => {
+        review.stopAudio();
         if (explorerDirty) {
           explorerDirty = false;
           review.startSession();
         }
       },
-      () => explorer.render(),
+      () => {
+        review.stopAudio();
+        explorer.render();
+      },
     );
     review.init();
   } catch (err) {

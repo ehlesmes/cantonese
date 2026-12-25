@@ -104,9 +104,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             id="review-play-audio-btn"
             type="button"
             class="btn btn-sm"
-            aria-label="Play native example sentence audio"
+            aria-label="Pronounce Cantonese word"
           >
-            🔊 Play Example Sentence
+            🔊 Pronounce Word
           </button>
           <button
             id="review-skip-word-btn"
@@ -133,7 +133,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div id="review-example-c" class="review-example-c"></div>
             <div id="review-example-jp" class="review-example-jp"></div>
             <div id="review-example-e" class="review-example-e"></div>
-            <div style="margin-top: 0.4rem; font-size: 0.8rem;">
+            <div class="review-example-footer">
+              <button
+                id="review-play-example-btn"
+                type="button"
+                class="btn btn-sm"
+                aria-label="Play native example sentence audio"
+              >
+                ▶ Play Sentence
+              </button>
               <a id="review-example-link" href="/cantonese/">Open source story &rarr;</a>
             </div>
           </div>
@@ -207,6 +215,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <span id="explorer-count" class="muted" style="font-size: 0.86rem;"></span>
     </div>
 
+    <div id="explorer-audio-error" class="audio-error-banner" role="alert"></div>
     <div id="explorer-list" class="vocab-list"></div>
     <div style="text-align: center; margin-top: 1rem;">
       <button id="explorer-more-btn" type="button" class="btn" style="display: none;">

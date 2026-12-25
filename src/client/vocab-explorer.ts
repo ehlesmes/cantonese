@@ -4,7 +4,6 @@ import type {
   VocabEntry,
   WordMasteryStatus,
 } from "../types/index.js";
-import { getStoryAudioUrl } from "../utils/readiness.js";
 import {
   toggleSavedWord,
   toggleSkippedWord,
@@ -14,9 +13,10 @@ import {
   type VocabExplorerRow,
   type VocabFilterOptions,
 } from "../utils/vocab-filter.js";
-import type { AudioClipPlayer } from "./sys/audio-player.js";
 import { el, getButtonElement, getEl, getInputElement } from "./sys/dom.js";
+import type { CantoneseSpeechSpeaker } from "./sys/speech.js";
 import { saveAppState } from "./sys/storage.js";
+import { formatSpeechUnavailableMessage } from "./vocab-render.js";
 
 const PAGE_SIZE = 50;
 
@@ -25,7 +25,7 @@ export interface ExplorerContext {
   setState: (next: AppState) => void;
   vocab: VocabEntry[];
   stories: StoryIndexItem[];
-  player: AudioClipPlayer;
+  speaker: CantoneseSpeechSpeaker;
   onStateMutated: () => void;
 }
 
@@ -36,30 +36,45 @@ function statusBadgeClass(status: WordMasteryStatus): string {
   return "badge";
 }
 
+function createPronounceButton(
+  wordId: string,
+  ctx: ExplorerContext,
+  audioErrorEl: HTMLElement,
+): HTMLElement | SVGElement {
+  return el("button", {
+    type: "button",
+    className: "btn btn-sm",
+    textContent: "🔊",
+    title: `Pronounce ${wordId}`,
+    "aria-label": `Pronounce ${wordId}`,
+    onClick: () => {
+      audioErrorEl.style.display = "none";
+      const result = ctx.speaker.speakWord(
+        wordId,
+        ctx.getState().settings.playbackRate,
+      );
+      if (!result.ok) {
+        audioErrorEl.textContent = formatSpeechUnavailableMessage(
+          result.reason,
+          false,
+        );
+        audioErrorEl.style.display = "block";
+      }
+    },
+  });
+}
+
 function createVocabRowElement(
   row: VocabExplorerRow,
   state: AppState,
   ctx: ExplorerContext,
+  audioErrorEl: HTMLElement,
   rerender: () => void,
 ): HTMLElement {
   const { entry, status } = row;
   const isSaved = state.savedWords.includes(entry.id);
   const isSkipped = state.skippedWords.includes(entry.id);
-  const example = entry.examples[0] ?? null;
-
-  const audioBtn = example
-    ? el("button", {
-        type: "button",
-        className: "btn btn-sm",
-        textContent: "🔊",
-        title: `Play example: ${example.c}`,
-        "aria-label": `Play example sentence for ${entry.id}`,
-        onClick: () => {
-          const url = getStoryAudioUrl(example.storyId, example.sent);
-          void ctx.player.play(url, ctx.getState().settings.playbackRate);
-        },
-      })
-    : null;
+  const audioBtn = createPronounceButton(entry.id, ctx, audioErrorEl);
 
   const saveBtn = el("button", {
     type: "button",
@@ -115,6 +130,7 @@ export function initVocabExplorer(ctx: ExplorerContext) {
   const searchInput = getInputElement("explorer-search-input");
   const statusSelect = getEl("explorer-status-select") as HTMLSelectElement;
   const countEl = getEl("explorer-count");
+  const audioErrorEl = getEl("explorer-audio-error");
   const listEl = getEl("explorer-list");
   const moreBtn = getButtonElement("explorer-more-btn");
 
@@ -126,6 +142,7 @@ export function initVocabExplorer(ctx: ExplorerContext) {
   let visibleLimit = PAGE_SIZE;
 
   function render() {
+    audioErrorEl.style.display = "none";
     const state = ctx.getState();
     const rows = filterVocabEntries(ctx.vocab, ctx.stories, state, options);
     const slice = rows.slice(0, visibleLimit);
@@ -145,7 +162,9 @@ export function initVocabExplorer(ctx: ExplorerContext) {
 
     const frag = document.createDocumentFragment();
     for (const row of slice) {
-      frag.appendChild(createVocabRowElement(row, state, ctx, render));
+      frag.appendChild(
+        createVocabRowElement(row, state, ctx, audioErrorEl, render),
+      );
     }
     listEl.appendChild(frag);
     moreBtn.style.display = rows.length > visibleLimit ? "inline-flex" : "none";
