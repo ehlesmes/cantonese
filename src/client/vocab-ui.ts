@@ -11,6 +11,7 @@ import {
 } from "../utils/readiness.js";
 import { buildDailyReviewQueue, getEpochDay } from "../utils/srs.js";
 import { applySrsReview, toggleSkippedWord } from "../utils/state-modifiers.js";
+import { getSyllableAudioUrls } from "../utils/syllable-audio.js";
 import {
   getBasePath,
   loadStoriesIndex,
@@ -18,12 +19,10 @@ import {
 } from "./data-loader.js";
 import type { AudioClipPlayer } from "./sys/audio-player.js";
 import { getButtonElement, getEl } from "./sys/dom.js";
-import type { CantoneseSpeechSpeaker } from "./sys/speech.js";
 import { getAppState, saveAppState } from "./sys/storage.js";
 import { initVocabExplorer } from "./vocab-explorer.js";
 import {
-  createVocabAudioServices,
-  formatSpeechUnavailableMessage,
+  createVocabAudioPlayers,
   renderExampleSection,
   renderIntervalPreviews,
   setupTabSwitching,
@@ -56,7 +55,6 @@ class ReviewSessionController {
     private vocab: VocabEntry[],
     private stories: StoryIndexItem[],
     private player: AudioClipPlayer,
-    private speaker: CantoneseSpeechSpeaker,
     private getState: () => AppState,
     private setState: (next: AppState) => void,
   ) {}
@@ -68,7 +66,6 @@ class ReviewSessionController {
 
   public stopAudio() {
     this.player.pause();
-    this.speaker.cancel();
   }
 
   public startSession(limitOverride?: number) {
@@ -87,26 +84,16 @@ class ReviewSessionController {
   private pronounceCurrentWord() {
     const card = this.queue[this.index];
     if (!card) return;
+    const urls = getSyllableAudioUrls(card.word.jp);
+    if (urls.length === 0) return;
     this.audioErrorEl.style.display = "none";
-    this.player.pause();
-    const result = this.speaker.speakWord(
-      card.word.id,
-      this.getState().settings.playbackRate,
-    );
-    if (!result.ok) {
-      this.audioErrorEl.textContent = formatSpeechUnavailableMessage(
-        result.reason,
-        Boolean(card.example),
-      );
-      this.audioErrorEl.style.display = "block";
-    }
+    void this.player.playSequence(urls, this.getState().settings.playbackRate);
   }
 
   private playCurrentExample() {
     const card = this.queue[this.index];
     if (!card?.example) return;
     this.audioErrorEl.style.display = "none";
-    this.speaker.cancel();
     const url = getStoryAudioUrl(card.example.storyId, card.example.sent);
     void this.player.play(url, this.getState().settings.playbackRate);
   }
@@ -141,7 +128,7 @@ class ReviewSessionController {
     if (completedCount === 0 && remaining === 0) {
       titleEl.textContent = "Read your first story to unlock vocabulary";
       descEl.textContent =
-        "Finishing a story unlocks its Core Top-1,000 Cantonese words with native Hong Kong example sentences. You can also unlock all words in Settings.";
+        "Finishing a story unlocks its Core Top-1,000 Cantonese words with native Hong Kong recordings. You can also unlock all words in Settings.";
       return;
     }
     titleEl.textContent = "You're all caught up!";
@@ -180,6 +167,8 @@ class ReviewSessionController {
       ? `Core Top 1,000 · #${item.word.rank}`
       : `Story Word · #${item.word.rank}`;
     getEl("review-word-zh").textContent = item.word.id;
+    const hasSyllableAudio = getSyllableAudioUrls(item.word.jp).length > 0;
+    this.playAudioBtn.style.display = hasSyllableAudio ? "inline-flex" : "none";
 
     this.jpEl.textContent = item.word.jp;
     this.syncJyutpingVisibility();
@@ -296,7 +285,7 @@ async function initVocabPage() {
   const setState = (next: AppState) => {
     state = next;
   };
-  const { player, reviewSpeaker, explorerSpeaker } = createVocabAudioServices();
+  const { reviewPlayer, explorerPlayer } = createVocabAudioPlayers();
 
   try {
     const [stories, vocabDataset] = await Promise.all([
@@ -308,8 +297,7 @@ async function initVocabPage() {
     const review = new ReviewSessionController(
       vocabDataset.words,
       stories,
-      player,
-      reviewSpeaker,
+      reviewPlayer,
       getState,
       setState,
     );
@@ -319,7 +307,7 @@ async function initVocabPage() {
       setState,
       vocab: vocabDataset.words,
       stories,
-      speaker: explorerSpeaker,
+      player: explorerPlayer,
       onStateMutated: () => {
         explorerDirty = true;
         updateSummaryStats(vocabDataset.words, stories, state);
@@ -328,7 +316,7 @@ async function initVocabPage() {
 
     setupTabSwitching(
       () => {
-        review.stopAudio();
+        explorerPlayer.pause();
         if (explorerDirty) {
           explorerDirty = false;
           review.startSession();

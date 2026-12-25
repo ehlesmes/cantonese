@@ -1,6 +1,7 @@
 import type {
   AppState,
   StoryIndexItem,
+  StorySource,
   VocabEntry,
   WordMasteryStatus,
 } from "../types/index.js";
@@ -8,6 +9,7 @@ import { getUnlockedWordIds, getWordStatus } from "./srs.js";
 
 export interface StoryFilterOptions {
   level: number | "all";
+  source?: StorySource | "all";
   adultOnly: boolean;
   verifiedOnly: boolean;
   hideCompleted: boolean;
@@ -19,7 +21,7 @@ function matchesStoryQuery(story: StoryIndexItem, q: string): boolean {
   return (
     story.titleC.toLowerCase().includes(q) ||
     story.titleE.toLowerCase().includes(q) ||
-    story.id.includes(q)
+    story.id.toLowerCase().includes(q)
   );
 }
 
@@ -30,9 +32,13 @@ export function filterStories(
 ): StoryIndexItem[] {
   const completed = new Set(completedStories);
   const q = options.query.trim().toLowerCase();
+  const sourceFilter = options.source ?? "all";
 
   return stories.filter((story) => {
     if (options.level !== "all" && story.level !== options.level) return false;
+    if (sourceFilter !== "all" && (story.source ?? "hbl") !== sourceFilter) {
+      return false;
+    }
     if (options.adultOnly && !story.adult) return false;
     if (options.verifiedOnly && !story.verifTransl) return false;
     if (options.hideCompleted && completed.has(story.id)) return false;

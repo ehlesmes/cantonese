@@ -8,15 +8,15 @@ import {
   toggleSavedWord,
   toggleSkippedWord,
 } from "../utils/state-modifiers.js";
+import { getSyllableAudioUrls } from "../utils/syllable-audio.js";
 import {
   filterVocabEntries,
   type VocabExplorerRow,
   type VocabFilterOptions,
 } from "../utils/vocab-filter.js";
+import type { AudioClipPlayer } from "./sys/audio-player.js";
 import { el, getButtonElement, getEl, getInputElement } from "./sys/dom.js";
-import type { CantoneseSpeechSpeaker } from "./sys/speech.js";
 import { saveAppState } from "./sys/storage.js";
-import { formatSpeechUnavailableMessage } from "./vocab-render.js";
 
 const PAGE_SIZE = 50;
 
@@ -25,7 +25,7 @@ export interface ExplorerContext {
   setState: (next: AppState) => void;
   vocab: VocabEntry[];
   stories: StoryIndexItem[];
-  speaker: CantoneseSpeechSpeaker;
+  player: AudioClipPlayer;
   onStateMutated: () => void;
 }
 
@@ -37,29 +37,21 @@ function statusBadgeClass(status: WordMasteryStatus): string {
 }
 
 function createPronounceButton(
-  wordId: string,
+  entry: VocabEntry,
   ctx: ExplorerContext,
   audioErrorEl: HTMLElement,
-): HTMLElement | SVGElement {
+): HTMLElement | SVGElement | null {
+  const urls = getSyllableAudioUrls(entry.jp);
+  if (urls.length === 0) return null;
   return el("button", {
     type: "button",
     className: "btn btn-sm",
     textContent: "🔊",
-    title: `Pronounce ${wordId}`,
-    "aria-label": `Pronounce ${wordId}`,
+    title: `Pronounce ${entry.id}`,
+    "aria-label": `Pronounce ${entry.id}`,
     onClick: () => {
       audioErrorEl.style.display = "none";
-      const result = ctx.speaker.speakWord(
-        wordId,
-        ctx.getState().settings.playbackRate,
-      );
-      if (!result.ok) {
-        audioErrorEl.textContent = formatSpeechUnavailableMessage(
-          result.reason,
-          false,
-        );
-        audioErrorEl.style.display = "block";
-      }
+      void ctx.player.playSequence(urls, ctx.getState().settings.playbackRate);
     },
   });
 }
@@ -74,7 +66,7 @@ function createVocabRowElement(
   const { entry, status } = row;
   const isSaved = state.savedWords.includes(entry.id);
   const isSkipped = state.skippedWords.includes(entry.id);
-  const audioBtn = createPronounceButton(entry.id, ctx, audioErrorEl);
+  const audioBtn = createPronounceButton(entry, ctx, audioErrorEl);
 
   const saveBtn = el("button", {
     type: "button",

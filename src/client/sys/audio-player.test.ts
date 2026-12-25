@@ -70,6 +70,59 @@ describe("sys/audio-player", () => {
     expect(main.removeEventListener).toHaveBeenCalledTimes(2);
   });
 
+  it("plays multi-clip sequences in order with lookahead preloading and single onEnded", async () => {
+    const main = createFakeAudio(false);
+    const pre = createFakeAudio(false);
+    let callCount = 0;
+    const factory = () =>
+      (callCount++ === 0 ? main : pre) as unknown as HTMLAudioElement;
+
+    const onEnded = vi.fn();
+    const player = createAudioClipPlayer({ onEnded }, factory);
+
+    expect(await player.playSequence([], 1)).toBe(false);
+
+    // Single-clip sequence
+    expect(await player.playSequence(["https://a/hou2.mp3"], 1)).toBe(true);
+    expect(main.src).toBe("https://a/hou2.mp3");
+    main.trigger("ended");
+    expect(onEnded).toHaveBeenCalledTimes(1);
+
+    // Three-clip sequence
+    expect(
+      await player.playSequence(
+        ["https://a/hai6.mp3", "https://a/m4.mp3", "https://a/hai6.mp3"],
+        0.75,
+      ),
+    ).toBe(true);
+    expect(main.src).toBe("https://a/hai6.mp3");
+    expect(pre.src).toBe("https://a/m4.mp3");
+
+    main.trigger("ended");
+    expect(main.src).toBe("https://a/m4.mp3");
+    expect(pre.src).toBe("https://a/hai6.mp3");
+    expect(onEnded).toHaveBeenCalledTimes(1);
+
+    main.trigger("ended");
+    expect(main.src).toBe("https://a/hai6.mp3");
+    expect(onEnded).toHaveBeenCalledTimes(1);
+
+    main.trigger("ended");
+    expect(onEnded).toHaveBeenCalledTimes(2);
+
+    // Pause cancels active sequence
+    expect(
+      await player.playSequence(
+        ["https://a/gung1.mp3", "https://a/jyun2.mp3"],
+        1,
+      ),
+    ).toBe(true);
+    player.pause();
+    main.trigger("ended");
+    expect(main.src).toBe("https://a/gung1.mp3");
+    player.destroy();
+  });
+
   it("handles play rejection and default Audio constructor cleanly", async () => {
     const failing = createFakeAudio(true);
     vi.stubGlobal(
@@ -86,19 +139,42 @@ describe("sys/audio-player", () => {
     player.destroy();
   });
 
-  it("ignores AbortError when switching audio clips rapidly", async () => {
-    const aborting = createFakeAudio(false);
-    const abortErr = new Error("interrupted");
-    abortErr.name = "AbortError";
-    aborting.play.mockRejectedValueOnce(abortErr);
+  it("ignores AbortError and preserves a newer sequence when interrupted", async () => {
+    const main = createFakeAudio(false);
+    const pre = createFakeAudio(false);
+    let callCount = 0;
+    let rejectFirst!: (reason?: unknown) => void;
+    main.play
+      .mockImplementationOnce(
+        () =>
+          new Promise<void>((_resolve, reject) => {
+            rejectFirst = reject;
+          }),
+      )
+      .mockResolvedValue(undefined);
 
     const onError = vi.fn();
     const player = createAudioClipPlayer(
       { onError },
-      () => aborting as unknown as HTMLAudioElement,
+      () => (callCount++ === 0 ? main : pre) as unknown as HTMLAudioElement,
     );
-    expect(await player.play("https://a/01.mp3", 1)).toBe(false);
+
+    const firstPromise = player.play("https://a/01.mp3", 1);
+    const secondPromise = player.playSequence(
+      ["https://a/gung1.mp3", "https://a/jyun2.mp3"],
+      1,
+    );
+    const abortErr = new Error("interrupted");
+    abortErr.name = "AbortError";
+    rejectFirst(abortErr);
+
+    expect(await firstPromise).toBe(false);
+    expect(await secondPromise).toBe(true);
     expect(onError).not.toHaveBeenCalled();
+
+    // Second sequence must remain intact after first promise aborted
+    main.trigger("ended");
+    expect(main.src).toBe("https://a/jyun2.mp3");
     player.destroy();
   });
 });

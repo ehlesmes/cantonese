@@ -54,6 +54,7 @@ const clientMeta = {
     <div class="daily-meta-row">
       <span class="badge badge-accent">Level {story.level}</span>
       <span class="badge">Story #{story.order}</span>
+      {story.source === "sbc" && <span class="badge">Storybooks Canada</span>}
       <span class="badge">{story.sentences.length} sentences</span>
       {story.adult && <span class="badge">Teen/Adult</span>}
       {
@@ -336,10 +337,20 @@ const clientMeta = {
 
   <aside class="story-attrib-card" aria-label="Story attribution">
     <p>
-      <strong>Attribution (CC BY 4.0):</strong>{" "}
-      {story.attribs || "Ham Baang Laang Graded Readers"} &middot;{" "}
+      <strong>Attribution ({story.license ?? "CC BY 4.0"}):</strong>{" "}
+      {
+        story.attribs ||
+          (story.source === "sbc"
+            ? "Storybooks Canada / African Storybook"
+            : "Ham Baang Laang Graded Readers")
+      }{" "}
+      &middot;{" "}
       <a href={story.hblUrl} target="_blank" rel="noopener noreferrer">
-        View original on Ham Baang Laang
+        {
+          story.source === "sbc"
+            ? "View original on Storybooks Canada"
+            : "View original on Ham Baang Laang"
+        }
       </a>
     </p>
   </aside>

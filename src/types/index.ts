@@ -1,6 +1,11 @@
 export const AUDIO_BASE_URL =
   "https://ehlesmes.github.io/cantonese-audio/stories";
 
+export const SYLLABLE_AUDIO_BASE_URL =
+  "https://ehlesmes.github.io/cantonese-audio/syllables";
+
+export type StorySource = "hbl" | "sbc";
+
 export type SrsRating = "again" | "hard" | "good" | "easy";
 
 export type WordMasteryStatus =
@@ -87,6 +92,8 @@ export interface StoryIndexItem {
   top1000Ids: string[];
   hblUrl: string;
   attribs: string;
+  source?: StorySource;
+  license?: string;
 }
 
 export interface StoryDetail {
@@ -100,6 +107,8 @@ export interface StoryDetail {
   hasSwc: boolean;
   hblUrl: string;
   attribs: string;
+  source?: StorySource;
+  license?: string;
   top1000Ids: string[];
   sentences: StorySentence[];
 }

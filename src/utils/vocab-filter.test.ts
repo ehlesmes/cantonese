@@ -140,6 +140,31 @@ describe("vocab-filter utilities", () => {
         query: "nomatch",
       }),
     ).toEqual([]);
+
+    const mixed: StoryIndexItem[] = [
+      stories[0]!,
+      { ...stories[1]!, id: "sbc-0001", source: "sbc" },
+    ];
+    expect(
+      filterStories(mixed, [], {
+        level: "all",
+        source: "sbc",
+        adultOnly: false,
+        verifiedOnly: false,
+        hideCompleted: false,
+        query: "",
+      }).map((s) => s.id),
+    ).toEqual(["sbc-0001"]);
+    expect(
+      filterStories(mixed, [], {
+        level: "all",
+        source: "hbl",
+        adultOnly: false,
+        verifiedOnly: false,
+        hideCompleted: false,
+        query: "",
+      }).map((s) => s.id),
+    ).toEqual(["00001"]);
   });
 
   it("filters vocab by scope, mastery status, and query", () => {

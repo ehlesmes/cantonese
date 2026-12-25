@@ -27,18 +27,18 @@ test.describe("Core Learning Flow E2E Tests", () => {
     // Today's Focus renders first recommended story
     await expect(page.locator("#today-story-body")).toContainText("Level 1");
     await expect(page.locator("#story-library-grid .story-card")).toHaveCount(
-      229,
+      269,
     );
 
-    // Level filter works
+    // Level filter works (22 HBL + 15 Storybooks Canada = 37)
     await page.locator('#level-filter-row button[data-level="1"]').click();
     await expect(page.locator("#story-library-grid .story-card")).toHaveCount(
-      22,
+      37,
     );
 
     // Navigate to Today's Story
     await page.locator("#today-story-actions a").click();
-    await expect(page).toHaveURL(/\/cantonese\/story\/\d+\//);
+    await expect(page).toHaveURL(/\/cantonese\/story\/[\w-]+\//);
 
     // Wait for client script hydration on static story page
     const reader = page.locator("#story-reader");
@@ -314,60 +314,39 @@ test.describe("Core Learning Flow E2E Tests", () => {
     await expect(page.locator("#unlock-list-wrap")).toHaveClass(/has-overflow/);
   });
 
-  test("vocab review does not auto-play and pronounces only the word on click", async ({
+  test("vocab review uses recorded syllable MP3s with no auto-play, and Storybooks Canada stories work end-to-end", async ({
     page,
   }) => {
     const pageErrors: string[] = [];
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
-    const audioRequests: string[] = [];
-    await page.route(
-      "https://ehlesmes.github.io/cantonese-audio/**",
-      (route) => {
-        audioRequests.push(route.request().url());
-        return route.fulfill({
-          status: 200,
-          contentType: "audio/mpeg",
-          body: Buffer.alloc(0),
-        });
-      },
-    );
-
-    // Stub speechSynthesis + SpeechSynthesisUtterance with a Hong Kong Cantonese voice
     await page.addInitScript(() => {
-      const spoken: Array<{ text: string; lang: string; rate: number }> = [];
-      (window as unknown as { __spoken: typeof spoken }).__spoken = spoken;
-      const fakeVoice = {
-        default: true,
-        lang: "zh-HK",
-        localService: true,
-        name: "Sinji",
-        voiceURI: "Sinji",
+      const urls: string[] = [];
+      (window as unknown as { __playedUrls: string[] }).__playedUrls = urls;
+      HTMLMediaElement.prototype.play = function () {
+        urls.push(this.src);
+        return Promise.resolve();
       };
-      class FakeUtterance {
-        public lang = "";
-        public rate = 1;
-        public voice: unknown = null;
-        public onerror: ((ev: unknown) => void) | null = null;
-        public constructor(public text: string) {}
-      }
-      Object.defineProperty(window, "SpeechSynthesisUtterance", {
-        configurable: true,
-        value: FakeUtterance,
-      });
-      Object.defineProperty(window, "speechSynthesis", {
-        configurable: true,
-        value: {
-          getVoices: () => [fakeVoice],
-          cancel: () => {},
-          speak: (u: { text: string; lang: string; rate: number }) => {
-            spoken.push({ text: u.text, lang: u.lang, rate: u.rate });
-          },
-        },
-      });
     });
 
-    // Enable all vocab so we have multiple cards ready immediately
+    // 1. Filter library to Storybooks Canada (40 stories) and open one
+    await page.goto("/cantonese/");
+    await page.locator("#filter-source-select").selectOption("sbc");
+    await expect(page.locator("#story-library-grid .story-card")).toHaveCount(
+      40,
+    );
+    await page.locator("#story-library-grid .story-card").first().click();
+    await expect(page).toHaveURL(/\/cantonese\/story\/sbc-\d{4}\//);
+    await expect(page.locator("#story-reader")).toHaveAttribute(
+      "data-ready",
+      "true",
+    );
+    await expect(page.locator(".story-attrib-card")).toContainText(
+      "Storybooks Canada",
+    );
+    await expect(page.locator(".word-token").first()).toBeVisible();
+
+    // 2. Vocab review: unlock all so multiple cards are ready immediately
     await page.goto("/cantonese/settings/");
     await page.locator("#setting-unlock-all").check();
     await page.goto("/cantonese/vocab/");
@@ -378,52 +357,43 @@ test.describe("Core Learning Flow E2E Tests", () => {
     );
     await expect(page.locator("#review-play-example-btn")).toBeHidden();
 
-    // Opening review must NOT auto-play anything
-    expect(audioRequests).toHaveLength(0);
-    const spokenInitially = await page.evaluate(
-      () =>
-        (window as unknown as { __spoken: Array<{ text: string }> }).__spoken
-          .length,
-    );
-    expect(spokenInitially).toBe(0);
+    const getPlayed = () =>
+      page.evaluate(
+        () => (window as unknown as { __playedUrls: string[] }).__playedUrls,
+      );
 
-    // Clicking "Pronounce Word" speaks ONLY the word/character, not the full sentence
-    const firstWord = (
-      (await page.locator("#review-word-zh").textContent()) ?? ""
-    ).trim();
+    // Opening review must NOT auto-play anything
+    expect(await getPlayed()).toEqual([]);
+
+    // Clicking "Pronounce Word" plays recorded syllable MP3, NOT a story sentence MP3
     await page.locator("#review-play-audio-btn").click();
-    const spokenAfterClick = await page.evaluate(
-      () =>
-        (
-          window as unknown as {
-            __spoken: Array<{ text: string; lang: string }>;
-          }
-        ).__spoken,
+    const afterWordClick = await getPlayed();
+    expect(afterWordClick).toHaveLength(1);
+    expect(afterWordClick[0]).toMatch(
+      /^https:\/\/ehlesmes\.github\.io\/cantonese-audio\/syllables\/[a-z]+[1-6]\.mp3$/,
     );
-    expect(spokenAfterClick).toEqual([
-      { text: firstWord, lang: "zh-HK", rate: 1 },
-    ]);
-    expect(audioRequests).toHaveLength(0);
 
     // Reveal answer -> optional Play Sentence button becomes visible, still no auto-play
     await page.locator("#review-reveal-btn").click();
     await expect(page.locator("#review-play-example-btn")).toBeVisible();
-    expect(audioRequests).toHaveLength(0);
+    expect(await getPlayed()).toHaveLength(1);
 
-    // Grading "Good" advances to card 2 and must NOT auto-play either speech or sentence MP3
+    // Explicit click on Play Sentence plays the full story sentence MP3
+    await page.locator("#review-play-example-btn").click();
+    const afterSentenceClick = await getPlayed();
+    expect(afterSentenceClick).toHaveLength(2);
+    expect(afterSentenceClick[1]).toMatch(
+      /^https:\/\/ehlesmes\.github\.io\/cantonese-audio\/stories\/[\w-]+\/\d+\.mp3$/,
+    );
+
+    // Grading "Good" advances to card 2 and must NOT auto-play anything
     await page.locator('button[data-rating="good"]').click();
     await expect(page.locator("#review-progress-label")).toContainText(
       "Card 2 of",
     );
-    expect(audioRequests).toHaveLength(0);
-    const spokenCountAfterAdvance = await page.evaluate(
-      () =>
-        (window as unknown as { __spoken: Array<{ text: string }> }).__spoken
-          .length,
-    );
-    expect(spokenCountAfterAdvance).toBe(1);
+    expect(await getPlayed()).toHaveLength(2);
 
-    // Clicking speaker icon in Word Explorer also speaks ONLY the word
+    // Clicking speaker icon in Word Explorer plays recorded syllable MP3
     await page.locator("#tab-explorer-btn").click();
     const firstRow = page.locator("#explorer-list .vocab-row").first();
     const explorerWord = (
@@ -432,12 +402,11 @@ test.describe("Core Learning Flow E2E Tests", () => {
     await firstRow
       .getByRole("button", { name: `Pronounce ${explorerWord}` })
       .click();
-    const spokenFinal = await page.evaluate(
-      () =>
-        (window as unknown as { __spoken: Array<{ text: string }> }).__spoken,
+    const finalPlayed = await getPlayed();
+    expect(finalPlayed).toHaveLength(3);
+    expect(finalPlayed[2]).toMatch(
+      /^https:\/\/ehlesmes\.github\.io\/cantonese-audio\/syllables\/[a-z]+[1-6]\.mp3$/,
     );
-    expect(spokenFinal[spokenFinal.length - 1]?.text).toBe(explorerWord);
-    expect(audioRequests).toHaveLength(0);
     expect(pageErrors).toEqual([]);
   });
 });

@@ -1,6 +1,7 @@
 import type {
   AppState,
   StoryIndexItem,
+  StorySource,
   VocabMetaEntry,
 } from "../types/index.js";
 import {
@@ -51,7 +52,7 @@ function renderTodayStory(
     body.append(
       el("div", {
         className: "daily-story-title-c",
-        textContent: "All 229 stories completed!",
+        textContent: `All ${stories.length} stories completed!`,
       }),
       el("p", {
         className: "daily-story-title-e",
@@ -179,6 +180,7 @@ function buildStoryCard(
   const topBadges = el("div", { className: "daily-meta-row" }, [
     badge(`Lv ${story.level}`, "badge-accent"),
     badge(`#${story.order}`),
+    story.source === "sbc" ? badge("Storybooks Canada") : null,
     story.adult ? badge("Teen/Adult") : null,
   ]);
 
@@ -254,6 +256,7 @@ async function initHomePage() {
   const state = getAppState();
   const filters: StoryFilterOptions = {
     level: "all",
+    source: "all",
     adultOnly: false,
     verifiedOnly: false,
     hideCompleted: false,
@@ -285,12 +288,14 @@ async function initHomePage() {
     });
 
     const searchInput = getInputElement("story-search-input");
+    const sourceSelect = getEl("filter-source-select") as HTMLSelectElement;
     const adultCheck = getInputElement("filter-adult-only");
     const verifiedCheck = getInputElement("filter-verified-only");
     const hideCompletedCheck = getInputElement("filter-hide-completed");
 
     const onFilterChange = () => {
       filters.query = searchInput.value;
+      filters.source = sourceSelect.value as StorySource | "all";
       filters.adultOnly = adultCheck.checked;
       filters.verifiedOnly = verifiedCheck.checked;
       filters.hideCompleted = hideCompletedCheck.checked;
@@ -298,6 +303,7 @@ async function initHomePage() {
     };
 
     searchInput.addEventListener("input", onFilterChange);
+    sourceSelect.addEventListener("change", onFilterChange);
     adultCheck.addEventListener("change", onFilterChange);
     verifiedCheck.addEventListener("change", onFilterChange);
     hideCompletedCheck.addEventListener("change", onFilterChange);

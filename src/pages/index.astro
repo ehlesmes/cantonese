@@ -1,10 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import storiesIndexRaw from "../data/stories-index.json";
+
+const totalStories = storiesIndexRaw.length;
 ---
 
 <BaseLayout
   title="Stories"
-  description="229 graded spoken Hong Kong Cantonese stories ordered for smooth daily comprehension."
+  description={`${totalStories} graded spoken Hong Kong Cantonese stories ordered for smooth daily comprehension.`}
 >
   <section class="daily-grid" aria-label="Today's study focus">
     <article class="card daily-card" id="today-story-card">
@@ -38,7 +41,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           Grammar &amp; Tones Guide &rarr;
         </a>
         <span id="library-count" class="muted" style="font-size: 0.88rem;">
-          229 graded stories
+          {totalStories} graded stories
         </span>
       </div>
     </div>
@@ -70,6 +73,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           class="text-input"
           placeholder="Search Cantonese title, English title, or ID..."
         />
+        <label for="filter-source-select" class="sr-only">Filter by collection</label>
+        <select
+          id="filter-source-select"
+          class="text-input"
+          style="flex: 0 0 auto; min-width: 170px;"
+        >
+          <option value="all">All Collections</option>
+          <option value="hbl">Ham Baang Laang</option>
+          <option value="sbc">Storybooks Canada</option>
+        </select>
         <label class="toggle-label">
           <input type="checkbox" id="filter-adult-only" />
           Teen/Adult

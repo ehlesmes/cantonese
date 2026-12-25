@@ -12,10 +12,6 @@ import {
   type AudioClipPlayer,
 } from "./sys/audio-player.js";
 import { getButtonElement, getEl } from "./sys/dom.js";
-import {
-  createCantoneseSpeaker,
-  type CantoneseSpeechSpeaker,
-} from "./sys/speech.js";
 
 function formatIntervalDays(days: number): string {
   if (days < 30) return `${days}d`;
@@ -45,19 +41,6 @@ export function renderIntervalPreviews(wordId: string, state: AppState) {
       preview.interval,
     );
   }
-}
-
-export function formatSpeechUnavailableMessage(
-  reason: "unsupported" | "no-cantonese-voice",
-  includeSentenceHint: boolean,
-): string {
-  const hint = includeSentenceHint
-    ? " You can still reveal the answer to play the native example sentence."
-    : "";
-  if (reason === "no-cantonese-voice") {
-    return `No Hong Kong Cantonese (zh-HK) voice is installed on this browser.${hint}`;
-  }
-  return `Single-word speech is not supported in this browser.${hint}`;
 }
 
 export function renderExampleSection(item: ReviewCardItem) {
@@ -99,43 +82,37 @@ export function setupTabSwitching(
   tabExplorerBtn.addEventListener("click", () => setTab("explorer"));
 }
 
-export interface VocabAudioServices {
-  player: AudioClipPlayer;
-  reviewSpeaker: CantoneseSpeechSpeaker;
-  explorerSpeaker: CantoneseSpeechSpeaker;
+export interface VocabAudioPlayers {
+  reviewPlayer: AudioClipPlayer;
+  explorerPlayer: AudioClipPlayer;
 }
 
-export function createVocabAudioServices(): VocabAudioServices {
-  const audioErrorEl = getEl("review-audio-error");
-  const explorerAudioErrorEl = getEl("explorer-audio-error");
+export function createVocabAudioPlayers(): VocabAudioPlayers {
+  const reviewErrorEl = getEl("review-audio-error");
+  const explorerErrorEl = getEl("explorer-audio-error");
   const showError = (el: HTMLElement, message: string) => {
     el.textContent = message;
     el.style.display = "block";
   };
-  const player = createAudioClipPlayer({
+
+  const reviewPlayer = createAudioClipPlayer({
     onError: () =>
       showError(
-        audioErrorEl,
-        "Example audio could not be played. Check your connection.",
+        reviewErrorEl,
+        "Audio could not be played. Check your connection and try again.",
       ),
   });
-  const reviewSpeaker = createCantoneseSpeaker({
+  const explorerPlayer = createAudioClipPlayer({
     onError: () =>
       showError(
-        audioErrorEl,
-        "Word pronunciation failed in this browser. Try again or play the example sentence after revealing.",
+        explorerErrorEl,
+        "Word audio could not be played. Check your connection and try again.",
       ),
   });
-  const explorerSpeaker = createCantoneseSpeaker({
-    onError: () =>
-      showError(
-        explorerAudioErrorEl,
-        "Word pronunciation failed in this browser.",
-      ),
-  });
+
   window.addEventListener("beforeunload", () => {
-    player.destroy();
-    reviewSpeaker.cancel();
+    reviewPlayer.destroy();
+    explorerPlayer.destroy();
   });
-  return { player, reviewSpeaker, explorerSpeaker };
+  return { reviewPlayer, explorerPlayer };
 }
