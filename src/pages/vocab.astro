@@ -75,10 +75,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <div id="review-stage" style="display: none;">
       <div
-        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; font-size: 0.86rem;"
+        style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.45rem; font-size: 0.86rem;"
       >
         <span id="review-progress-label" class="muted">Card 1 of 25</span>
-        <span id="review-card-kind" class="badge badge-accent">Due</span>
+        <div style="display: flex; align-items: center; gap: 0.45rem;">
+          <button
+            id="review-toggle-jp-btn"
+            type="button"
+            class="chip active"
+            aria-pressed="true"
+          >
+            Jyutping
+          </button>
+          <span id="review-card-kind" class="badge badge-accent">Due</span>
+        </div>
       </div>
       <div class="progress-track" style="margin-bottom: 1rem;">
         <div id="review-progress-fill" class="progress-fill" style="width: 0%;"></div>
@@ -87,6 +97,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <article class="card review-card">
         <div id="review-rank-badge" class="badge">Core #1</div>
         <div id="review-word-zh" class="review-word-zh"></div>
+        <div id="review-jp" class="review-jp"></div>
 
         <div class="review-audio-row">
           <button
@@ -115,7 +126,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
 
         <div id="review-answer-panel" class="review-answer-panel" style="display: none;">
-          <div id="review-jp" class="review-jp"></div>
           <div id="review-gloss" class="review-gloss"></div>
           <div id="review-alts" class="muted" style="font-size: 0.88rem;"></div>
 

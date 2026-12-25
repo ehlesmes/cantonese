@@ -9,12 +9,7 @@ import {
   getStoryAudioUrl,
   pickNextRecommendedStory,
 } from "../utils/readiness.js";
-import {
-  buildDailyReviewQueue,
-  countReviewSummary,
-  getEpochDay,
-  gradeSrsCard,
-} from "../utils/srs.js";
+import { buildDailyReviewQueue, getEpochDay } from "../utils/srs.js";
 import { applySrsReview, toggleSkippedWord } from "../utils/state-modifiers.js";
 import {
   getBasePath,
@@ -28,52 +23,13 @@ import {
 import { getButtonElement, getEl } from "./sys/dom.js";
 import { getAppState, saveAppState } from "./sys/storage.js";
 import { initVocabExplorer } from "./vocab-explorer.js";
+import {
+  renderExampleSection,
+  renderIntervalPreviews,
+  updateSummaryStats,
+} from "./vocab-render.js";
 
 const EXTRA_ROUND_SIZE = 15;
-
-function formatIntervalDays(days: number): string {
-  if (days < 30) return `${days}d`;
-  return `${Math.round((days / 30) * 10) / 10}mo`;
-}
-
-function updateSummaryStats(
-  vocab: VocabEntry[],
-  stories: StoryIndexItem[],
-  state: AppState,
-) {
-  const summary = countReviewSummary(vocab, stories, state, getEpochDay());
-  getEl("stat-due").textContent = String(summary.dueCount);
-  getEl("stat-waiting").textContent = String(summary.waitingCount);
-  getEl("stat-learning").textContent = String(summary.learningCount);
-  getEl("stat-mastered").textContent = `${summary.coreMasteredCount} / 1,000`;
-  return summary;
-}
-
-function renderIntervalPreviews(wordId: string, state: AppState) {
-  const today = getEpochDay();
-  const current = state.srs[wordId];
-  const ratings: SrsRating[] = ["again", "hard", "good", "easy"];
-  for (const rating of ratings) {
-    const preview = gradeSrsCard(current, rating, today);
-    getEl(`interval-${rating}`).textContent = formatIntervalDays(
-      preview.interval,
-    );
-  }
-}
-
-function renderExampleSection(item: ReviewCardItem) {
-  const box = getEl("review-example-box");
-  if (!item.example) {
-    box.style.display = "none";
-    return;
-  }
-  box.style.display = "block";
-  getEl("review-example-c").textContent = item.example.c;
-  getEl("review-example-jp").textContent = item.example.jp;
-  getEl("review-example-e").textContent = item.example.e;
-  const link = getEl("review-example-link") as HTMLAnchorElement;
-  link.href = `${getBasePath()}/story/${item.example.storyId}/`;
-}
 
 function setupTabSwitching(
   onReviewOpen: () => void,
@@ -105,6 +61,8 @@ class ReviewSessionController {
   private reviewEmpty = getEl("review-empty");
   private keepGoingBtn = getButtonElement("review-keep-going-btn");
   private playAudioBtn = getButtonElement("review-play-audio-btn");
+  private toggleJpBtn = getButtonElement("review-toggle-jp-btn");
+  private jpEl = getEl("review-jp");
   private revealBtn = getButtonElement("review-reveal-btn");
   private skipWordBtn = getButtonElement("review-skip-word-btn");
   private frontActions = getEl("review-front-actions");
@@ -114,6 +72,7 @@ class ReviewSessionController {
   private queue: ReviewCardItem[] = [];
   private index = 0;
   private isRevealed = false;
+  private showFrontJyutping = true;
   private reviewedThisRound = 0;
 
   constructor(
@@ -220,7 +179,8 @@ class ReviewSessionController {
     getEl("review-word-zh").textContent = item.word.id;
     this.playAudioBtn.style.display = item.example ? "inline-flex" : "none";
 
-    getEl("review-jp").textContent = item.word.jp;
+    this.jpEl.textContent = item.word.jp;
+    this.syncJyutpingVisibility();
     getEl("review-gloss").textContent = item.word.gloss;
     getEl("review-alts").textContent =
       item.word.altGlosses.length > 0
@@ -237,11 +197,22 @@ class ReviewSessionController {
     }
   }
 
+  private syncJyutpingVisibility() {
+    this.jpEl.style.display =
+      this.showFrontJyutping || this.isRevealed ? "block" : "none";
+    this.toggleJpBtn.classList.toggle("active", this.showFrontJyutping);
+    this.toggleJpBtn.setAttribute(
+      "aria-pressed",
+      String(this.showFrontJyutping),
+    );
+  }
+
   private revealAnswer() {
     if (this.isRevealed || !this.queue[this.index]) return;
     this.isRevealed = true;
     this.frontActions.style.display = "none";
     this.answerPanel.style.display = "block";
+    this.syncJyutpingVisibility();
   }
 
   private submitRating(rating: SrsRating) {
@@ -265,6 +236,10 @@ class ReviewSessionController {
     this.playAudioBtn.addEventListener("click", () =>
       this.playCurrentExample(),
     );
+    this.toggleJpBtn.addEventListener("click", () => {
+      this.showFrontJyutping = !this.showFrontJyutping;
+      this.syncJyutpingVisibility();
+    });
     this.revealBtn.addEventListener("click", () => this.revealAnswer());
 
     this.skipWordBtn.addEventListener("click", () => {

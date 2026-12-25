@@ -87,6 +87,8 @@ test.describe("Core Learning Flow E2E Tests", () => {
     await expect(page).toHaveURL(/\/cantonese\/vocab\//);
     await expect(page.locator("#review-stage")).toBeVisible();
     await expect(page.locator("#review-word-zh")).not.toBeEmpty();
+    await expect(page.locator("#review-jp")).toBeVisible();
+    await expect(page.locator("#review-jp")).not.toBeEmpty();
 
     // Reveal answer and grade "Good"
     await page.locator("#review-reveal-btn").click();
