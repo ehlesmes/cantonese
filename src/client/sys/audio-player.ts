@@ -43,10 +43,11 @@ async function startClip(
     await audio.play();
     return true;
   } catch (err: unknown) {
-    if (token === state.token) {
-      state.urls = [];
-      state.index = 0;
+    if (token !== state.token) {
+      return false;
     }
+    state.urls = [];
+    state.index = 0;
     if (err instanceof Error && err.name === "AbortError") {
       return false;
     }

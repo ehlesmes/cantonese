@@ -765,16 +765,25 @@ h3 {
   border-bottom: 2px dotted var(--secondary-color);
 }
 
-.word-token ruby {
+.word-token ruby,
+.char-token ruby {
   ruby-position: over;
 }
 
-.word-token rt {
+.word-token rt,
+.char-token rt {
   font-family: var(--font-body);
   font-size: 0.66rem;
   font-weight: 500;
   color: var(--text-muted);
   letter-spacing: 0.01em;
+}
+
+.char-token {
+  display: inline-block;
+  padding: 0 2px;
+  margin: 0 1px;
+  vertical-align: baseline;
 }
 
 .punct-token {
@@ -796,7 +805,8 @@ h3 {
 }
 
 /* Scaffolding states on reader container */
-.story-reader.hide-jyutping .word-token rt {
+.story-reader.hide-jyutping .word-token rt,
+.story-reader.hide-jyutping .char-token rt {
   display: none;
 }
 

@@ -373,8 +373,18 @@ test.describe("Core Learning Flow E2E Tests", () => {
       /^https:\/\/ehlesmes\.github\.io\/cantonese-audio\/syllables\/[a-z]+[1-6]\.mp3$/,
     );
 
-    // Reveal answer -> optional Play Sentence button becomes visible, still no auto-play
+    // Toggling Jyutping off hides it on the front, shows it upon reveal, and keeps it hidden on card 2's front
+    await expect(page.locator("#review-jp")).toBeVisible();
+    await page.locator("#review-toggle-jp-btn").click();
+    await expect(page.locator("#review-toggle-jp-btn")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    await expect(page.locator("#review-jp")).toBeHidden();
+
+    // Reveal answer -> Jyutping + optional Play Sentence button become visible, still no auto-play
     await page.locator("#review-reveal-btn").click();
+    await expect(page.locator("#review-jp")).toBeVisible();
     await expect(page.locator("#review-play-example-btn")).toBeVisible();
     expect(await getPlayed()).toHaveLength(1);
 
@@ -386,11 +396,12 @@ test.describe("Core Learning Flow E2E Tests", () => {
       /^https:\/\/ehlesmes\.github\.io\/cantonese-audio\/stories\/[\w-]+\/\d+\.mp3$/,
     );
 
-    // Grading "Good" advances to card 2 and must NOT auto-play anything
+    // Grading "Good" advances to card 2, keeps front Jyutping hidden, and must NOT auto-play anything
     await page.locator('button[data-rating="good"]').click();
     await expect(page.locator("#review-progress-label")).toContainText(
       "Card 2 of",
     );
+    await expect(page.locator("#review-jp")).toBeHidden();
     expect(await getPlayed()).toHaveLength(2);
 
     // Clicking speaker icon in Word Explorer plays recorded syllable MP3

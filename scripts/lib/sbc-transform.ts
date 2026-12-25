@@ -2,14 +2,30 @@ import type {
   StoryDetail,
   StoryIndexItem,
   StorySentence,
-  StoryToken,
 } from "../../src/types/index.js";
-import { hasCjk } from "./hbl-transform.js";
+import {
+  buildHblWordDict,
+  cleanDictGloss,
+  EXCLUDED_SBC_COMPOUNDS,
+  EXTRA_CANTO_ENTRIES,
+  isPureCjk,
+  parseCantoReadingsLines,
+  parseCcCantoLines,
+  tokenizeCantoneseSentence,
+  type CantoDictEntry,
+} from "./sbc-dict.js";
 
-export interface CantoDictEntry {
-  jp: string;
-  gloss: string;
-}
+export {
+  buildHblWordDict,
+  cleanDictGloss,
+  EXCLUDED_SBC_COMPOUNDS,
+  EXTRA_CANTO_ENTRIES,
+  isPureCjk,
+  parseCantoReadingsLines,
+  parseCcCantoLines,
+  tokenizeCantoneseSentence,
+  type CantoDictEntry,
+};
 
 export interface ParsedSbcPage {
   pg: number;
@@ -32,17 +48,6 @@ export interface ParsedSbcStory {
   sourceUrl: string;
   pages: ParsedSbcPage[];
 }
-
-export const EXTRA_CANTO_ENTRIES: Record<string, CantoDictEntry> = {
-  响: { jp: "hoeng2", gloss: "at; in (colloquial variant of 喺)" },
-  哞: { jp: "mou1", gloss: "moo (sound of a cow)" },
-  噅: { jp: "fai1", gloss: "whinny; neigh" },
-  擝: { jp: "mang1", gloss: "pull; tug" },
-  斫: { jp: "zoek3", gloss: "chop; hack" },
-  氊: { jp: "zin1", gloss: "felt; blanket" },
-  綑: { jp: "kwan2", gloss: "bind; tie up" },
-  "𢫏": { jp: "kam2", gloss: "cover; lid over" },
-};
 
 function decodeHtmlEntities(input: string): string {
   return input
@@ -141,105 +146,6 @@ export function parseSbcStoryHtml(
     sourceUrl: `https://www.storybookscanada.ca/stories/yue/${rawId}/`,
     pages,
   };
-}
-
-export function cleanDictGloss(rawGlosses: string): string {
-  const parts = rawGlosses
-    .split("/")
-    .map((g) => g.trim())
-    .filter(
-      (g) =>
-        g.length > 0 &&
-        !g.startsWith("CL:") &&
-        !g.startsWith("variant of") &&
-        !g.startsWith("old variant of"),
-    );
-  const picked = parts[0] ?? rawGlosses.split("/")[0]!.trim();
-  return picked.replace(/^\([^)]+\)\s*/, "").trim() || picked;
-}
-
-export function parseCcCantoLines(text: string): Map<string, CantoDictEntry> {
-  const map = new Map<string, CantoDictEntry>();
-  const lineRe = /^(\S+)\s+\S+\s+\[[^\]]*\]\s+\{([^}]+)\}\s+\/(.+)\//;
-  for (const line of text.split(/\r?\n/)) {
-    if (!line || line.startsWith("#")) continue;
-    const m = line.match(lineRe);
-    if (!m?.[1] || !m[2] || !m[3]) continue;
-    const trad = m[1];
-    if (!map.has(trad)) {
-      map.set(trad, { jp: m[2].trim(), gloss: cleanDictGloss(m[3]) });
-    }
-  }
-  return map;
-}
-
-export function parseCantoReadingsLines(text: string): Map<string, string> {
-  const map = new Map<string, string>();
-  const lineRe = /^(\S+)\s+\S+\s+\[[^\]]*\]\s+\{([^}]+)\}/;
-  for (const line of text.split(/\r?\n/)) {
-    if (!line || line.startsWith("#")) continue;
-    const m = line.match(lineRe);
-    if (!m?.[1] || !m[2]) continue;
-    const chars = [...m[1]];
-    if (chars.length === 1 && !map.has(m[1])) {
-      map.set(m[1], m[2].trim());
-    }
-  }
-  return map;
-}
-
-export function tokenizeCantoneseSentence(
-  text: string,
-  dict: Map<string, CantoDictEntry>,
-  charJp: Map<string, string>,
-  maxWordLen: number = 6,
-): StoryToken[] {
-  const chars = [...text];
-  const tokens: StoryToken[] = [];
-  let i = 0;
-
-  while (i < chars.length) {
-    const ch = chars[i]!;
-    if (!hasCjk(ch)) {
-      let j = i + 1;
-      while (j < chars.length && !hasCjk(chars[j]!)) {
-        j += 1;
-      }
-      const seg = chars.slice(i, j).join("").trim();
-      if (seg) {
-        tokens.push({ c: seg, jp: "", e: "" });
-      }
-      i = j;
-      continue;
-    }
-
-    let matched: { word: string; entry: CantoDictEntry } | null = null;
-    const limit = Math.min(maxWordLen, chars.length - i);
-    for (let len = limit; len >= 1; len -= 1) {
-      const candidate = chars.slice(i, i + len).join("");
-      const entry = dict.get(candidate);
-      if (entry) {
-        matched = { word: candidate, entry };
-        break;
-      }
-    }
-
-    if (matched) {
-      const { word, entry } = matched;
-      const tok: StoryToken = { c: word, jp: entry.jp, e: entry.gloss };
-      if (entry.gloss.length > 0) {
-        tok.w = word;
-      }
-      tokens.push(tok);
-      i += [...word].length;
-    } else {
-      const jp = charJp.get(ch) ?? "";
-      tokens.push({ c: ch, jp, e: "" });
-      i += 1;
-    }
-  }
-
-  return tokens;
 }
 
 export function buildSbcAttribs(story: ParsedSbcStory): string {

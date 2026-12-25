@@ -175,6 +175,29 @@ describe("sys/audio-player", () => {
     // Second sequence must remain intact after first promise aborted
     main.trigger("ended");
     expect(main.src).toBe("https://a/jyun2.mp3");
+
+    // Stale non-AbortError rejection from an older play() must not call onError
+    let rejectStale!: (reason?: unknown) => void;
+    main.play
+      .mockImplementationOnce(
+        () =>
+          new Promise<void>((_resolve, reject) => {
+            rejectStale = reject;
+          }),
+      )
+      .mockResolvedValue(undefined);
+    const stalePromise = player.play("https://a/bad.mp3", 1);
+    const freshPromise = player.play("https://a/ok.mp3", 1);
+    rejectStale(new Error("NotSupportedError"));
+    expect(await stalePromise).toBe(false);
+    expect(await freshPromise).toBe(true);
+    expect(onError).not.toHaveBeenCalled();
+
+    // Active AbortError (same token) still suppresses onError cleanly
+    main.play.mockRejectedValueOnce(abortErr);
+    expect(await player.play("https://a/aborted.mp3", 1)).toBe(false);
+    expect(onError).not.toHaveBeenCalled();
+
     player.destroy();
   });
 });

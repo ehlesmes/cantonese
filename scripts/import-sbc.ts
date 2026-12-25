@@ -17,6 +17,7 @@ import {
   type SpokenRefItem,
 } from "./lib/hbl-vocab.js";
 import {
+  buildHblWordDict,
   buildSbcStoryRecord,
   EXTRA_CANTO_ENTRIES,
   parseCantoReadingsLines,
@@ -31,27 +32,15 @@ function getArg(argv: string[], flag: string): string | null {
 }
 
 function loadDictionary(
-  existingVocab: VocabDataset,
+  hblDetails: StoryDetail[],
   ccCantoPath: string | null,
   readingsPath: string | null,
   hblCharsPath: string | null,
 ): { dict: Map<string, CantoDictEntry>; charJp: Map<string, string> } {
-  const dict = ccCantoPath
-    ? parseCcCantoLines(fs.readFileSync(ccCantoPath, "utf-8"))
-    : new Map<string, CantoDictEntry>();
   const charJp = readingsPath
     ? parseCantoReadingsLines(fs.readFileSync(readingsPath, "utf-8"))
     : new Map<string, string>();
 
-  for (const [word, entry] of Object.entries(EXTRA_CANTO_ENTRIES)) {
-    dict.set(word, entry);
-    charJp.set(word, entry.jp);
-  }
-  for (const w of existingVocab.words) {
-    if (w.jp && w.gloss) {
-      dict.set(w.id, { jp: w.jp, gloss: w.gloss });
-    }
-  }
   if (hblCharsPath && fs.existsSync(hblCharsPath)) {
     const rawChars = parseColumnarRows<RawChar>(
       JSON.parse(fs.readFileSync(hblCharsPath, "utf-8")) as ColumnarJson,
@@ -62,6 +51,23 @@ function loadDictionary(
       if ([...ch].length === 1 && jp) {
         charJp.set(ch, jp);
       }
+    }
+  }
+
+  const dict = ccCantoPath
+    ? parseCcCantoLines(fs.readFileSync(ccCantoPath, "utf-8"), charJp)
+    : new Map<string, CantoDictEntry>();
+
+  // Overlay verified pure-CJK HBL words (never reading merged vocab.json!)
+  for (const [word, entry] of buildHblWordDict(hblDetails).entries()) {
+    dict.set(word, entry);
+  }
+
+  // Apply explicit Cantonese overrides last so re-runs are 100% idempotent
+  for (const [word, entry] of Object.entries(EXTRA_CANTO_ENTRIES)) {
+    dict.set(word, entry);
+    if ([...word].length === 1) {
+      charJp.set(word, entry.jp);
     }
   }
   return { dict, charJp };
@@ -142,15 +148,28 @@ function writeMergedOutputs(
   );
 }
 
-function loadStoryDetails(
-  sbcDir: string,
+function loadHblDetails(
   srcStoriesDir: string,
   hblOnlyIndex: StoryIndexItem[],
+): StoryDetail[] {
+  return hblOnlyIndex.map((hbl) => {
+    const detail = JSON.parse(
+      fs.readFileSync(path.join(srcStoriesDir, `${hbl.id}.json`), "utf-8"),
+    ) as StoryDetail;
+    return {
+      ...detail,
+      source: "hbl" as const,
+      license: detail.license ?? "CC BY 4.0",
+    };
+  });
+}
+
+function parseSbcRecords(
+  sbcDir: string,
   dict: Map<string, CantoDictEntry>,
   charJp: Map<string, string>,
-  initialCoreSet: Set<string>,
-): { sbcItems: StoryIndexItem[]; detailsById: Map<string, StoryDetail> } {
-  const sbcRecords = fs
+) {
+  return fs
     .readdirSync(sbcDir)
     .filter((d) => /^\d{4}$/.test(d))
     .sort()
@@ -164,25 +183,9 @@ function loadStoryDetails(
         0,
         dict,
         charJp,
-        initialCoreSet,
+        new Set(),
       );
     });
-
-  const detailsById = new Map<string, StoryDetail>();
-  for (const hbl of hblOnlyIndex) {
-    const detail = JSON.parse(
-      fs.readFileSync(path.join(srcStoriesDir, `${hbl.id}.json`), "utf-8"),
-    ) as StoryDetail;
-    detailsById.set(hbl.id, {
-      ...detail,
-      source: "hbl",
-      license: detail.license ?? "CC BY 4.0",
-    });
-  }
-  for (const rec of sbcRecords) {
-    detailsById.set(rec.indexItem.id, rec.detail);
-  }
-  return { sbcItems: sbcRecords.map((r) => r.indexItem), detailsById };
 }
 
 function main(): void {
@@ -194,14 +197,9 @@ function main(): void {
 
   const rootDir = process.cwd();
   const srcDataDir = path.join(rootDir, "src", "data");
-  const pubDataDir = path.join(rootDir, "public", "data");
-
   const existingIndex = JSON.parse(
     fs.readFileSync(path.join(srcDataDir, "stories-index.json"), "utf-8"),
   ) as StoryIndexItem[];
-  const existingVocab = JSON.parse(
-    fs.readFileSync(path.join(pubDataDir, "vocab.json"), "utf-8"),
-  ) as VocabDataset;
 
   const hblOnlyIndex = existingIndex
     .filter((s) => s.source !== "sbc" && !s.id.startsWith("sbc-"))
@@ -210,26 +208,28 @@ function main(): void {
       source: "hbl" as const,
       license: s.license ?? "CC BY 4.0",
     }));
-
+  const hblDetails = loadHblDetails(
+    path.join(srcDataDir, "stories"),
+    hblOnlyIndex,
+  );
   const { dict, charJp } = loadDictionary(
-    existingVocab,
+    hblDetails,
     getArg(argv, "--cccanto"),
     getArg(argv, "--readings"),
     getArg(argv, "--hbl-chars"),
   );
-  const initialCoreSet = new Set(
-    existingVocab.words.filter((w) => w.isCore).map((w) => w.id),
-  );
-  const { sbcItems, detailsById } = loadStoryDetails(
-    sbcDir,
-    path.join(srcDataDir, "stories"),
-    hblOnlyIndex,
-    dict,
-    charJp,
-    initialCoreSet,
-  );
+  const sbcRecords = parseSbcRecords(sbcDir, dict, charJp);
 
-  const mergedIndex = mergeByLevel(hblOnlyIndex, sbcItems, detailsById);
+  const detailsById = new Map<string, StoryDetail>([
+    ...hblDetails.map((d): [string, StoryDetail] => [d.id, d]),
+    ...sbcRecords.map((r): [string, StoryDetail] => [r.indexItem.id, r.detail]),
+  ]);
+
+  const mergedIndex = mergeByLevel(
+    hblOnlyIndex,
+    sbcRecords.map((r) => r.indexItem),
+    detailsById,
+  );
   const sentencesByBook = new Map<string, StorySentence[]>(
     mergedIndex.map((s) => [s.id, detailsById.get(s.id)!.sentences]),
   );
@@ -248,7 +248,7 @@ function main(): void {
 
   writeMergedOutputs(rootDir, mergedIndex, detailsById, vocab);
   console.log(
-    `Merged ${hblOnlyIndex.length} HBL + ${sbcItems.length} Storybooks Canada = ${mergedIndex.length} stories, ${vocab.totalCount} words (${vocab.coreCount} Core Top-1000).`,
+    `Merged ${hblOnlyIndex.length} HBL + ${sbcRecords.length} Storybooks Canada = ${mergedIndex.length} stories, ${vocab.totalCount} words (${vocab.coreCount} Core Top-1000).`,
   );
 }
 
