@@ -6,11 +6,9 @@ import storiesIndexRaw from "../../data/stories-index.json";
 import { GRAMMAR_CONCEPTS } from "../../data/grammar-concepts.js";
 import type { StoryDetail, StoryIndexItem } from "../../types/index.js";
 import {
-  buildTokenToGrammarMap,
   detectGrammarInStory,
+  getSentenceTokenGrammarMatches,
 } from "../../utils/grammar.js";
-
-const GLOBAL_TOKEN_GRAMMAR = buildTokenToGrammarMap(GRAMMAR_CONCEPTS);
 
 export function getStaticPaths() {
   const stories = storiesIndexRaw as StoryIndexItem[];
@@ -30,22 +28,9 @@ const detailPath = path.resolve(
 );
 const story = JSON.parse(fs.readFileSync(detailPath, "utf-8")) as StoryDetail;
 const storyGrammar = detectGrammarInStory(story, GRAMMAR_CONCEPTS);
-
-const tokenGrammar: Record<string, { slug: string; title: string }> = {};
-for (const sentence of story.sentences) {
-  for (const tok of sentence.tokens) {
-    if (tok.w && !tokenGrammar[tok.w] && GLOBAL_TOKEN_GRAMMAR[tok.w]) {
-      tokenGrammar[tok.w] = GLOBAL_TOKEN_GRAMMAR[tok.w]!;
-    }
-  }
-}
-for (const hit of storyGrammar) {
-  for (const tok of hit.matchedTokens) {
-    if (!tokenGrammar[tok]) {
-      tokenGrammar[tok] = { slug: hit.slug, title: hit.title };
-    }
-  }
-}
+const sentenceTokenGrammar = story.sentences.map((sentence) =>
+  getSentenceTokenGrammarMatches(sentence, GRAMMAR_CONCEPTS),
+);
 
 const clientMeta = {
   id: story.id,
@@ -55,7 +40,6 @@ const clientMeta = {
   top1000Ids: story.top1000Ids,
   sentenceNums: story.sentences.map((s) => s.sent),
   nextStoryId: nextStory ? nextStory.id : null,
-  tokenGrammar,
 };
 ---
 
@@ -237,7 +221,8 @@ const clientMeta = {
           </ul>
           <div class="story-grammar-footer">
             <a href="/cantonese/grammar/">
-              Browse all 20 grammar guides &amp; tone chart &rarr;
+              Browse all {GRAMMAR_CONCEPTS.length} grammar guides &amp; tone
+              chart &rarr;
             </a>
           </div>
         </div>
@@ -265,14 +250,17 @@ const clientMeta = {
             </button>
             <div class="sentence-body">
               <div class="sentence-canto">
-                {sentence.tokens.map((tok) =>
-                  tok.w ? (
+                {sentence.tokens.map((tok, tokIdx) => {
+                  const gMatch = sentenceTokenGrammar[idx]?.[tokIdx];
+                  return tok.w ? (
                     <button
                       type="button"
                       class="word-token"
                       data-word-id={tok.w}
                       data-word-jp={tok.jp}
                       data-word-gloss={tok.e}
+                      data-grammar-slug={gMatch?.slug}
+                      data-grammar-title={gMatch?.title}
                     >
                       <ruby>
                         {tok.c}
@@ -281,8 +269,8 @@ const clientMeta = {
                     </button>
                   ) : (
                     <span class="punct-token">{tok.c}</span>
-                  ),
-                )}
+                  );
+                })}
               </div>
               <div class="sentence-english">{sentence.e}</div>
               {sentence.swc && (

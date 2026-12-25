@@ -173,10 +173,18 @@ export interface GrammarExternalLink {
   url: string;
 }
 
+export interface GrammarGlossTokenRule {
+  token: string;
+  glossIncludes: string[];
+  sentenceFinalOnly?: boolean;
+}
+
 export interface GrammarMatchRule {
   tokens?: string[];
+  excludeTokens?: string[];
   sentenceFinalTokens?: string[];
   nonFinalTokens?: string[];
+  glossTokens?: GrammarGlossTokenRule[];
   tokenSuffixes?: string[];
   aNotAPattern?: boolean;
 }
@@ -193,6 +201,12 @@ export interface GrammarConcept {
   notes?: string[];
   matchRule?: GrammarMatchRule;
   externalLinks: GrammarExternalLink[];
+}
+
+export interface CuratedExampleRef {
+  storyId: string;
+  sent: number;
+  tokens: string[];
 }
 
 export interface GrammarStoryExample {

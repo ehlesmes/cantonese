@@ -8,11 +8,13 @@ function initGrammarPage() {
   const setActiveButton = (btn: HTMLButtonElement | null) => {
     if (activeBtn) {
       activeBtn.classList.remove("playing");
+      activeBtn.setAttribute("aria-pressed", "false");
       activeBtn.textContent = "▶ Play";
     }
     activeBtn = btn;
     if (activeBtn) {
       activeBtn.classList.add("playing");
+      activeBtn.setAttribute("aria-pressed", "true");
       activeBtn.textContent = "⏸ Playing";
     }
   };

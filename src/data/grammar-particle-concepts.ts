@@ -48,7 +48,7 @@ export const PARTICLE_GRAMMAR_CONCEPTS: GrammarConcept[] = [
       "To connect clauses, Cantonese frequently pairs 因為 (because) + 所以 (so) together in the same sentence, and uses 但係 or 不過 for 'but / however'.",
     ],
     matchRule: {
-      tokens: ["同埋", "都", "因為", "所以", "但係", "不過"],
+      tokens: ["同", "同埋", "都", "因為", "所以", "但係", "不過"],
     },
     externalLinks: [
       {
@@ -118,6 +118,7 @@ export const PARTICLE_GRAMMAR_CONCEPTS: GrammarConcept[] = [
     matchRule: {
       tokens: ["咗"],
       tokenSuffixes: ["咗"],
+      excludeTokens: ["除咗", "為咗"],
     },
     externalLinks: [
       {
@@ -171,6 +172,7 @@ export const PARTICLE_GRAMMAR_CONCEPTS: GrammarConcept[] = [
         "諗住",
       ],
       tokenSuffixes: ["緊", "吓"],
+      excludeTokens: ["緊緊", "掹掹緊", "著緊", "捉緊"],
     },
     externalLinks: [
       {
@@ -225,6 +227,9 @@ export const PARTICLE_GRAMMAR_CONCEPTS: GrammarConcept[] = [
         "重過",
         "長過",
       ],
+      glossTokens: [
+        { token: "過", glossIncludes: ["-ed", "-en", "than", "-er"] },
+      ],
     },
     externalLinks: [
       {
@@ -253,8 +258,9 @@ export const PARTICLE_GRAMMAR_CONCEPTS: GrammarConcept[] = [
       "Verbal particles attach right after a verb to show result or completeness: 到/倒 (dou2, successfully achieve—like 聽到 'hear', 搵到 'find'), 晒 (saai3, 'all / completely'), and 返 (faan1, 'back / again').",
     ],
     matchRule: {
-      tokens: ["想", "可以", "識", "聽到", "見到", "搵到", "睇到", "晒", "返"],
+      tokens: ["想", "可以", "識", "會", "聽到", "見到", "搵到", "睇到", "晒", "返"],
       tokenSuffixes: ["晒", "返"],
+      excludeTokens: ["一去不復返"],
     },
     externalLinks: [
       {
@@ -284,7 +290,8 @@ export const PARTICLE_GRAMMAR_CONCEPTS: GrammarConcept[] = [
     ],
     matchRule: {
       tokens: ["嚟㗎", "㗎"],
-      sentenceFinalTokens: ["嘅", "嚟"],
+      sentenceFinalTokens: ["嘅"],
+      glossTokens: [{ token: "嚟", glossIncludes: ["(particle)"] }],
     },
     externalLinks: [
       {
@@ -347,7 +354,19 @@ export const PARTICLE_GRAMMAR_CONCEPTS: GrammarConcept[] = [
       "呀 / 啊 (aa3) softens statements and questions; 呢 (ne1) asks 'how about…?' or shows wonder; 喎 (wo3) highlights a realization or gentle reminder; 咩 (me1) turns a statement into a surprised yes–no question; 囉 (lo1) implies 'obviously / naturally'.",
     ],
     matchRule: {
-      sentenceFinalTokens: ["呀", "啊", "呢", "喎", "咩", "囉", "咋"],
+      sentenceFinalTokens: ["呀", "啊", "喎", "囉", "咋"],
+      glossTokens: [
+        {
+          token: "呢",
+          glossIncludes: ["(particle)"],
+          sentenceFinalOnly: true,
+        },
+        {
+          token: "咩",
+          glossIncludes: ["(particle)", "meh"],
+          sentenceFinalOnly: true,
+        },
+      ],
     },
     externalLinks: [
       {

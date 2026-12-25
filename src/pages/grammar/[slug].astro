@@ -8,12 +8,15 @@ import {
   GRAMMAR_CONCEPTS,
 } from "../../data/grammar-concepts.js";
 import type {
+  CuratedExampleRef,
   GrammarConcept,
-  GrammarStoryExample,
   StoryDetail,
   StoryIndexItem,
 } from "../../types/index.js";
-import { extractConceptExamples } from "../../utils/grammar.js";
+import {
+  buildCuratedConceptExamples,
+  extractConceptExamples,
+} from "../../utils/grammar.js";
 import { getStoryAudioUrl } from "../../utils/readiness.js";
 
 const SIX_TONES = [
@@ -26,10 +29,7 @@ const SIX_TONES = [
 ];
 
 export function getStaticPaths() {
-  const FOUNDATIONAL_REFS: Record<
-    string,
-    Array<{ storyId: string; sent: number; tokens: string[] }>
-  > = {
+  const FOUNDATIONAL_REFS: Record<string, CuratedExampleRef[]> = {
     "jyutping-tones": [
       { storyId: "00262", sent: 1, tokens: ["咩", "聲", "嚟", "㗎"] },
       { storyId: "00262", sent: 19, tokens: ["企", "喺", "傾計"] },
@@ -49,36 +49,13 @@ export function getStaticPaths() {
   });
   const storiesById = new Map(allStories.map((s) => [s.id, s]));
 
-  const buildCuratedExamples = (slug: string): GrammarStoryExample[] => {
-    const refs = FOUNDATIONAL_REFS[slug] ?? [];
-    const results: GrammarStoryExample[] = [];
-    for (const ref of refs) {
-      const story = storiesById.get(ref.storyId);
-      const sentence = story?.sentences.find((s) => s.sent === ref.sent);
-      if (!story || !sentence) continue;
-      const jp = sentence.tokens
-        .map((t) => t.jp)
-        .filter((s) => s.length > 0)
-        .join(" ");
-      results.push({
-        storyId: story.id,
-        storyOrder: story.order,
-        storyTitleC: story.titleC,
-        storyTitleE: story.titleE,
-        sent: sentence.sent,
-        c: sentence.c,
-        jp,
-        e: sentence.e,
-        matchedTokens: ref.tokens,
-      });
-    }
-    return results;
-  };
-
   return GRAMMAR_CONCEPTS.map((concept: GrammarConcept, idx: number) => {
     const examples = concept.matchRule
       ? extractConceptExamples(concept, allStories, 5)
-      : buildCuratedExamples(concept.slug);
+      : buildCuratedConceptExamples(
+          FOUNDATIONAL_REFS[concept.slug] ?? [],
+          storiesById,
+        );
 
     return {
       params: { slug: concept.slug },
@@ -218,6 +195,7 @@ const categoryLabel = GRAMMAR_CATEGORY_LABELS[concept.category];
                 type="button"
                 class="btn btn-sm grammar-play-btn"
                 data-audio-url={getStoryAudioUrl(ex.storyId, ex.sent)}
+                aria-pressed="false"
                 aria-label={`Play example from Story #${ex.storyOrder}`}
               >
                 ▶ Play

@@ -216,6 +216,101 @@ test.describe("Core Learning Flow E2E Tests", () => {
     );
     await expect(expandBtn).toHaveText("Collapse list");
   });
+
+  test("links polysemous grammar tokens by context, keeps suffix links past 6 matches, and handles missing clipboard/responsive overflow", async ({
+    page,
+  }) => {
+    // 1. Mid-sentence demonstrative 呢 ("this") links to demonstratives, not sfp-aa-ne-wo
+    await page.goto("/cantonese/story/00277/");
+    await expect(page.locator("#story-reader")).toHaveAttribute(
+      "data-ready",
+      "true",
+    );
+    await page.locator('.word-token[data-word-id="呢"]').first().click();
+    await expect(page.locator("#popover-grammar-link")).toHaveAttribute(
+      "href",
+      "/cantonese/grammar/demonstratives/",
+    );
+    await page.locator("#popover-close-btn").click();
+
+    // 2. Suffix-matched token 好返 on Story #21 keeps its popover grammar link (no .slice(0, 6) drop)
+    await page.goto("/cantonese/story/00259/");
+    await expect(page.locator("#story-reader")).toHaveAttribute(
+      "data-ready",
+      "true",
+    );
+    await page.locator('.word-token[data-word-id="好返"]').first().click();
+    await expect(page.locator("#popover-grammar-link")).toBeVisible();
+    await expect(page.locator("#popover-grammar-link")).toHaveAttribute(
+      "href",
+      "/cantonese/grammar/modals-and-resultatives/",
+    );
+    await page.locator("#popover-close-btn").click();
+
+    // 3. Missing navigator.clipboard shows graceful feedback without uncaught page errors
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: undefined,
+        configurable: true,
+      });
+    });
+    await page.goto("/cantonese/story/00262/");
+    await expect(page.locator("#story-reader")).toHaveAttribute(
+      "data-ready",
+      "true",
+    );
+    await page.locator(".word-token").first().click();
+    await page.locator("#popover-copy-btn").click();
+    await expect(page.locator("#popover-copy-btn")).toHaveText(
+      "Copy unavailable",
+    );
+    expect(pageErrors).toEqual([]);
+    await page.locator("#popover-close-btn").click();
+
+    // 4. Unlock list measures actual DOM overflow (mobile vs desktop with 6 words)
+    await page.evaluate(() => {
+      const raw = JSON.parse(
+        document.getElementById("story-meta")?.textContent ?? "{}",
+      ) as { top1000Ids: string[] };
+      const skipped = raw.top1000Ids.slice(6);
+      localStorage.setItem(
+        "cantonese_hbl_state_v2",
+        JSON.stringify({
+          version: 2,
+          completedStories: [],
+          savedWords: [],
+          skippedWords: skipped,
+          srs: {},
+          settings: {
+            dailySessionSize: 25,
+            showJyutping: true,
+            showEnglish: true,
+            showSwc: false,
+            blindListen: false,
+            playbackRate: 1,
+            unlockAllVocab: false,
+          },
+        }),
+      );
+    });
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.reload();
+    await expect(page.locator("#story-reader")).toHaveAttribute(
+      "data-ready",
+      "true",
+    );
+    await expect(page.locator("#unlock-expand-btn")).toBeHidden();
+    await expect(page.locator("#unlock-list-wrap")).not.toHaveClass(
+      /has-overflow/,
+    );
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    await expect(page.locator("#unlock-expand-btn")).toBeVisible();
+    await expect(page.locator("#unlock-list-wrap")).toHaveClass(/has-overflow/);
+  });
 });
 
 export {};

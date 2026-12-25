@@ -171,7 +171,7 @@ export const CORE_GRAMMAR_CONCEPTS: GrammarConcept[] = [
       "Placed before another verb, 冇 also negates completed past actions (e.g., 我冇食 'I didn't eat').",
     ],
     matchRule: {
-      tokens: ["冇", "有冇", "有"],
+      tokens: ["冇", "有"],
     },
     externalLinks: [
       {
@@ -248,7 +248,8 @@ export const CORE_GRAMMAR_CONCEPTS: GrammarConcept[] = [
       "Core set: 咩 / 乜嘢 (what), 邊個 (who / which one), 邊度 (where), 幾時 (when), 點解 (why), 點 / 點樣 (how), and 幾多 (how many / how much).",
     ],
     matchRule: {
-      tokens: ["咩", "乜嘢", "邊個", "邊度", "點解", "幾時", "幾多", "點樣"],
+      tokens: ["乜嘢", "邊個", "邊度", "點解", "幾時", "幾多", "點樣"],
+      glossTokens: [{ token: "咩", glossIncludes: ["what"] }],
     },
     externalLinks: [
       {
@@ -318,6 +319,10 @@ export const CORE_GRAMMAR_CONCEPTS: GrammarConcept[] = [
         "嗰隻",
         "呢本",
         "嗰本",
+      ],
+      glossTokens: [
+        { token: "呢", glossIncludes: ["this", "these"] },
+        { token: "嗰", glossIncludes: ["that", "those"] },
       ],
     },
     externalLinks: [

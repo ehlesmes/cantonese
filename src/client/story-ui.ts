@@ -17,10 +17,10 @@ import {
 import { getStoryAudioUrl } from "../utils/readiness.js";
 import { updateUserSettings } from "../utils/state-modifiers.js";
 import { loadStoriesIndex, loadVocabMeta } from "./data-loader.js";
+import { initCompletionDrawer } from "./story-completion.js";
 import {
   createWordPopoverController,
   highlightSavedTokens,
-  initCompletionDrawer,
   type StoryClientMeta,
 } from "./story-popover.js";
 import { createAudioClipPlayer } from "./sys/audio-player.js";
