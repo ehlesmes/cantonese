@@ -3,7 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import storiesIndexRaw from "../../data/stories-index.json";
+import { GRAMMAR_CONCEPTS } from "../../data/grammar-concepts.js";
 import type { StoryDetail, StoryIndexItem } from "../../types/index.js";
+import {
+  buildTokenToGrammarMap,
+  detectGrammarInStory,
+} from "../../utils/grammar.js";
+
+const GLOBAL_TOKEN_GRAMMAR = buildTokenToGrammarMap(GRAMMAR_CONCEPTS);
 
 export function getStaticPaths() {
   const stories = storiesIndexRaw as StoryIndexItem[];
@@ -22,6 +29,23 @@ const detailPath = path.resolve(
   `src/data/stories/${storyIndexItem.id}.json`,
 );
 const story = JSON.parse(fs.readFileSync(detailPath, "utf-8")) as StoryDetail;
+const storyGrammar = detectGrammarInStory(story, GRAMMAR_CONCEPTS);
+
+const tokenGrammar: Record<string, { slug: string; title: string }> = {};
+for (const sentence of story.sentences) {
+  for (const tok of sentence.tokens) {
+    if (tok.w && !tokenGrammar[tok.w] && GLOBAL_TOKEN_GRAMMAR[tok.w]) {
+      tokenGrammar[tok.w] = GLOBAL_TOKEN_GRAMMAR[tok.w]!;
+    }
+  }
+}
+for (const hit of storyGrammar) {
+  for (const tok of hit.matchedTokens) {
+    if (!tokenGrammar[tok]) {
+      tokenGrammar[tok] = { slug: hit.slug, title: hit.title };
+    }
+  }
+}
 
 const clientMeta = {
   id: story.id,
@@ -31,6 +55,7 @@ const clientMeta = {
   top1000Ids: story.top1000Ids,
   sentenceNums: story.sentences.map((s) => s.sent),
   nextStoryId: nextStory ? nextStory.id : null,
+  tokenGrammar,
 };
 ---
 
@@ -162,6 +187,64 @@ const clientMeta = {
     )
   }
 
+  {
+    storyGrammar.length > 0 && (
+      <details id="story-grammar-card" class="card story-grammar-card">
+        <summary class="story-grammar-summary">
+          <div class="story-grammar-summary-main">
+            <strong>
+              Grammar in this story ({storyGrammar.length}{" "}
+              {storyGrammar.length === 1 ? "pattern" : "patterns"})
+            </strong>
+            <div class="grammar-marker-row">
+              {storyGrammar.slice(0, 5).map((hit) => (
+                <span class="grammar-marker-chip">
+                  {hit.matchedTokens[0] ?? hit.markers[0]}
+                </span>
+              ))}
+            </div>
+          </div>
+          <span class="story-grammar-toggle">Show / Hide</span>
+        </summary>
+        <div class="story-grammar-body">
+          <ul class="story-grammar-list">
+            {storyGrammar.map((hit) => (
+              <li class="story-grammar-item">
+                <div class="story-grammar-item-head">
+                  <a
+                    href={`/cantonese/grammar/${hit.slug}/`}
+                    class="story-grammar-item-title"
+                  >
+                    {hit.title}
+                  </a>
+                  <div class="grammar-marker-row">
+                    {hit.matchedTokens.slice(0, 4).map((tok) => (
+                      <span class="grammar-marker-chip">{tok}</span>
+                    ))}
+                  </div>
+                </div>
+                <div class="story-grammar-item-foot">
+                  <span class="muted">{hit.shortHint}</span>
+                  <a
+                    href={`/cantonese/grammar/${hit.slug}/`}
+                    class="story-grammar-link"
+                  >
+                    Guide &amp; examples &rarr;
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div class="story-grammar-footer">
+            <a href="/cantonese/grammar/">
+              Browse all 20 grammar guides &amp; tone chart &rarr;
+            </a>
+          </div>
+        </div>
+      </details>
+    )
+  }
+
   <section id="story-reader" class="story-reader" aria-label="Story text">
     <div class="sentences-list">
       {
@@ -222,7 +305,15 @@ const clientMeta = {
       Finishing this story unlocks its unseen Core Top-1,000 words into your
       daily SRS queue. Uncheck any words you already know well.
     </p>
-    <div id="unlock-words-container" class="unlock-list"></div>
+    <div id="unlock-list-controls" class="unlock-list-controls" style="display: none;">
+      <span id="unlock-list-meta" class="muted" style="font-size: 0.84rem;"></span>
+      <button id="unlock-expand-btn" type="button" class="btn btn-sm">
+        Expand all
+      </button>
+    </div>
+    <div id="unlock-list-wrap" class="unlock-list-wrap" style="display: none;">
+      <div id="unlock-words-container" class="unlock-list"></div>
+    </div>
     <div
       id="completion-actions"
       style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;"
@@ -295,9 +386,25 @@ const clientMeta = {
       <button id="popover-save-btn" type="button" class="btn btn-primary btn-sm">
         + Save to SRS
       </button>
+      <button
+        id="popover-copy-btn"
+        type="button"
+        class="btn btn-sm"
+        aria-label="Copy Chinese characters"
+      >
+        Copy
+      </button>
       <button id="popover-skip-btn" type="button" class="btn btn-sm">
         Mark Known (Skip)
       </button>
+      <a
+        id="popover-grammar-link"
+        href="/cantonese/grammar/"
+        class="btn btn-sm"
+        style="display: none;"
+      >
+        Grammar &rarr;
+      </a>
     </div>
   </div>
 

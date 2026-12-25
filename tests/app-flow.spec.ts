@@ -19,7 +19,9 @@ test.describe("Core Learning Flow E2E Tests", () => {
 
   test("filters stories on Home, reads and completes Story #1, and reviews unlocked vocab", async ({
     page,
+    context,
   }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/cantonese/");
 
     // Today's Focus renders first recommended story
@@ -57,12 +59,19 @@ test.describe("Core Learning Flow E2E Tests", () => {
     await expect(reader).toHaveClass(/hide-jyutping/);
     await page.locator("#toggle-jyutping-btn").click();
 
-    // Tap a Cantonese word to open word inspector popover and save it
+    // Tap a Cantonese word to open word inspector popover, copy it, and save it
     const firstWord = page.locator(".word-token").first();
     await expect(firstWord).toBeVisible();
+    const expectedWord = await firstWord.getAttribute("data-word-id");
     await firstWord.click();
     const popover = page.locator("#word-popover");
     await expect(popover).toHaveClass(/open/);
+    await page.locator("#popover-copy-btn").click();
+    await expect(page.locator("#popover-copy-btn")).toHaveText("✓ Copied");
+    const copiedText = await page.evaluate(() =>
+      navigator.clipboard.readText(),
+    );
+    expect(copiedText).toBe(expectedWord);
     await page.locator("#popover-save-btn").click();
     await expect(page.locator("#popover-save-btn")).toContainText("Saved");
     await page.locator("#popover-close-btn").click();
@@ -144,6 +153,68 @@ test.describe("Core Learning Flow E2E Tests", () => {
     await expect(page.locator("#review-progress-label")).toContainText(
       "Card 1 of 40",
     );
+  });
+
+  test("navigates Grammar Reference, story grammar card, popover grammar link, and unlock list expand toggle", async ({
+    page,
+  }) => {
+    await page.goto("/cantonese/");
+    await page.locator('.site-nav a[href="/cantonese/grammar/"]').click();
+    await expect(page).toHaveURL(/\/cantonese\/grammar\/$/);
+    await expect(page.locator(".grammar-card")).toHaveCount(20);
+
+    // Open a concept reference page and check native examples + external links
+    await page.locator('a[href="/cantonese/grammar/location-hai/"]').click();
+    await expect(page).toHaveURL(/\/cantonese\/grammar\/location-hai\/$/);
+    const examples = page.locator(".grammar-example-card");
+    await expect(examples.first()).toBeVisible();
+    await expect(
+      examples.first().locator("button[data-audio-url]"),
+    ).toHaveAttribute(
+      "data-audio-url",
+      /https:\/\/ehlesmes\.github\.io\/cantonese-audio\/stories\/\d+\/\d+\.mp3/,
+    );
+    await expect(
+      page.locator('a[href^="https://opencantonese.org/"]').first(),
+    ).toBeVisible();
+    await expect(
+      page.locator('a[href^="https://en.wikipedia.org/"]').first(),
+    ).toBeVisible();
+
+    // Open Story #1 and verify collapsible grammar card, popover link, and unlock list expand toggle
+    await page.goto("/cantonese/story/00262/");
+    const reader = page.locator("#story-reader");
+    await expect(reader).toHaveAttribute("data-ready", "true");
+
+    const grammarCard = page.locator("#story-grammar-card");
+    await expect(grammarCard).toBeVisible();
+    await grammarCard.locator("summary").click();
+    await expect(grammarCard).toHaveAttribute("open", "");
+    await expect(
+      grammarCard.locator('a[href="/cantonese/grammar/location-hai/"]').first(),
+    ).toBeVisible();
+
+    // Tapping grammar token 喺 shows direct Grammar guide link in popover
+    await page.locator('.word-token[data-word-id="喺"]').first().click();
+    const grammarLink = page.locator("#popover-grammar-link");
+    await expect(grammarLink).toBeVisible();
+    await expect(grammarLink).toHaveAttribute(
+      "href",
+      "/cantonese/grammar/location-hai/",
+    );
+    await page.locator("#popover-close-btn").click();
+
+    // Unlock Vocabulary list exposes clear count cue and Expand all toggle
+    await expect(page.locator("#unlock-list-meta")).toContainText(
+      "scroll or expand to see all",
+    );
+    const expandBtn = page.locator("#unlock-expand-btn");
+    await expect(expandBtn).toBeVisible();
+    await expandBtn.click();
+    await expect(page.locator("#unlock-words-container")).toHaveClass(
+      /expanded/,
+    );
+    await expect(expandBtn).toHaveText("Collapse list");
   });
 });
 

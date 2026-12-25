@@ -1,0 +1,304 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import storiesIndexRaw from "../../data/stories-index.json";
+import {
+  GRAMMAR_CATEGORY_LABELS,
+  GRAMMAR_CONCEPTS,
+} from "../../data/grammar-concepts.js";
+import type {
+  GrammarConcept,
+  GrammarStoryExample,
+  StoryDetail,
+  StoryIndexItem,
+} from "../../types/index.js";
+import { extractConceptExamples } from "../../utils/grammar.js";
+import { getStoryAudioUrl } from "../../utils/readiness.js";
+
+const SIX_TONES = [
+  { num: "1", pitch: "55 / 53", contour: "High level", example: "詩 si1 (poem)" },
+  { num: "2", pitch: "35", contour: "High rising", example: "史 si2 (history)" },
+  { num: "3", pitch: "33", contour: "Mid level", example: "試 si3 (try)" },
+  { num: "4", pitch: "21", contour: "Low falling", example: "時 si4 (time)" },
+  { num: "5", pitch: "23", contour: "Low rising", example: "市 si5 (market)" },
+  { num: "6", pitch: "22", contour: "Low level", example: "事 si6 (matter)" },
+];
+
+export function getStaticPaths() {
+  const FOUNDATIONAL_REFS: Record<
+    string,
+    Array<{ storyId: string; sent: number; tokens: string[] }>
+  > = {
+    "jyutping-tones": [
+      { storyId: "00262", sent: 1, tokens: ["咩", "聲", "嚟", "㗎"] },
+      { storyId: "00262", sent: 19, tokens: ["企", "喺", "傾計"] },
+      { storyId: "00026", sent: 2, tokens: ["我", "有", "屋企"] },
+    ],
+    "word-order": [
+      { storyId: "00262", sent: 2, tokens: ["有一日", "喺", "公園", "行"] },
+      { storyId: "00026", sent: 2, tokens: ["我", "有", "放", "喺"] },
+      { storyId: "00026", sent: 4, tokens: ["好", "靚", "好鍾意"] },
+    ],
+  };
+
+  const index = storiesIndexRaw as StoryIndexItem[];
+  const allStories: StoryDetail[] = index.map((item) => {
+    const filePath = path.resolve(`src/data/stories/${item.id}.json`);
+    return JSON.parse(fs.readFileSync(filePath, "utf-8")) as StoryDetail;
+  });
+  const storiesById = new Map(allStories.map((s) => [s.id, s]));
+
+  const buildCuratedExamples = (slug: string): GrammarStoryExample[] => {
+    const refs = FOUNDATIONAL_REFS[slug] ?? [];
+    const results: GrammarStoryExample[] = [];
+    for (const ref of refs) {
+      const story = storiesById.get(ref.storyId);
+      const sentence = story?.sentences.find((s) => s.sent === ref.sent);
+      if (!story || !sentence) continue;
+      const jp = sentence.tokens
+        .map((t) => t.jp)
+        .filter((s) => s.length > 0)
+        .join(" ");
+      results.push({
+        storyId: story.id,
+        storyOrder: story.order,
+        storyTitleC: story.titleC,
+        storyTitleE: story.titleE,
+        sent: sentence.sent,
+        c: sentence.c,
+        jp,
+        e: sentence.e,
+        matchedTokens: ref.tokens,
+      });
+    }
+    return results;
+  };
+
+  return GRAMMAR_CONCEPTS.map((concept: GrammarConcept, idx: number) => {
+    const examples = concept.matchRule
+      ? extractConceptExamples(concept, allStories, 5)
+      : buildCuratedExamples(concept.slug);
+
+    return {
+      params: { slug: concept.slug },
+      props: {
+        concept,
+        examples,
+        prevConcept: idx > 0 ? GRAMMAR_CONCEPTS[idx - 1] : null,
+        nextConcept:
+          idx + 1 < GRAMMAR_CONCEPTS.length
+            ? GRAMMAR_CONCEPTS[idx + 1]
+            : null,
+      },
+    };
+  });
+}
+
+const { concept, examples, prevConcept, nextConcept } = Astro.props;
+const categoryLabel = GRAMMAR_CATEGORY_LABELS[concept.category];
+---
+
+<BaseLayout
+  title={`${concept.title} — Grammar`}
+  description={concept.shortHint}
+>
+  <div class="story-header">
+    <a href="/cantonese/grammar/" class="story-breadcrumb">
+      &larr; All Grammar Guides
+    </a>
+    <div class="daily-meta-row" style="margin-bottom: 0.45rem;">
+      <span class="badge badge-accent">Concept #{concept.order}</span>
+      <span class="badge">{categoryLabel}</span>
+    </div>
+    <h1 style="margin-bottom: 0.35rem;">{concept.title}</h1>
+    <div class="grammar-marker-row" style="margin-bottom: 0.5rem;">
+      {
+        concept.markers.map((m) => (
+          <span class="grammar-marker-chip grammar-marker-chip-lg">{m}</span>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="card grammar-overview-card" aria-labelledby="pattern-heading">
+    <h2 id="pattern-heading">How It Works</h2>
+    <div class="grammar-pattern-box">{concept.pattern}</div>
+    <div class="grammar-explanation">
+      {concept.explanation.map((para) => <p>{para}</p>)}
+    </div>
+    {
+      concept.notes && concept.notes.length > 0 && (
+        <div class="grammar-notes">
+          <strong>Good to know:</strong>
+          <ul>
+            {concept.notes.map((note) => (
+              <li>{note}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    {
+      concept.slug === "jyutping-tones" && (
+        <div class="tone-table-wrap">
+          <table class="tone-table">
+            <thead>
+              <tr>
+                <th>Tone</th>
+                <th>Pitch (1–5)</th>
+                <th>Contour</th>
+                <th>Classic Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SIX_TONES.map((t) => (
+                <tr>
+                  <td>
+                    <strong>Tone {t.num}</strong>
+                  </td>
+                  <td>{t.pitch}</td>
+                  <td>{t.contour}</td>
+                  <td class="tone-example-cell">{t.example}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+
+    {
+      concept.slug === "word-order" && (
+        <div class="word-order-breakdown">
+          <div class="word-order-slot">
+            <span class="badge">Time</span>
+            <strong>有一日</strong>
+            <small>One day</small>
+          </div>
+          <div class="word-order-slot">
+            <span class="badge">Subject</span>
+            <strong>貓仔、鹿仔、同埋松鼠仔</strong>
+            <small>Kitten, Deer &amp; Squirrel</small>
+          </div>
+          <div class="word-order-slot">
+            <span class="badge">Place</span>
+            <strong>喺公園</strong>
+            <small>in the park</small>
+          </div>
+          <div class="word-order-slot">
+            <span class="badge">Verb</span>
+            <strong>行</strong>
+            <small>walked</small>
+          </div>
+        </div>
+      )
+    }
+  </section>
+
+  <section class="grammar-examples-section" aria-labelledby="examples-heading">
+    <div class="grammar-examples-head">
+      <h2 id="examples-heading" style="margin-bottom: 0;">
+        Native Story Examples
+      </h2>
+      <span class="muted" style="font-size: 0.85rem;">
+        Real sentences with human audio from Ham Baang Laang
+      </span>
+    </div>
+
+    <div id="grammar-audio-error" class="audio-error-banner" role="alert"></div>
+
+    <div class="grammar-examples-list">
+      {
+        examples.map((ex) => (
+          <article class="card grammar-example-card">
+            <div class="grammar-example-top">
+              <button
+                type="button"
+                class="btn btn-sm grammar-play-btn"
+                data-audio-url={getStoryAudioUrl(ex.storyId, ex.sent)}
+                aria-label={`Play example from Story #${ex.storyOrder}`}
+              >
+                ▶ Play
+              </button>
+              <div class="grammar-marker-row">
+                {ex.matchedTokens.map((tok) => (
+                  <span class="grammar-marker-chip">{tok}</span>
+                ))}
+              </div>
+              <a
+                href={`/cantonese/story/${ex.storyId}/`}
+                class="grammar-story-link"
+              >
+                Story #{ex.storyOrder}: {ex.storyTitleC} &rarr;
+              </a>
+            </div>
+            <div class="grammar-example-c">{ex.c}</div>
+            <div class="grammar-example-jp">{ex.jp}</div>
+            <div class="grammar-example-e">{ex.e}</div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="card grammar-links-card" aria-labelledby="links-heading">
+    <h2 id="links-heading">Read Deeper &amp; Verify</h2>
+    <p class="muted" style="font-size: 0.88rem; margin-bottom: 0.75rem;">
+      Explore detailed lessons on Open Cantonese or cross-check linguistic
+      descriptions on Wikipedia:
+    </p>
+    <div class="grammar-external-list">
+      {
+        concept.externalLinks.map((link) => (
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="grammar-external-item"
+          >
+            <span
+              class:list={[
+                "badge",
+                link.source === "Open Cantonese"
+                  ? "badge-accent"
+                  : "badge-success",
+              ]}
+            >
+              {link.source}
+            </span>
+            <span class="grammar-external-label">{link.label}</span>
+            <span class="muted" aria-hidden="true">
+              &#8599;
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <nav class="grammar-pager" aria-label="Grammar concept navigation">
+    {
+      prevConcept ? (
+        <a href={`/cantonese/grammar/${prevConcept.slug}/`} class="btn btn-sm">
+          &larr; #{prevConcept.order} {prevConcept.title}
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      nextConcept && (
+        <a
+          href={`/cantonese/grammar/${nextConcept.slug}/`}
+          class="btn btn-primary btn-sm"
+        >
+          #{nextConcept.order} {nextConcept.title} &rarr;
+        </a>
+      )
+    }
+  </nav>
+
+  <script src="../../client/grammar-ui.ts"></script>
+</BaseLayout>

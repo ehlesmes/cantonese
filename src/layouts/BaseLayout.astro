@@ -19,6 +19,7 @@ const isStories =
   pathname === "/cantonese" ||
   pathname === "/cantonese/" ||
   pathname.startsWith("/cantonese/story/");
+const isGrammar = pathname.startsWith("/cantonese/grammar");
 const isVocab = pathname.startsWith("/cantonese/vocab");
 const isSettings = pathname.startsWith("/cantonese/settings");
 
@@ -56,6 +57,12 @@ try {
         <nav class="site-nav" aria-label="Main navigation">
           <a href="/cantonese/" class:list={["nav-link", { active: isStories }]}>
             Stories
+          </a>
+          <a
+            href="/cantonese/grammar/"
+            class:list={["nav-link", { active: isGrammar }]}
+          >
+            Grammar
           </a>
           <a
             href="/cantonese/vocab/"

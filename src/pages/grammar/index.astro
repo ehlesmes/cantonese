@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  GRAMMAR_CATEGORY_LABELS,
+  GRAMMAR_CATEGORY_ORDER,
+  GRAMMAR_CONCEPTS,
+} from "../../data/grammar-concepts.js";
+
+const grouped = GRAMMAR_CATEGORY_ORDER.map((category) => ({
+  category,
+  label: GRAMMAR_CATEGORY_LABELS[category],
+  concepts: GRAMMAR_CONCEPTS.filter((c) => c.category === category),
+}));
+---
+
+<BaseLayout
+  title="Grammar Reference"
+  description="Concise Hong Kong Cantonese grammar reference with real native story examples, audio, and verified links to Open Cantonese and Wikipedia."
+>
+  <div class="grammar-hero card">
+    <div class="daily-eyebrow">Spoken Hong Kong Cantonese</div>
+    <h1>Grammar Reference</h1>
+    <p class="muted" style="font-size: 0.94rem; margin-bottom: 0.7rem;">
+      A practical beginner-to-intermediate guide to the patterns you&apos;ll see
+      in every story. Every concept includes real native sentences with human
+      audio from <strong>Ham Baang Laang</strong> plus verified reference links
+      to <strong>Open Cantonese</strong> and <strong>Wikipedia</strong>.
+    </p>
+    <div class="daily-meta-row">
+      <span class="badge badge-accent">{GRAMMAR_CONCEPTS.length} concepts</span>
+      <span class="badge">Ordered for beginners</span>
+      <a href="/cantonese/grammar/jyutping-tones/" class="btn btn-primary btn-sm">
+        Start with #1: Jyutping &amp; Tones &rarr;
+      </a>
+    </div>
+  </div>
+
+  <div class="grammar-sections">
+    {
+      grouped.map((group) => (
+        <section class="grammar-category-section" aria-labelledby={`cat-${group.category}`}>
+          <h2 id={`cat-${group.category}`} class="grammar-category-heading">
+            {group.label}
+          </h2>
+          <div class="grammar-grid">
+            {group.concepts.map((concept) => (
+              <a
+                href={`/cantonese/grammar/${concept.slug}/`}
+                class="grammar-card"
+              >
+                <div class="grammar-card-top">
+                  <span class="badge">#{concept.order}</span>
+                  <div class="grammar-marker-row">
+                    {concept.markers.slice(0, 4).map((m) => (
+                      <span class="grammar-marker-chip">{m}</span>
+                    ))}
+                  </div>
+                </div>
+                <div class="grammar-card-title">{concept.title}</div>
+                <p class="grammar-card-hint">{concept.shortHint}</p>
+                <span class="grammar-card-cta">Read guide &amp; examples &rarr;</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

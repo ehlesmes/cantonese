@@ -159,3 +159,58 @@ export interface SDPCoordinates {
   f: string;
   c: [string, number][];
 }
+
+export type GrammarCategory =
+  | "foundations"
+  | "verbs-questions"
+  | "nouns-connectors"
+  | "location-aspect"
+  | "particles";
+
+export interface GrammarExternalLink {
+  label: string;
+  source: "Open Cantonese" | "Wikipedia";
+  url: string;
+}
+
+export interface GrammarMatchRule {
+  tokens?: string[];
+  sentenceFinalTokens?: string[];
+  nonFinalTokens?: string[];
+  tokenSuffixes?: string[];
+  aNotAPattern?: boolean;
+}
+
+export interface GrammarConcept {
+  slug: string;
+  order: number;
+  category: GrammarCategory;
+  title: string;
+  markers: string[];
+  shortHint: string;
+  pattern: string;
+  explanation: string[];
+  notes?: string[];
+  matchRule?: GrammarMatchRule;
+  externalLinks: GrammarExternalLink[];
+}
+
+export interface GrammarStoryExample {
+  storyId: string;
+  storyOrder: number;
+  storyTitleC: string;
+  storyTitleE: string;
+  sent: number;
+  c: string;
+  jp: string;
+  e: string;
+  matchedTokens: string[];
+}
+
+export interface StoryGrammarHit {
+  slug: string;
+  title: string;
+  markers: string[];
+  shortHint: string;
+  matchedTokens: string[];
+}
