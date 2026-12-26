@@ -41,7 +41,7 @@ async function startClip(
     audio.currentTime = 0;
     audio.playbackRate = rate;
     await audio.play();
-    return true;
+    return token === state.token;
   } catch (err: unknown) {
     if (token !== state.token) {
       return false;

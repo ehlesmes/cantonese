@@ -39,7 +39,8 @@ export interface SbcStoryAnnotation {
 }
 
 const PURE_CJK_RE = /^\p{Script=Han}+$/u;
-const JYUTPING_SYL_RE = /^[a-z]+[1-6]$/;
+const JYUTPING_SYL_RE =
+  /^(?:(?:ng|gw|kw|[bpmfdtnlgkhwzcsj])?(?:aa(?:ng|[iukmnpt])?|a(?:ng|[iukmnpt])|e(?:ng|[iukmnpt])?|eo[int]|i(?:ng|[ukmnpt])?|o(?:ng|[iukmnpt])?|oe(?:ng|[kt])?|u(?:ng|[ikmnt])?|yu[nt]?)|m|ng)[1-6]$/;
 
 function decodeHtmlEntities(input: string): string {
   return input
@@ -155,6 +156,9 @@ function normalizeToken(
   tok: StoryToken,
 ): StoryToken {
   const c = tok.c.trim();
+  if (!c) {
+    throw new Error(`${storyId} sent ${sentNum}: empty token`);
+  }
   const jp = tok.jp.trim().toLowerCase();
   const e = tok.e.trim();
   if (!hasCjk(c)) {
@@ -204,14 +208,41 @@ export function validateSentenceTokens(
   return normalized;
 }
 
+function indexAnnotationSentences(
+  storyId: string,
+  annotation: SbcStoryAnnotation,
+  expectedCount: number,
+): Map<number, StoryToken[]> {
+  if (annotation.id !== storyId) {
+    throw new Error(
+      `${storyId}: annotation id mismatch ("${annotation.id}" !== "${storyId}")`,
+    );
+  }
+  const bySent = new Map<number, StoryToken[]>();
+  for (const s of annotation.sentences) {
+    if (bySent.has(s.sent)) {
+      throw new Error(`${storyId}: duplicate annotation for sent ${s.sent}`);
+    }
+    bySent.set(s.sent, s.tokens);
+  }
+  if (bySent.size !== expectedCount) {
+    throw new Error(
+      `${storyId}: sentence count mismatch (${bySent.size} !== ${expectedCount})`,
+    );
+  }
+  return bySent;
+}
+
 export function buildSbcStoryRecordFromAnnotation(
   parsed: ParsedSbcStory,
   annotation: SbcStoryAnnotation,
   order: number,
   coreWordSet: Set<string>,
 ): { indexItem: StoryIndexItem; detail: StoryDetail } {
-  const bySent = new Map<number, StoryToken[]>(
-    annotation.sentences.map((s) => [s.sent, s.tokens]),
+  const bySent = indexAnnotationSentences(
+    parsed.id,
+    annotation,
+    parsed.pages.length,
   );
   const wordSet = new Set<string>();
   const sentences: StorySentence[] = parsed.pages.map((p) => {

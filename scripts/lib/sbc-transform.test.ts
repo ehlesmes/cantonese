@@ -107,7 +107,15 @@ describe("scripts/lib/sbc-transform", () => {
 
     expect(() =>
       validateSentenceTokens("sbc-0001", page, [
-        { c: "好", jp: "bad9", e: "good" },
+        { c: "   ", jp: "", e: "" },
+        { c: "好", jp: "hou2", e: "good" },
+        { c: "！", jp: "", e: "" },
+      ]),
+    ).toThrow(/empty token/);
+
+    expect(() =>
+      validateSentenceTokens("sbc-0001", page, [
+        { c: "好", jp: "qqq5", e: "good" },
         { c: "！", jp: "", e: "" },
       ]),
     ).toThrow(/invalid Jyutping/);
@@ -130,6 +138,45 @@ describe("scripts/lib/sbc-transform", () => {
   it("builds StoryIndexItem and StoryDetail records directly from hand annotations", () => {
     const parsed = parseSbcStoryHtml("0030", SAMPLE_HTML);
     parsed.pages[0]!.swc = "";
+
+    expect(() =>
+      buildSbcStoryRecordFromAnnotation(
+        parsed,
+        { ...SAMPLE_ANNOTATION, id: "sbc-9999" },
+        1,
+        new Set(),
+      ),
+    ).toThrow(/annotation id mismatch/);
+
+    expect(() =>
+      buildSbcStoryRecordFromAnnotation(
+        parsed,
+        {
+          id: "sbc-0030",
+          sentences: [
+            SAMPLE_ANNOTATION.sentences[0]!,
+            SAMPLE_ANNOTATION.sentences[0]!,
+          ],
+        },
+        1,
+        new Set(),
+      ),
+    ).toThrow(/duplicate annotation/);
+
+    expect(() =>
+      buildSbcStoryRecordFromAnnotation(
+        parsed,
+        {
+          id: "sbc-0030",
+          sentences: [
+            ...SAMPLE_ANNOTATION.sentences,
+            { sent: 99, tokens: [{ c: "！", jp: "", e: "" }] },
+          ],
+        },
+        1,
+        new Set(),
+      ),
+    ).toThrow(/sentence count mismatch/);
 
     const { indexItem, detail } = buildSbcStoryRecordFromAnnotation(
       parsed,
