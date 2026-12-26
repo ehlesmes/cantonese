@@ -9,6 +9,7 @@ import {
   detectGrammarInStory,
   getSentenceTokenGrammarMatches,
 } from "../../utils/grammar.js";
+import { groupSentenceTokens, pairRubySegments } from "../../utils/ruby.js";
 
 export function getStaticPaths() {
   const stories = storiesIndexRaw as StoryIndexItem[];
@@ -251,34 +252,51 @@ const clientMeta = {
             </button>
             <div class="sentence-body">
               <div class="sentence-canto">
-                {sentence.tokens.map((tok, tokIdx) => {
-                  const gMatch = sentenceTokenGrammar[idx]?.[tokIdx];
-                  return tok.w ? (
-                    <button
-                      type="button"
-                      class="word-token"
-                      data-word-id={tok.w}
-                      data-word-jp={tok.jp}
-                      data-word-gloss={tok.e}
-                      data-grammar-slug={gMatch?.slug}
-                      data-grammar-title={gMatch?.title}
-                    >
-                      <ruby>
-                        {tok.c}
-                        <rt>{tok.jp}</rt>
-                      </ruby>
-                    </button>
-                  ) : tok.jp ? (
-                    <span class="char-token">
-                      <ruby>
-                        {tok.c}
-                        <rt>{tok.jp}</rt>
-                      </ruby>
-                    </span>
-                  ) : (
-                    <span class="punct-token">{tok.c}</span>
-                  );
-                })}
+                {groupSentenceTokens(sentence.tokens).map((cluster) => (
+                  <span class="token-cluster">
+                    {cluster.map(({ token: tok, index: tokIdx }) => {
+                      const gMatch = sentenceTokenGrammar[idx]?.[tokIdx];
+                      const segments = pairRubySegments(tok.c, tok.jp);
+                      return tok.w ? (
+                        <button
+                          type="button"
+                          class="word-token"
+                          data-word-id={tok.w}
+                          data-word-jp={tok.jp}
+                          data-word-gloss={tok.e}
+                          data-grammar-slug={gMatch?.slug}
+                          data-grammar-title={gMatch?.title}
+                        >
+                          {segments.map((seg) => (
+                            <span class="ruby-unit">
+                              <span class="ruby-base">{seg.base}</span>
+                              {seg.rt && (
+                                <span class="ruby-rt" aria-hidden="true">
+                                  {seg.rt}
+                                </span>
+                              )}
+                            </span>
+                          ))}
+                        </button>
+                      ) : tok.jp ? (
+                        <span class="char-token">
+                          {segments.map((seg) => (
+                            <span class="ruby-unit">
+                              <span class="ruby-base">{seg.base}</span>
+                              {seg.rt && (
+                                <span class="ruby-rt" aria-hidden="true">
+                                  {seg.rt}
+                                </span>
+                              )}
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        <span class="punct-token">{tok.c}</span>
+                      );
+                    })}
+                  </span>
+                ))}
               </div>
               <div class="sentence-english">{sentence.e}</div>
               {sentence.swc && (

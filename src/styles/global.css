@@ -716,7 +716,7 @@ h3 {
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-  margin-top: 0.15rem;
+  margin-top: 0.35rem;
 }
 
 .sentence-play-btn:hover,
@@ -732,25 +732,36 @@ h3 {
 }
 
 .sentence-canto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  row-gap: 0.45rem;
+  column-gap: 0.2rem;
   font-family: var(--font-cjk);
   font-size: 1.32rem;
-  line-height: 2.1;
+  line-height: 1.25;
   color: var(--text-color);
-  word-break: keep-all;
+}
+
+.token-cluster {
+  display: inline-flex;
+  align-items: flex-end;
+  white-space: nowrap;
 }
 
 .word-token {
-  display: inline-block;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.1rem;
   cursor: pointer;
-  border-radius: 4px;
-  padding: 0 2px;
-  margin: 0 1px;
+  border-radius: 5px;
+  padding: 0.12rem 0.16rem;
   transition: background-color 0.12s ease;
   background: transparent;
   border: none;
   font: inherit;
   color: inherit;
-  vertical-align: baseline;
+  line-height: 1.2;
 }
 
 .word-token:hover {
@@ -765,33 +776,58 @@ h3 {
   border-bottom: 2px dotted var(--secondary-color);
 }
 
-.word-token ruby,
-.char-token ruby {
-  ruby-position: over;
+.char-token {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.1rem;
+  padding: 0.12rem 0.12rem;
+  line-height: 1.2;
 }
 
-.word-token rt,
-.char-token rt {
+.ruby-unit {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  line-height: 1.15;
+}
+
+.ruby-base {
+  display: block;
+  line-height: 1.22;
+}
+
+.ruby-rt {
+  display: block;
   font-family: var(--font-body);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 500;
+  line-height: 1.2;
   color: var(--text-muted);
   letter-spacing: 0.01em;
-}
-
-.char-token {
-  display: inline-block;
-  padding: 0 2px;
-  margin: 0 1px;
-  vertical-align: baseline;
+  white-space: nowrap;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .punct-token {
-  display: inline;
+  display: inline-block;
+  line-height: 1.22;
+  padding-bottom: 0.12rem;
+}
+
+.word-token + .punct-token,
+.char-token + .punct-token {
+  margin-left: -0.1rem;
+}
+
+.punct-token + .word-token,
+.punct-token + .char-token {
+  margin-left: -0.08rem;
 }
 
 .sentence-english {
-  margin-top: 0.35rem;
+  margin-top: 0.45rem;
   font-size: 0.94rem;
   color: var(--text-muted);
 }
@@ -805,13 +841,23 @@ h3 {
 }
 
 /* Scaffolding states on reader container */
-.story-reader.hide-jyutping .word-token rt,
-.story-reader.hide-jyutping .char-token rt {
+.story-reader.hide-jyutping .ruby-rt {
   display: none;
 }
 
 .story-reader.hide-jyutping .sentence-canto {
-  line-height: 1.65;
+  row-gap: 0.2rem;
+  column-gap: 0.08rem;
+}
+
+.story-reader.hide-jyutping .word-token,
+.story-reader.hide-jyutping .char-token {
+  gap: 0;
+  padding: 0.08rem 0.1rem;
+}
+
+.story-reader.hide-jyutping .punct-token {
+  padding-bottom: 0.08rem;
 }
 
 .story-reader.hide-english .sentence-english {

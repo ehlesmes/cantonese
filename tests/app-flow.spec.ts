@@ -345,6 +345,28 @@ test.describe("Core Learning Flow E2E Tests", () => {
       "Storybooks Canada",
     );
     await expect(page.locator(".word-token").first()).toBeVisible();
+    await expect(page.locator(".word-token .ruby-unit").first()).toBeVisible();
+    await expect(page.locator(".token-cluster").first()).toBeVisible();
+
+    // Verify no Jyutping label overflows its parent word highlight box
+    const overflowCount = await page.evaluate(() => {
+      let bad = 0;
+      document.querySelectorAll(".word-token").forEach((btn) => {
+        const b = btn.getBoundingClientRect();
+        btn.querySelectorAll(".ruby-rt").forEach((rt) => {
+          const r = rt.getBoundingClientRect();
+          if (r.left < b.left - 0.5 || r.right > b.right + 0.5) bad++;
+        });
+      });
+      return bad;
+    });
+    expect(overflowCount).toBe(0);
+
+    // Toggling Jyutping off hides .ruby-rt labels cleanly
+    await page.locator("#toggle-jyutping-btn").click();
+    await expect(page.locator(".word-token .ruby-rt").first()).toBeHidden();
+    await page.locator("#toggle-jyutping-btn").click();
+    await expect(page.locator(".word-token .ruby-rt").first()).toBeVisible();
 
     // 2. Vocab review: unlock all so multiple cards are ready immediately
     await page.goto("/cantonese/settings/");
