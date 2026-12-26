@@ -7,70 +7,19 @@ import type {
   VocabDataset,
 } from "../src/types/index.js";
 import {
-  parseColumnarRows,
-  type ColumnarJson,
-  type RawChar,
-} from "./lib/hbl-transform.js";
-import {
   buildVocabDataset,
   collectWordStats,
   type SpokenRefItem,
 } from "./lib/hbl-vocab.js";
 import {
-  buildHblWordDict,
-  buildSbcStoryRecord,
-  EXTRA_CANTO_ENTRIES,
-  parseCantoReadingsLines,
-  parseCcCantoLines,
+  buildSbcStoryRecordFromAnnotation,
   parseSbcStoryHtml,
-  type CantoDictEntry,
+  type SbcStoryAnnotation,
 } from "./lib/sbc-transform.js";
 
 function getArg(argv: string[], flag: string): string | null {
   const idx = argv.indexOf(flag);
   return idx >= 0 && argv[idx + 1] ? argv[idx + 1]! : null;
-}
-
-function loadDictionary(
-  hblDetails: StoryDetail[],
-  ccCantoPath: string | null,
-  readingsPath: string | null,
-  hblCharsPath: string | null,
-): { dict: Map<string, CantoDictEntry>; charJp: Map<string, string> } {
-  const charJp = readingsPath
-    ? parseCantoReadingsLines(fs.readFileSync(readingsPath, "utf-8"))
-    : new Map<string, string>();
-
-  if (hblCharsPath && fs.existsSync(hblCharsPath)) {
-    const rawChars = parseColumnarRows<RawChar>(
-      JSON.parse(fs.readFileSync(hblCharsPath, "utf-8")) as ColumnarJson,
-    );
-    for (const row of rawChars) {
-      const ch = row.C.trim();
-      const jp = row.jyutping.trim();
-      if ([...ch].length === 1 && jp) {
-        charJp.set(ch, jp);
-      }
-    }
-  }
-
-  const dict = ccCantoPath
-    ? parseCcCantoLines(fs.readFileSync(ccCantoPath, "utf-8"), charJp)
-    : new Map<string, CantoDictEntry>();
-
-  // Overlay verified pure-CJK HBL words (never reading merged vocab.json!)
-  for (const [word, entry] of buildHblWordDict(hblDetails).entries()) {
-    dict.set(word, entry);
-  }
-
-  // Apply explicit Cantonese overrides last so re-runs are 100% idempotent
-  for (const [word, entry] of Object.entries(EXTRA_CANTO_ENTRIES)) {
-    dict.set(word, entry);
-    if ([...word].length === 1) {
-      charJp.set(word, entry.jp);
-    }
-  }
-  return { dict, charJp };
 }
 
 function mergeByLevel(
@@ -164,11 +113,7 @@ function loadHblDetails(
   });
 }
 
-function parseSbcRecords(
-  sbcDir: string,
-  dict: Map<string, CantoDictEntry>,
-  charJp: Map<string, string>,
-) {
+function loadAnnotatedSbcRecords(sbcDir: string, annotationsDir: string) {
   return fs
     .readdirSync(sbcDir)
     .filter((d) => /^\d{4}$/.test(d))
@@ -178,11 +123,18 @@ function parseSbcRecords(
         path.join(sbcDir, rawId, "index.html"),
         "utf-8",
       );
-      return buildSbcStoryRecord(
-        parseSbcStoryHtml(rawId, html),
+      const parsed = parseSbcStoryHtml(rawId, html);
+      const annPath = path.join(annotationsDir, `${parsed.id}.json`);
+      if (!fs.existsSync(annPath)) {
+        throw new Error(`Missing hand-annotation file: ${annPath}`);
+      }
+      const annotation = JSON.parse(
+        fs.readFileSync(annPath, "utf-8"),
+      ) as SbcStoryAnnotation;
+      return buildSbcStoryRecordFromAnnotation(
+        parsed,
+        annotation,
         0,
-        dict,
-        charJp,
         new Set(),
       );
     });
@@ -196,6 +148,9 @@ function main(): void {
   }
 
   const rootDir = process.cwd();
+  const annotationsDir =
+    getArg(argv, "--annotations-dir") ??
+    path.join(rootDir, "content", "sbc-annotations");
   const srcDataDir = path.join(rootDir, "src", "data");
   const existingIndex = JSON.parse(
     fs.readFileSync(path.join(srcDataDir, "stories-index.json"), "utf-8"),
@@ -212,13 +167,7 @@ function main(): void {
     path.join(srcDataDir, "stories"),
     hblOnlyIndex,
   );
-  const { dict, charJp } = loadDictionary(
-    hblDetails,
-    getArg(argv, "--cccanto"),
-    getArg(argv, "--readings"),
-    getArg(argv, "--hbl-chars"),
-  );
-  const sbcRecords = parseSbcRecords(sbcDir, dict, charJp);
+  const sbcRecords = loadAnnotatedSbcRecords(sbcDir, annotationsDir);
 
   const detailsById = new Map<string, StoryDetail>([
     ...hblDetails.map((d): [string, StoryDetail] => [d.id, d]),

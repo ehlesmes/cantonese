@@ -1,0 +1,155 @@
+{
+  "id": "sbc-0327",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "數", "jp": "sou2", "e": "count", "w": "數" },
+        { "c": "動物", "jp": "dung6 mat6", "e": "animals", "w": "動物" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there is", "w": "有" },
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "大笨象", "jp": "daai6 ban6 zoeng6", "e": "elephant", "w": "大笨象" },
+        { "c": "行", "jp": "haang4", "e": "walk", "w": "行" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "去", "jp": "heoi3", "e": "go to", "w": "去" },
+        { "c": "飲", "jp": "jam2", "e": "drink", "w": "飲" },
+        { "c": "水", "jp": "seoi2", "e": "water", "w": "水" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there are", "w": "有" },
+        { "c": "兩", "jp": "loeng5", "e": "two", "w": "兩" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "長頸鹿", "jp": "coeng4 geng2 luk2", "e": "giraffes", "w": "長頸鹿" },
+        { "c": "行", "jp": "haang4", "e": "walk", "w": "行" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "去", "jp": "heoi3", "e": "go to", "w": "去" },
+        { "c": "飲", "jp": "jam2", "e": "drink", "w": "飲" },
+        { "c": "水", "jp": "seoi2", "e": "water", "w": "水" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "呢度", "jp": "ni1 dou6", "e": "here", "w": "呢度" },
+        { "c": "有", "jp": "jau5", "e": "there are", "w": "有" },
+        { "c": "三", "jp": "saam1", "e": "three", "w": "三" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "水牛", "jp": "seoi2 ngau4", "e": "buffaloes", "w": "水牛" },
+        { "c": "同", "jp": "tung4", "e": "and", "w": "同" },
+        { "c": "四", "jp": "sei3", "e": "four", "w": "四" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "雀仔", "jp": "zoek3 zai2", "e": "birds", "w": "雀仔" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "全部", "jp": "cyun4 bou6", "e": "all", "w": "全部" },
+        { "c": "都", "jp": "dou1", "e": "also", "w": "都" },
+        { "c": "行", "jp": "haang4", "e": "walk", "w": "行" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "去", "jp": "heoi3", "e": "go to", "w": "去" },
+        { "c": "飲", "jp": "jam2", "e": "drink", "w": "飲" },
+        { "c": "水", "jp": "seoi2", "e": "water", "w": "水" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there are", "w": "有" },
+        { "c": "五", "jp": "ng5", "e": "five", "w": "五" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "高角羚", "jp": "gou1 gok3 ling4", "e": "impalas", "w": "高角羚" },
+        { "c": "同", "jp": "tung4", "e": "and", "w": "同" },
+        { "c": "六", "jp": "luk6", "e": "six", "w": "六" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "疣豬", "jp": "jau4 zyu1", "e": "warthogs", "w": "疣豬" },
+        { "c": "行", "jp": "haang4", "e": "walk", "w": "行" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "去", "jp": "heoi3", "e": "go to", "w": "去" },
+        { "c": "飲", "jp": "jam2", "e": "drink", "w": "飲" },
+        { "c": "水", "jp": "seoi2", "e": "water", "w": "水" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there are", "w": "有" },
+        { "c": "七", "jp": "cat1", "e": "seven", "w": "七" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "斑馬", "jp": "baan1 maa5", "e": "zebras", "w": "斑馬" },
+        { "c": "跑", "jp": "paau2", "e": "run", "w": "跑" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "去", "jp": "heoi3", "e": "go to", "w": "去" },
+        { "c": "飲", "jp": "jam2", "e": "drink", "w": "飲" },
+        { "c": "水", "jp": "seoi2", "e": "water", "w": "水" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there are", "w": "有" },
+        { "c": "八", "jp": "baat3", "e": "eight", "w": "八" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "青蛙", "jp": "cing1 waa1", "e": "frogs", "w": "青蛙" },
+        { "c": "同", "jp": "tung4", "e": "and", "w": "同" },
+        { "c": "九", "jp": "gau2", "e": "nine", "w": "九" },
+        { "c": "條", "jp": "tiu4", "e": "(classifier)", "w": "條" },
+        { "c": "魚", "jp": "jyu2", "e": "fish", "w": "魚" },
+        { "c": "喺", "jp": "hai2", "e": "in", "w": "喺" },
+        { "c": "水", "jp": "seoi2", "e": "water", "w": "水" },
+        { "c": "入面", "jp": "jap6 min6", "e": "inside", "w": "入面" },
+        { "c": "游", "jp": "jau4", "e": "swim", "w": "游" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there is", "w": "有" },
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "獅子", "jp": "si1 zi2", "e": "lion", "w": "獅子" },
+        { "c": "大叫", "jp": "daai6 giu3", "e": "roar", "w": "大叫" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "都", "jp": "dou1", "e": "also", "w": "都" },
+        { "c": "想", "jp": "soeng2", "e": "want to", "w": "想" },
+        { "c": "飲", "jp": "jam2", "e": "drink", "w": "飲" },
+        { "c": "水", "jp": "seoi2", "e": "water", "w": "水" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "邊個", "jp": "bin1 go3", "e": "who", "w": "邊個" },
+        { "c": "驚", "jp": "geng1", "e": "be afraid of", "w": "驚" },
+        { "c": "獅子", "jp": "si1 zi2", "e": "lion", "w": "獅子" },
+        { "c": "呀", "jp": "aa3", "e": "(question particle)", "w": "呀" },
+        { "c": "？", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there is", "w": "有" },
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "大笨象", "jp": "daai6 ban6 zoeng6", "e": "elephant", "w": "大笨象" },
+        { "c": "同", "jp": "tung4", "e": "with", "w": "同" },
+        { "c": "獅子", "jp": "si1 zi2", "e": "lion", "w": "獅子" },
+        { "c": "一齊", "jp": "jat1 cai4", "e": "together", "w": "一齊" },
+        { "c": "飲", "jp": "jam2", "e": "drink", "w": "飲" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "水", "jp": "seoi2", "e": "water", "w": "水" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

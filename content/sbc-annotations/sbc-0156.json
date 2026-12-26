@@ -1,0 +1,86 @@
+{
+  "id": "sbc-0156",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "肚餓", "jp": "tou5 ngo6", "e": "hungry", "w": "肚餓" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "鱷魚", "jp": "ngok6 jyu4", "e": "crocodile", "w": "鱷魚" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "以前", "jp": "ji5 cin4", "e": "once upon a time", "w": "以前" },
+        { "c": "有", "jp": "jau5", "e": "there was", "w": "有" },
+        { "c": "條", "jp": "tiu4", "e": "a", "w": "條" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "肚餓", "jp": "tou5 ngo6", "e": "hungry", "w": "肚餓" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "鱷魚", "jp": "ngok6 jyu4", "e": "crocodile", "w": "鱷魚" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "慢慢", "jp": "maan6 maan2", "e": "slowly", "w": "慢慢" },
+        { "c": "噉", "jp": "gam2", "e": "(adverbial)", "w": "噉" },
+        { "c": "、", "jp": "", "e": "" },
+        { "c": "唔出聲", "jp": "m4 ceot1 seng1", "e": "quietly; silently", "w": "唔出聲" },
+        { "c": "噉", "jp": "gam2", "e": "(adverbial)", "w": "噉" },
+        { "c": "去", "jp": "heoi3", "e": "went to", "w": "去" },
+        { "c": "搵", "jp": "wan2", "e": "look for", "w": "搵" },
+        { "c": "嘢食", "jp": "je5 sik6", "e": "food", "w": "嘢食" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "然之後", "jp": "jin4 zi1 hau6", "e": "and then", "w": "然之後" },
+        { "c": "……", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "喀嚓", "jp": "kaak1 caat3", "e": "snap; chomp", "w": "喀嚓" },
+        { "c": "！", "jp": "", "e": "" },
+        { "c": "鱷魚", "jp": "ngok6 jyu4", "e": "the crocodile", "w": "鱷魚" },
+        { "c": "嚟", "jp": "lei4", "e": "comes; strikes", "w": "嚟" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "！", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "然後", "jp": "jin4 hau6", "e": "after that", "w": "然後" },
+        { "c": "佢", "jp": "keoi5", "e": "his", "w": "佢" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "肚", "jp": "tou5", "e": "belly", "w": "肚" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "唔再", "jp": "m4 zoi3", "e": "no longer", "w": "唔再" },
+        { "c": "餓", "jp": "ngo6", "e": "hungry", "w": "餓" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "開心", "jp": "hoi1 sam1", "e": "happy", "w": "開心" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "直到", "jp": "zik6 dou3", "e": "until", "w": "直到" },
+        { "c": "個", "jp": "go3", "e": "his", "w": "個" },
+        { "c": "肚", "jp": "tou5", "e": "belly", "w": "肚" },
+        { "c": "又", "jp": "jau6", "e": "again", "w": "又" },
+        { "c": "餓", "jp": "ngo6", "e": "hungry", "w": "餓" },
+        { "c": "起上嚟", "jp": "hei2 soeng5 lei4", "e": "starts to get", "w": "起上嚟" },
+        { "c": "囉", "jp": "lo1", "e": "(particle)", "w": "囉" },
+        { "c": "……", "jp": "", "e": "" },
+        { "c": "！", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

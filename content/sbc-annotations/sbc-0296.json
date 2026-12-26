@@ -1,0 +1,283 @@
+{
+  "id": "sbc-0296",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "賣", "jp": "maai6", "e": "sell", "w": "賣" },
+        { "c": "香蕉", "jp": "hoeng1 ziu1", "e": "banana", "w": "香蕉" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "湯姆", "jp": "tong1 mou5", "e": "Tom", "w": "湯姆" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "湯姆", "jp": "tong1 mou5", "e": "Tom", "w": "湯姆" },
+        { "c": "頂", "jp": "ding2", "e": "carry on head", "w": "頂" },
+        { "c": "住", "jp": "zyu6", "e": "(continuous state)", "w": "住" },
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "籃", "jp": "laam2", "e": "basket", "w": "籃" },
+        { "c": "熟透", "jp": "suk6 tau3", "e": "fully ripe", "w": "熟透" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "香蕉", "jp": "hoeng1 ziu1", "e": "banana", "w": "香蕉" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "湯姆", "jp": "tong1 mou5", "e": "Tom", "w": "湯姆" },
+        { "c": "去", "jp": "heoi3", "e": "go to", "w": "去" },
+        { "c": "街市", "jp": "gaai1 si5", "e": "market", "w": "街市" },
+        { "c": "度", "jp": "dou6", "e": "(location)", "w": "度" },
+        { "c": "賣", "jp": "maai6", "e": "sell", "w": "賣" },
+        { "c": "香蕉", "jp": "hoeng1 ziu1", "e": "banana", "w": "香蕉" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "好多", "jp": "hou2 do1", "e": "many", "w": "好多" },
+        { "c": "人", "jp": "jan4", "e": "people", "w": "人" },
+        { "c": "去", "jp": "heoi3", "e": "go to", "w": "去" },
+        { "c": "街市", "jp": "gaai1 si5", "e": "market", "w": "街市" },
+        { "c": "度", "jp": "dou6", "e": "(location)", "w": "度" },
+        { "c": "買", "jp": "maai5", "e": "buy", "w": "買" },
+        { "c": "生果", "jp": "saang1 gwo2", "e": "fruit", "w": "生果" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "但係", "jp": "daan6 hai6", "e": "but", "w": "但係" },
+        { "c": "冇", "jp": "mou5", "e": "no; not have", "w": "冇" },
+        { "c": "人", "jp": "jan4", "e": "person", "w": "人" },
+        { "c": "去", "jp": "heoi3", "e": "go to", "w": "去" },
+        { "c": "湯姆", "jp": "tong1 mou5", "e": "Tom", "w": "湯姆" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "檔口", "jp": "dong3 hau2", "e": "stall", "w": "檔口" },
+        { "c": "嗰便", "jp": "go2 bin6", "e": "over there", "w": "嗰便" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "因為", "jp": "jan1 wai6", "e": "because", "w": "因為" },
+        { "c": "佢哋", "jp": "keoi5 dei6", "e": "they", "w": "佢哋" },
+        { "c": "更加", "jp": "gang3 gaa1", "e": "even more", "w": "更加" },
+        { "c": "鍾意", "jp": "zung1 ji3", "e": "like; prefer", "w": "鍾意" },
+        { "c": "幫襯", "jp": "bong1 can3", "e": "patronize; buy from", "w": "幫襯" },
+        { "c": "女仔", "jp": "neoi5 zai2", "e": "woman; girl", "w": "女仔" },
+        { "c": "買", "jp": "maai5", "e": "buy", "w": "買" },
+        { "c": "生果", "jp": "saang1 gwo2", "e": "fruit", "w": "生果" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "大家", "jp": "daai6 gaa1", "e": "everyone", "w": "大家" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "喺", "jp": "hai2", "e": "in; at", "w": "喺" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we; our", "w": "我哋" },
+        { "c": "呢度", "jp": "ni1 dou6", "e": "here", "w": "呢度" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "得", "jp": "dak1", "e": "only", "w": "得" },
+        { "c": "女仔", "jp": "neoi5 zai2", "e": "woman; girl", "w": "女仔" },
+        { "c": "先", "jp": "sin1", "e": "only then", "w": "先" },
+        { "c": "會", "jp": "wui5", "e": "will", "w": "會" },
+        { "c": "賣", "jp": "maai6", "e": "sell", "w": "賣" },
+        { "c": "生果", "jp": "saang1 gwo2", "e": "fruit", "w": "生果" },
+        { "c": "嘅", "jp": "ge3", "e": "(emphatic particle)", "w": "嘅" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "佢哋", "jp": "keoi5 dei6", "e": "they", "w": "佢哋" },
+        { "c": "仲", "jp": "zung6", "e": "also", "w": "仲" },
+        { "c": "問", "jp": "man6", "e": "ask", "w": "問" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "邊度", "jp": "bin1 dou6", "e": "where; how could", "w": "邊度" },
+        { "c": "有", "jp": "jau5", "e": "have; is there", "w": "有" },
+        { "c": "男仔", "jp": "naam4 zai2", "e": "man; boy", "w": "男仔" },
+        { "c": "會", "jp": "wui5", "e": "will", "w": "會" },
+        { "c": "去", "jp": "heoi3", "e": "go", "w": "去" },
+        { "c": "賣", "jp": "maai6", "e": "sell", "w": "賣" },
+        { "c": "生果", "jp": "saang1 gwo2", "e": "fruit", "w": "生果" },
+        { "c": "㗎", "jp": "gaa3", "e": "(particle)", "w": "㗎" },
+        { "c": "？", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "但係", "jp": "daan6 hai6", "e": "but", "w": "但係" },
+        { "c": "湯姆", "jp": "tong1 mou5", "e": "Tom", "w": "湯姆" },
+        { "c": "都", "jp": "dou1", "e": "still; also", "w": "都" },
+        { "c": "冇", "jp": "mou5", "e": "not", "w": "冇" },
+        { "c": "放棄", "jp": "fong3 hei3", "e": "give up", "w": "放棄" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "喺", "jp": "hai2", "e": "at", "w": "喺" },
+        { "c": "街市", "jp": "gaai1 si5", "e": "market", "w": "街市" },
+        { "c": "度", "jp": "dou6", "e": "(location)", "w": "度" },
+        { "c": "叫賣", "jp": "giu3 maai6", "e": "call out wares", "w": "叫賣" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "快啲", "jp": "faai3 di1", "e": "hurry up", "w": "快啲" },
+        { "c": "買", "jp": "maai5", "e": "buy", "w": "買" },
+        { "c": "我", "jp": "ngo5", "e": "my", "w": "我" },
+        { "c": "啲", "jp": "di1", "e": "(plural classifier)", "w": "啲" },
+        { "c": "香蕉", "jp": "hoeng1 ziu1", "e": "banana", "w": "香蕉" },
+        { "c": "！", "jp": "", "e": "" },
+        { "c": "又", "jp": "jau6", "e": "both", "w": "又" },
+        { "c": "靚", "jp": "leng3", "e": "nice; fresh", "w": "靚" },
+        { "c": "又", "jp": "jau6", "e": "and", "w": "又" },
+        { "c": "甜", "jp": "tim4", "e": "sweet", "w": "甜" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "香蕉", "jp": "hoeng1 ziu1", "e": "banana", "w": "香蕉" },
+        { "c": "！", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there is", "w": "有" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "女仔", "jp": "neoi5 zai2", "e": "woman; girl", "w": "女仔" },
+        { "c": "由", "jp": "jau4", "e": "from", "w": "由" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "籃", "jp": "laam2", "e": "basket", "w": "籃" },
+        { "c": "入面", "jp": "jap6 min6", "e": "inside", "w": "入面" },
+        { "c": "捉起", "jp": "zuk1 hei2", "e": "pick up", "w": "捉起" },
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "揪", "jp": "zau1", "e": "bunch", "w": "揪" },
+        { "c": "香蕉", "jp": "hoeng1 ziu1", "e": "banana", "w": "香蕉" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "小心", "jp": "siu2 sam1", "e": "careful", "w": "小心" },
+        { "c": "噉", "jp": "gam2", "e": "(adverbial marker)", "w": "噉" },
+        { "c": "睇", "jp": "tai2", "e": "look", "w": "睇" },
+        { "c": "吓", "jp": "haa5", "e": "a bit", "w": "吓" },
+        { "c": "睇", "jp": "tai2", "e": "look", "w": "睇" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "然之後", "jp": "jin4 zi1 hau6", "e": "then; after that", "w": "然之後" },
+        { "c": "佢", "jp": "keoi5", "e": "she", "w": "佢" },
+        { "c": "買", "jp": "maai5", "e": "buy", "w": "買" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "嗰", "jp": "go2", "e": "that", "w": "嗰" },
+        { "c": "揪", "jp": "zau1", "e": "bunch", "w": "揪" },
+        { "c": "香蕉", "jp": "hoeng1 ziu1", "e": "banana", "w": "香蕉" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 10,
+      "tokens": [
+        { "c": "越嚟越", "jp": "jyut6 lai4 jyut6", "e": "more and more", "w": "越嚟越" },
+        { "c": "多", "jp": "do1", "e": "many", "w": "多" },
+        { "c": "人", "jp": "jan4", "e": "people", "w": "人" },
+        { "c": "嚟到", "jp": "lai4 dou3", "e": "come to", "w": "嚟到" },
+        { "c": "湯姆", "jp": "tong1 mou5", "e": "Tom", "w": "湯姆" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive)", "w": "嘅" },
+        { "c": "檔位", "jp": "dong3 wai2", "e": "stall", "w": "檔位" },
+        { "c": "前", "jp": "cin4", "e": "in front of", "w": "前" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "佢哋", "jp": "keoi5 dei6", "e": "they", "w": "佢哋" },
+        { "c": "買", "jp": "maai5", "e": "buy", "w": "買" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "湯姆", "jp": "tong1 mou5", "e": "Tom", "w": "湯姆" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive)", "w": "嘅" },
+        { "c": "香蕉", "jp": "hoeng1 ziu1", "e": "banana", "w": "香蕉" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "仲", "jp": "zung6", "e": "even; also", "w": "仲" },
+        { "c": "食", "jp": "sik6", "e": "eat", "w": "食" },
+        { "c": "到", "jp": "dou3", "e": "(extent marker)", "w": "到" },
+        { "c": "津津有味", "jp": "zeon1 zeon1 jau5 mei6", "e": "with great relish", "w": "津津有味" },
+        { "c": "添", "jp": "tim1", "e": "(emphatic particle)", "w": "添" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 11,
+      "tokens": [
+        { "c": "冇幾耐", "jp": "mou5 gei2 noi6", "e": "soon; before long", "w": "冇幾耐" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "湯姆", "jp": "tong1 mou5", "e": "Tom", "w": "湯姆" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "籃", "jp": "laam2", "e": "basket", "w": "籃" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "空", "jp": "hung1", "e": "empty", "w": "空" },
+        { "c": "晒", "jp": "saai3", "e": "completely", "w": "晒" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "計", "jp": "gai3", "e": "count; calculate", "w": "計" },
+        { "c": "吓", "jp": "haa5", "e": "a bit", "w": "吓" },
+        { "c": "自己", "jp": "zi6 gei2", "e": "himself", "w": "自己" },
+        { "c": "賣", "jp": "maai6", "e": "sell", "w": "賣" },
+        { "c": "香蕉", "jp": "hoeng1 ziu1", "e": "banana", "w": "香蕉" },
+        { "c": "賺", "jp": "zaan6", "e": "earn", "w": "賺" },
+        { "c": "到", "jp": "dou2", "e": "(result)", "w": "到" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "錢", "jp": "cin2", "e": "money", "w": "錢" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 12,
+      "tokens": [
+        { "c": "湯姆", "jp": "tong1 mou5", "e": "Tom", "w": "湯姆" },
+        { "c": "用", "jp": "jung6", "e": "use", "w": "用" },
+        { "c": "呢啲", "jp": "ni1 di1", "e": "these", "w": "呢啲" },
+        { "c": "錢", "jp": "cin2", "e": "money", "w": "錢" },
+        { "c": "買", "jp": "maai5", "e": "buy", "w": "買" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "番梘", "jp": "faan1 gaan2", "e": "soap", "w": "番梘" },
+        { "c": "、", "jp": "", "e": "" },
+        { "c": "砂糖", "jp": "saa1 tong4", "e": "sugar", "w": "砂糖" },
+        { "c": "同埋", "jp": "tung4 maai4", "e": "and", "w": "同埋" },
+        { "c": "麵包", "jp": "min6 baau1", "e": "bread", "w": "麵包" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "擺", "jp": "baai2", "e": "put", "w": "擺" },
+        { "c": "呢啲", "jp": "ni1 di1", "e": "these", "w": "呢啲" },
+        { "c": "嘢", "jp": "je5", "e": "things", "w": "嘢" },
+        { "c": "入", "jp": "jap6", "e": "into", "w": "入" },
+        { "c": "佢", "jp": "keoi5", "e": "his", "w": "佢" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "籃", "jp": "laam2", "e": "basket", "w": "籃" },
+        { "c": "度", "jp": "dou6", "e": "(location)", "w": "度" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 13,
+      "tokens": [
+        { "c": "湯姆", "jp": "tong1 mou5", "e": "Tom", "w": "湯姆" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "定當", "jp": "ding6 dong3", "e": "steady; balanced", "w": "定當" },
+        { "c": "噉", "jp": "gam2", "e": "(adverbial marker)", "w": "噉" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "用", "jp": "jung6", "e": "use", "w": "用" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "頭", "jp": "tau4", "e": "head", "w": "頭" },
+        { "c": "頂", "jp": "ding2", "e": "carry on head", "w": "頂" },
+        { "c": "住", "jp": "zyu6", "e": "(continuous state)", "w": "住" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "籃", "jp": "laam2", "e": "basket", "w": "籃" },
+        { "c": "返", "jp": "faan1", "e": "return", "w": "返" },
+        { "c": "屋企", "jp": "uk1 kei2", "e": "home", "w": "屋企" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

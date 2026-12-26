@@ -1,0 +1,187 @@
+{
+  "id": "sbc-0001",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "一", "jp": "jat1", "e": "a; one", "w": "一" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "高", "jp": "gou1", "e": "tall", "w": "高" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "人", "jp": "jan4", "e": "man; person", "w": "人" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he; his", "w": "佢" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "鋤頭", "jp": "co4 tau4", "e": "hoe", "w": "鋤頭" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "短", "jp": "dyun2", "e": "short", "w": "短" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he; his", "w": "佢" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "門口", "jp": "mun4 hau2", "e": "doorway", "w": "門口" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "低", "jp": "dai1", "e": "low", "w": "低" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he; his", "w": "佢" },
+        { "c": "張", "jp": "zoeng1", "e": "(classifier for beds)", "w": "張" },
+        { "c": "床", "jp": "cong4", "e": "bed", "w": "床" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "短", "jp": "dyun2", "e": "short", "w": "短" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he; his", "w": "佢" },
+        { "c": "架", "jp": "gaa3", "e": "(classifier for vehicles)", "w": "架" },
+        { "c": "單車", "jp": "daan1 ce1", "e": "bicycle", "w": "單車" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "矮", "jp": "ai2", "e": "short; low", "w": "矮" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "呢", "jp": "ni1", "e": "this", "w": "呢" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "人", "jp": "jan4", "e": "man; person", "w": "人" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "高", "jp": "gou1", "e": "tall", "w": "高" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "！", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "整", "jp": "zing2", "e": "make", "w": "整" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "長", "jp": "coeng4", "e": "long", "w": "長" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "鋤柄", "jp": "co4 beng3", "e": "hoe handle", "w": "鋤柄" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "整", "jp": "zing2", "e": "make", "w": "整" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "高", "jp": "gou1", "e": "high; tall", "w": "高" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "門框", "jp": "mun4 kwaang1", "e": "door frame", "w": "門框" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "整", "jp": "zing2", "e": "make", "w": "整" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "張", "jp": "zoeng1", "e": "(classifier for beds)", "w": "張" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "長", "jp": "coeng4", "e": "long", "w": "長" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "床", "jp": "cong4", "e": "bed", "w": "床" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 10,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "買", "jp": "maai5", "e": "buy", "w": "買" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "架", "jp": "gaa3", "e": "(classifier for vehicles)", "w": "架" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "高", "jp": "gou1", "e": "high; tall", "w": "高" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "單車", "jp": "daan1 ce1", "e": "bicycle", "w": "單車" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 11,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "坐", "jp": "co5", "e": "sit", "w": "坐" },
+        { "c": "响", "jp": "hoeng2", "e": "on; at", "w": "响" },
+        { "c": "一", "jp": "jat1", "e": "a; one", "w": "一" },
+        { "c": "張", "jp": "zoeng1", "e": "(classifier for chairs)", "w": "張" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "高", "jp": "gou1", "e": "high; tall", "w": "高" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "凳仔", "jp": "dang3 zai2", "e": "stool; chair", "w": "凳仔" },
+        { "c": "度", "jp": "dou6", "e": "(location marker)", "w": "度" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "用", "jp": "jung6", "e": "use", "w": "用" },
+        { "c": "一", "jp": "jat1", "e": "a; one", "w": "一" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "長", "jp": "coeng4", "e": "long", "w": "長" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "叉", "jp": "caa1", "e": "fork", "w": "叉" },
+        { "c": "嚟", "jp": "lai4", "e": "to; in order to", "w": "嚟" },
+        { "c": "食飯", "jp": "sik6 faan6", "e": "eat a meal", "w": "食飯" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 12,
+      "tokens": [
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "離開", "jp": "lei4 hoi1", "e": "leave", "w": "離開" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "間", "jp": "gaan1", "e": "(classifier for houses)", "w": "間" },
+        { "c": "屋", "jp": "uk1", "e": "house", "w": "屋" },
+        { "c": "住", "jp": "zyu6", "e": "live", "w": "住" },
+        { "c": "入", "jp": "jap6", "e": "into", "w": "入" },
+        { "c": "一", "jp": "jat1", "e": "a; one", "w": "一" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "大", "jp": "daai6", "e": "big", "w": "大" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "森林", "jp": "sam1 lam4", "e": "forest", "w": "森林" },
+        { "c": "入面", "jp": "jap6 min6", "e": "inside", "w": "入面" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "喺", "jp": "hai2", "e": "in; at", "w": "喺" },
+        { "c": "嗰便", "jp": "go2 bin6", "e": "there", "w": "嗰便" },
+        { "c": "住", "jp": "zyu6", "e": "live", "w": "住" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "好多", "jp": "hou2 do1", "e": "many", "w": "好多" },
+        { "c": "年", "jp": "nin4", "e": "years", "w": "年" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

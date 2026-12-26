@@ -1,0 +1,96 @@
+{
+  "id": "sbc-0030",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "感情", "jp": "gam2 cing4", "e": "feelings", "w": "感情" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "my", "w": "我" },
+        { "c": "心", "jp": "sam1", "e": "heart", "w": "心" },
+        { "c": "裡面", "jp": "leoi5 min6", "e": "inside", "w": "裡面" },
+        { "c": "感受", "jp": "gam2 sau6", "e": "feel", "w": "感受" },
+        { "c": "到", "jp": "dou2", "e": "(result: actually)", "w": "到" },
+        { "c": "好多", "jp": "hou2 do1", "e": "a lot of", "w": "好多" },
+        { "c": "嘢", "jp": "je5", "e": "things", "w": "嘢" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "婆婆", "jp": "po4 po2", "e": "granny", "w": "婆婆" },
+        { "c": "同", "jp": "tung4", "e": "to", "w": "同" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "us", "w": "我哋" },
+        { "c": "講", "jp": "gong2", "e": "tell", "w": "講" },
+        { "c": "古仔", "jp": "gu2 zai2", "e": "stories", "w": "古仔" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "時候", "jp": "si4 hau6", "e": "when", "w": "時候" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "感到", "jp": "gam2 dou3", "e": "feel", "w": "感到" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "開心", "jp": "hoi1 sam1", "e": "happy", "w": "開心" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "同", "jp": "tung4", "e": "with", "w": "同" },
+        { "c": "朋友", "jp": "pang4 jau5", "e": "friend", "w": "朋友" },
+        { "c": "一齊", "jp": "jat1 cai4", "e": "together", "w": "一齊" },
+        { "c": "玩", "jp": "waan2", "e": "play", "w": "玩" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "時候", "jp": "si4 hau6", "e": "when", "w": "時候" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "感到", "jp": "gam2 dou3", "e": "feel", "w": "感到" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "搞笑", "jp": "gaau2 siu3", "e": "silly; funny", "w": "搞笑" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "爹哋", "jp": "de1 di4", "e": "dad", "w": "爹哋" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "佢", "jp": "keoi5", "e": "he", "w": "佢" },
+        { "c": "冇", "jp": "mou5", "e": "not have", "w": "冇" },
+        { "c": "晒", "jp": "saai3", "e": "all; completely", "w": "晒" },
+        { "c": "錢", "jp": "cin2", "e": "money", "w": "錢" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "時候", "jp": "si4 hau6", "e": "when", "w": "時候" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "感到", "jp": "gam2 dou3", "e": "feel", "w": "感到" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "難過", "jp": "naan4 gwo3", "e": "sad; upset", "w": "難過" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "媽咪", "jp": "maa1 mi4", "e": "mom", "w": "媽咪" },
+        { "c": "抱抱", "jp": "pou5 pou5", "e": "hug", "w": "抱抱" },
+        { "c": "我", "jp": "ngo5", "e": "me", "w": "我" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "時候", "jp": "si4 hau6", "e": "when", "w": "時候" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "感到", "jp": "gam2 dou3", "e": "feel", "w": "感到" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "俾", "jp": "bei2", "e": "by (passive)", "w": "俾" },
+        { "c": "人", "jp": "jan4", "e": "someone", "w": "人" },
+        { "c": "錫", "jp": "sek3", "e": "love; cherish", "w": "錫" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

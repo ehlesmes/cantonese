@@ -1,0 +1,81 @@
+{
+  "id": "sbc-0271",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "兩", "jp": "loeng5", "e": "two", "w": "兩" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "兩", "jp": "loeng5", "e": "two", "w": "兩" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "手", "jp": "sau2", "e": "hand", "w": "手" },
+        { "c": "攞嚟", "jp": "lo2 lai4", "e": "used to; for", "w": "攞嚟" },
+        { "c": "揸", "jp": "zaa1", "e": "hold", "w": "揸" },
+        { "c": "住", "jp": "zyu6", "e": "(continuous state)", "w": "住" },
+        { "c": "啲", "jp": "di1", "e": "some", "w": "啲" },
+        { "c": "嘢", "jp": "je5", "e": "things", "w": "嘢" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "兩", "jp": "loeng5", "e": "two", "w": "兩" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "腳", "jp": "goek3", "e": "foot", "w": "腳" },
+        { "c": "攞嚟", "jp": "lo2 lai4", "e": "used to; for", "w": "攞嚟" },
+        { "c": "踢", "jp": "tek3", "e": "kick", "w": "踢" },
+        { "c": "吓", "jp": "haa5", "e": "a bit", "w": "吓" },
+        { "c": "波", "jp": "bo1", "e": "ball", "w": "波" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "兩", "jp": "loeng5", "e": "two", "w": "兩" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "眼", "jp": "ngaan5", "e": "eye", "w": "眼" },
+        { "c": "攞嚟", "jp": "lo2 lai4", "e": "used to; for", "w": "攞嚟" },
+        { "c": "睇", "jp": "tai2", "e": "look; see", "w": "睇" },
+        { "c": "吓", "jp": "haa5", "e": "a bit", "w": "吓" },
+        { "c": "嘢", "jp": "je5", "e": "things", "w": "嘢" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "兩", "jp": "loeng5", "e": "two", "w": "兩" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "小", "jp": "siu2", "e": "little", "w": "小" },
+        { "c": "耳仔", "jp": "ji5 zai2", "e": "ear", "w": "耳仔" },
+        { "c": "攞嚟", "jp": "lo2 lai4", "e": "used to; for", "w": "攞嚟" },
+        { "c": "聽", "jp": "teng1", "e": "hear; listen", "w": "聽" },
+        { "c": "吓", "jp": "haa5", "e": "a bit", "w": "吓" },
+        { "c": "嘢", "jp": "je5", "e": "things", "w": "嘢" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "仲有", "jp": "zung6 jau5", "e": "and also", "w": "仲有" },
+        { "c": "兩", "jp": "loeng5", "e": "two", "w": "兩" },
+        { "c": "隻", "jp": "zek3", "e": "(classifier)", "w": "隻" },
+        { "c": "小", "jp": "siu2", "e": "little", "w": "小" },
+        { "c": "手", "jp": "sau2", "e": "hand; arm", "w": "手" },
+        { "c": "攞嚟", "jp": "lo2 lai4", "e": "used to; for", "w": "攞嚟" },
+        { "c": "抱", "jp": "pou5", "e": "hug", "w": "抱" },
+        { "c": "吓", "jp": "haa5", "e": "a bit", "w": "吓" },
+        { "c": "你", "jp": "nei5", "e": "you", "w": "你" },
+        { "c": "！", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

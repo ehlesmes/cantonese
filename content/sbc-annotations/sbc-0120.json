@@ -1,0 +1,93 @@
+{
+  "id": "sbc-0120",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "頭髮", "jp": "tau4 faat3", "e": "hair", "w": "頭髮" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "圖麗", "jp": "tou4 lai6", "e": "Thuli", "w": "圖麗" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive)", "w": "嘅" },
+        { "c": "頭髮", "jp": "tau4 faat3", "e": "hair", "w": "頭髮" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "短", "jp": "dyun2", "e": "short", "w": "短" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "安娜", "jp": "on1 naa4", "e": "Anna", "w": "安娜" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive)", "w": "嘅" },
+        { "c": "頭髮", "jp": "tau4 faat3", "e": "hair", "w": "頭髮" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "長", "jp": "coeng4", "e": "long", "w": "長" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "凱茜", "jp": "hoi2 sai1", "e": "Cathy", "w": "凱茜" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive)", "w": "嘅" },
+        { "c": "頭髮", "jp": "tau4 faat3", "e": "hair", "w": "頭髮" },
+        { "c": "最", "jp": "zeoi3", "e": "most", "w": "最" },
+        { "c": "長", "jp": "coeng4", "e": "long", "w": "長" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "薩瑪", "jp": "saat3 maa5", "e": "Zama", "w": "薩瑪" },
+        { "c": "梳", "jp": "so1", "e": "do; style (hair)", "w": "梳" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "辮仔", "jp": "bin1 zai2", "e": "plaits; braids", "w": "辮仔" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "巴巴", "jp": "baa1 baa1", "e": "Baba", "w": "巴巴" },
+        { "c": "有", "jp": "jau5", "e": "have", "w": "有" },
+        { "c": "鬍鬚", "jp": "wu4 sou1", "e": "beard", "w": "鬍鬚" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "薩內蕾", "jp": "saat3 noi6 leoi5", "e": "Zanele", "w": "薩內蕾" },
+        { "c": "梳", "jp": "so1", "e": "comb", "w": "梳" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "頭髮", "jp": "tau4 faat3", "e": "hair", "w": "頭髮" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "塔波", "jp": "taap3 bo1", "e": "Thabo", "w": "塔波" },
+        { "c": "剪", "jp": "zin2", "e": "cut", "w": "剪" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "頭髮", "jp": "tau4 faat3", "e": "hair", "w": "頭髮" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "騰巴", "jp": "tang4 baa1", "e": "Themba", "w": "騰巴" },
+        { "c": "剷光", "jp": "caan2 gwong1", "e": "shave off", "w": "剷光" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "頭髮", "jp": "tau4 faat3", "e": "hair", "w": "頭髮" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

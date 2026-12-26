@@ -1,0 +1,108 @@
+{
+  "id": "sbc-0002",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "睇吓", "jp": "tai2 haa5", "e": "take a look at", "w": "睇吓" },
+        { "c": "農場", "jp": "nung4 coeng4", "e": "farm", "w": "農場" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive / linker)", "w": "嘅" },
+        { "c": "動物", "jp": "dung6 mat6", "e": "animals", "w": "動物" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "睇吓", "jp": "tai2 haa5", "e": "take a look at", "w": "睇吓" },
+        { "c": "農場", "jp": "nung4 coeng4", "e": "farm", "w": "農場" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive / linker)", "w": "嘅" },
+        { "c": "動物", "jp": "dung6 mat6", "e": "animals", "w": "動物" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "隻", "jp": "zek3", "e": "(classifier for animals)", "w": "隻" },
+        { "c": "牛", "jp": "ngau4", "e": "cow", "w": "牛" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "哞哞", "jp": "mau1 mau1", "e": "moo", "w": "哞哞" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "叫", "jp": "giu3", "e": "call out; cry", "w": "叫" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "隻", "jp": "zek3", "e": "(classifier for animals)", "w": "隻" },
+        { "c": "羊", "jp": "joeng4", "e": "goat; sheep", "w": "羊" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "咩咩", "jp": "me1 me1", "e": "meh; baa", "w": "咩咩" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "叫", "jp": "giu3", "e": "call out; cry", "w": "叫" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "隻", "jp": "zek3", "e": "(classifier for animals)", "w": "隻" },
+        { "c": "馬", "jp": "maa5", "e": "horse", "w": "馬" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "嘶嘶", "jp": "si1 si1", "e": "neigh", "w": "嘶嘶" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "叫", "jp": "giu3", "e": "call out; cry", "w": "叫" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "隻", "jp": "zek3", "e": "(classifier for animals)", "w": "隻" },
+        { "c": "豬", "jp": "zyu1", "e": "pig", "w": "豬" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "唔唔", "jp": "m4 m4", "e": "grunt; oink", "w": "唔唔" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "叫", "jp": "giu3", "e": "call out; cry", "w": "叫" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "隻", "jp": "zek3", "e": "(classifier for animals)", "w": "隻" },
+        { "c": "雞", "jp": "gai1", "e": "chicken", "w": "雞" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "咯咯", "jp": "gok1 gok1", "e": "cluck", "w": "咯咯" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "叫", "jp": "giu3", "e": "call out; cry", "w": "叫" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "隻", "jp": "zek3", "e": "(classifier for animals)", "w": "隻" },
+        { "c": "狗", "jp": "gau2", "e": "dog", "w": "狗" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "汪汪", "jp": "wong1 wong1", "e": "woof", "w": "汪汪" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "叫", "jp": "giu3", "e": "call out; cry", "w": "叫" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "農夫", "jp": "nung4 fu1", "e": "farmer", "w": "農夫" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "殊", "jp": "syu1", "e": "shhh", "w": "殊" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

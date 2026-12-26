@@ -1,0 +1,174 @@
+{
+  "id": "sbc-0210",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "丁支", "jp": "ding1 zi1", "e": "Tingi", "w": "丁支" },
+        { "c": "同", "jp": "tung4", "e": "and", "w": "同" },
+        { "c": "班", "jp": "baan1", "e": "the (herd of)", "w": "班" },
+        { "c": "牛", "jp": "ngau4", "e": "cows", "w": "牛" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "丁支", "jp": "ding1 zi1", "e": "Tingi", "w": "丁支" },
+        { "c": "同", "jp": "tung4", "e": "with", "w": "同" },
+        { "c": "嫲嫲", "jp": "maa4 maa4", "e": "grandmother", "w": "嫲嫲" },
+        { "c": "一齊", "jp": "jat1 cai4", "e": "together", "w": "一齊" },
+        { "c": "住", "jp": "zyu6", "e": "live", "w": "住" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "丁支", "jp": "ding1 zi1", "e": "Tingi", "w": "丁支" },
+        { "c": "成日", "jp": "seng4 jat6", "e": "often; always", "w": "成日" },
+        { "c": "同", "jp": "tung4", "e": "with", "w": "同" },
+        { "c": "嫲嫲", "jp": "maa4 maa4", "e": "grandmother", "w": "嫲嫲" },
+        { "c": "一齊", "jp": "jat1 cai4", "e": "together", "w": "一齊" },
+        { "c": "睇住", "jp": "tai2 zyu6", "e": "look after", "w": "睇住" },
+        { "c": "班", "jp": "baan1", "e": "the (herd of)", "w": "班" },
+        { "c": "牛", "jp": "ngau4", "e": "cows", "w": "牛" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "有一日", "jp": "jau5 jat1 jat6", "e": "one day", "w": "有一日" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "條", "jp": "tiu4", "e": "the (classifier)", "w": "條" },
+        { "c": "村", "jp": "cyun1", "e": "village", "w": "村" },
+        { "c": "度", "jp": "dou6", "e": "(at / in)", "w": "度" },
+        { "c": "嚟", "jp": "lai4", "e": "come", "w": "嚟" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "班", "jp": "baan1", "e": "a group of", "w": "班" },
+        { "c": "士兵", "jp": "si6 bing1", "e": "soldiers", "w": "士兵" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "佢哋", "jp": "keoi5 dei6", "e": "they", "w": "佢哋" },
+        { "c": "帶走", "jp": "daai3 zau2", "e": "take away", "w": "帶走" },
+        { "c": "晒", "jp": "saai3", "e": "all; completely", "w": "晒" },
+        { "c": "啲", "jp": "di1", "e": "the", "w": "啲" },
+        { "c": "牛", "jp": "ngau4", "e": "cows", "w": "牛" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "丁支", "jp": "ding1 zi1", "e": "Tingi", "w": "丁支" },
+        { "c": "同", "jp": "tung4", "e": "and", "w": "同" },
+        { "c": "嫲嫲", "jp": "maa4 maa4", "e": "grandmother", "w": "嫲嫲" },
+        { "c": "逃離", "jp": "tou4 lei4", "e": "flee from", "w": "逃離" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "條", "jp": "tiu4", "e": "the (classifier)", "w": "條" },
+        { "c": "村", "jp": "cyun1", "e": "village", "w": "村" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "匿埋", "jp": "nei1 maai4", "e": "hide", "w": "匿埋" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "佢哋", "jp": "keoi5 dei6", "e": "they", "w": "佢哋" },
+        { "c": "匿埋", "jp": "nei1 maai4", "e": "hide", "w": "匿埋" },
+        { "c": "喺", "jp": "hai2", "e": "in", "w": "喺" },
+        { "c": "樹叢", "jp": "syu6 cung4", "e": "bushes", "w": "樹叢" },
+        { "c": "度", "jp": "dou6", "e": "(at / in)", "w": "度" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "一直", "jp": "jat1 zik6", "e": "all the way", "w": "一直" },
+        { "c": "到", "jp": "dou3", "e": "until", "w": "到" },
+        { "c": "天黑", "jp": "tin1 hak1", "e": "nightfall", "w": "天黑" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "跟住", "jp": "gan1 zyu6", "e": "then", "w": "跟住" },
+        { "c": "班", "jp": "baan1", "e": "the (group of)", "w": "班" },
+        { "c": "士兵", "jp": "si6 bing1", "e": "soldiers", "w": "士兵" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "返嚟", "jp": "faan1 lai4", "e": "come back", "w": "返嚟" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "嫲嫲", "jp": "maa4 maa4", "e": "grandmother", "w": "嫲嫲" },
+        { "c": "幫", "jp": "bong1", "e": "help; for", "w": "幫" },
+        { "c": "丁支", "jp": "ding1 zi1", "e": "Tingi", "w": "丁支" },
+        { "c": "𢫏住", "jp": "kam2 zyu6", "e": "cover with", "w": "𢫏住" },
+        { "c": "啲", "jp": "di1", "e": "some", "w": "啲" },
+        { "c": "樹葉", "jp": "syu6 jip6", "e": "leaves", "w": "樹葉" },
+        { "c": "俾", "jp": "bei2", "e": "let; so that", "w": "俾" },
+        { "c": "佢", "jp": "keoi5", "e": "him", "w": "佢" },
+        { "c": "匿埋", "jp": "nei1 maai4", "e": "hide", "w": "匿埋" },
+        { "c": "喺", "jp": "hai2", "e": "in; at", "w": "喺" },
+        { "c": "底下", "jp": "dai2 haa6", "e": "underneath", "w": "底下" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 10,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there was", "w": "有" },
+        { "c": "個", "jp": "go3", "e": "a (classifier)", "w": "個" },
+        { "c": "士兵", "jp": "si6 bing1", "e": "soldier", "w": "士兵" },
+        { "c": "踩", "jp": "caai2", "e": "step", "w": "踩" },
+        { "c": "到", "jp": "dou3", "e": "onto", "w": "到" },
+        { "c": "丁支", "jp": "ding1 zi1", "e": "Tingi", "w": "丁支" },
+        { "c": "藏身", "jp": "cong4 san1", "e": "hide oneself", "w": "藏身" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "樹葉", "jp": "syu6 jip6", "e": "leaves", "w": "樹葉" },
+        { "c": "上面", "jp": "soeng6 min6", "e": "on top of", "w": "上面" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "但係", "jp": "daan6 hai6", "e": "but", "w": "但係" },
+        { "c": "丁支", "jp": "ding1 zi1", "e": "Tingi", "w": "丁支" },
+        { "c": "都", "jp": "dou1", "e": "still", "w": "都" },
+        { "c": "冇", "jp": "mou5", "e": "did not", "w": "冇" },
+        { "c": "出聲", "jp": "ceot1 seng1", "e": "make a sound", "w": "出聲" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 11,
+      "tokens": [
+        { "c": "丁支", "jp": "ding1 zi1", "e": "Tingi", "w": "丁支" },
+        { "c": "同", "jp": "tung4", "e": "and", "w": "同" },
+        { "c": "嫲嫲", "jp": "maa4 maa4", "e": "grandmother", "w": "嫲嫲" },
+        { "c": "等", "jp": "dang2", "e": "wait", "w": "等" },
+        { "c": "到", "jp": "dou3", "e": "until", "w": "到" },
+        { "c": "周圍", "jp": "zau1 wai4", "e": "surroundings", "w": "周圍" },
+        { "c": "安全", "jp": "on1 cyun4", "e": "safe", "w": "安全" },
+        { "c": "先", "jp": "sin1", "e": "only then", "w": "先" },
+        { "c": "走", "jp": "zau2", "e": "walk; come", "w": "走" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "出嚟", "jp": "ceot1 lai4", "e": "out", "w": "出嚟" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 12,
+      "tokens": [
+        { "c": "佢哋", "jp": "keoi5 dei6", "e": "they", "w": "佢哋" },
+        { "c": "靜雞雞", "jp": "zing6 gai1 gai1", "e": "quietly; stealthily", "w": "靜雞雞" },
+        { "c": "爬", "jp": "paa4", "e": "crawl; creep", "w": "爬" },
+        { "c": "返", "jp": "faan1", "e": "back to", "w": "返" },
+        { "c": "屋企", "jp": "uk1 kei2", "e": "home", "w": "屋企" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

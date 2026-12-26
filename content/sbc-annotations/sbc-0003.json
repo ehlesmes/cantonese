@@ -1,0 +1,103 @@
+{
+  "id": "sbc-0003",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "校服", "jp": "haau6 fuk6", "e": "school uniform", "w": "校服" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "呢", "jp": "ni1", "e": "this", "w": "呢" },
+        { "c": "條", "jp": "tiu4", "e": "(classifier for dresses)", "w": "條" },
+        { "c": "裙", "jp": "kwan4", "e": "dress; skirt", "w": "裙" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "長", "jp": "coeng4", "e": "long", "w": "長" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "呢", "jp": "ni1", "e": "this", "w": "呢" },
+        { "c": "件", "jp": "gin6", "e": "(classifier for tops)", "w": "件" },
+        { "c": "冷衫", "jp": "laang1 saam1", "e": "sweater; jersey", "w": "冷衫" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "大", "jp": "daai6", "e": "big", "w": "大" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "呢", "jp": "ni1", "e": "this", "w": "呢" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "書包", "jp": "syu1 baau1", "e": "school bag", "w": "書包" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "大", "jp": "daai6", "e": "big", "w": "大" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "呢", "jp": "ni1", "e": "this", "w": "呢" },
+        { "c": "條", "jp": "tiu4", "e": "(classifier for belts)", "w": "條" },
+        { "c": "皮帶", "jp": "pei4 daai2", "e": "belt", "w": "皮帶" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "……", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "呢", "jp": "ni1", "e": "this", "w": "呢" },
+        { "c": "頂", "jp": "ding2", "e": "(classifier for hats)", "w": "頂" },
+        { "c": "帽仔", "jp": "mou2 zai2", "e": "hat", "w": "帽仔" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "細", "jp": "sai3", "e": "small", "w": "細" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "呢", "jp": "ni1", "e": "this; these", "w": "呢" },
+        { "c": "對", "jp": "deoi3", "e": "pair (classifier)", "w": "對" },
+        { "c": "襪", "jp": "mat6", "e": "socks", "w": "襪" },
+        { "c": "太", "jp": "taai3", "e": "too", "w": "太" },
+        { "c": "短", "jp": "dyun2", "e": "short", "w": "短" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "但係", "jp": "daan6 hai6", "e": "but", "w": "但係" },
+        { "c": "呢", "jp": "ni1", "e": "this; these", "w": "呢" },
+        { "c": "對", "jp": "deoi3", "e": "pair (classifier)", "w": "對" },
+        { "c": "鞋", "jp": "haai4", "e": "shoes", "w": "鞋" },
+        { "c": "係", "jp": "hai6", "e": "be; are", "w": "係" },
+        { "c": "新", "jp": "san1", "e": "new", "w": "新" },
+        { "c": "嘅", "jp": "ge3", "e": "(emphasis particle)", "w": "嘅" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "……", "jp": "", "e": "" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "啱著", "jp": "ngaam1 zoek3", "e": "fit well", "w": "啱著" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

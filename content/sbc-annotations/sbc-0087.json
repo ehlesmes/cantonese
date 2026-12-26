@@ -1,0 +1,119 @@
+{
+  "id": "sbc-0087",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "好", "jp": "hou2", "e": "very much", "w": "好" },
+        { "c": "鍾意", "jp": "zung1 ji3", "e": "like", "w": "鍾意" },
+        { "c": "睇書", "jp": "tai2 syu1", "e": "read", "w": "睇書" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "好", "jp": "hou2", "e": "very much", "w": "好" },
+        { "c": "鍾意", "jp": "zung1 ji3", "e": "like", "w": "鍾意" },
+        { "c": "睇書", "jp": "tai2 syu1", "e": "read", "w": "睇書" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "可以", "jp": "ho2 ji5", "e": "can", "w": "可以" },
+        { "c": "讀", "jp": "duk6", "e": "read aloud", "w": "讀" },
+        { "c": "俾", "jp": "bei2", "e": "to", "w": "俾" },
+        { "c": "邊個", "jp": "bin1 go3", "e": "who", "w": "邊個" },
+        { "c": "聽", "jp": "teng1", "e": "listen", "w": "聽" },
+        { "c": "呢", "jp": "ne1", "e": "(question particle)", "w": "呢" },
+        { "c": "？", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "細妹", "jp": "sai3 mui2", "e": "younger sister", "w": "細妹" },
+        { "c": "瞓", "jp": "fan3", "e": "sleep", "w": "瞓" },
+        { "c": "得", "jp": "dak1", "e": "(manner marker)", "w": "得" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "淰", "jp": "nam4", "e": "soundly", "w": "淰" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "可以", "jp": "ho2 ji5", "e": "can", "w": "可以" },
+        { "c": "讀", "jp": "duk6", "e": "read aloud", "w": "讀" },
+        { "c": "俾", "jp": "bei2", "e": "to", "w": "俾" },
+        { "c": "邊個", "jp": "bin1 go3", "e": "who", "w": "邊個" },
+        { "c": "聽", "jp": "teng1", "e": "listen", "w": "聽" },
+        { "c": "呢", "jp": "ne1", "e": "(question particle)", "w": "呢" },
+        { "c": "？", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "媽咪", "jp": "maa1 mi4", "e": "mommy", "w": "媽咪" },
+        { "c": "同", "jp": "tung4", "e": "and", "w": "同" },
+        { "c": "嫲嫲", "jp": "maa4 maa4", "e": "grandma", "w": "嫲嫲" },
+        { "c": "都", "jp": "dou1", "e": "both", "w": "都" },
+        { "c": "唔", "jp": "m4", "e": "not", "w": "唔" },
+        { "c": "得閒", "jp": "dak1 haan4", "e": "free", "w": "得閒" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "可以", "jp": "ho2 ji5", "e": "can", "w": "可以" },
+        { "c": "讀", "jp": "duk6", "e": "read aloud", "w": "讀" },
+        { "c": "俾", "jp": "bei2", "e": "to", "w": "俾" },
+        { "c": "邊個", "jp": "bin1 go3", "e": "who", "w": "邊個" },
+        { "c": "聽", "jp": "teng1", "e": "listen", "w": "聽" },
+        { "c": "呢", "jp": "ne1", "e": "(question particle)", "w": "呢" },
+        { "c": "？", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "爹哋", "jp": "de1 di4", "e": "daddy", "w": "爹哋" },
+        { "c": "同", "jp": "tung4", "e": "and", "w": "同" },
+        { "c": "爺爺", "jp": "je4 je2", "e": "grandpa", "w": "爺爺" },
+        { "c": "都", "jp": "dou1", "e": "both", "w": "都" },
+        { "c": "唔", "jp": "m4", "e": "not", "w": "唔" },
+        { "c": "得閒", "jp": "dak1 haan4", "e": "free", "w": "得閒" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "可以", "jp": "ho2 ji5", "e": "can", "w": "可以" },
+        { "c": "讀", "jp": "duk6", "e": "read aloud", "w": "讀" },
+        { "c": "俾", "jp": "bei2", "e": "to", "w": "俾" },
+        { "c": "邊個", "jp": "bin1 go3", "e": "who", "w": "邊個" },
+        { "c": "聽", "jp": "teng1", "e": "listen", "w": "聽" },
+        { "c": "呢", "jp": "ne1", "e": "(question particle)", "w": "呢" },
+        { "c": "？", "jp": "", "e": "" },
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "可以", "jp": "ho2 ji5", "e": "can", "w": "可以" },
+        { "c": "讀", "jp": "duk6", "e": "read aloud", "w": "讀" },
+        { "c": "俾", "jp": "bei2", "e": "to", "w": "俾" },
+        { "c": "自己", "jp": "zi6 gei2", "e": "myself", "w": "自己" },
+        { "c": "聽", "jp": "teng1", "e": "listen", "w": "聽" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "！", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

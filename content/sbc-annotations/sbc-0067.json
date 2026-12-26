@@ -1,0 +1,95 @@
+{
+  "id": "sbc-0067",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "整餸", "jp": "zing2 sung3", "e": "cooking", "w": "整餸" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "㓟", "jp": "pai1", "e": "peel", "w": "㓟" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "薯仔", "jp": "syu4 zai2", "e": "potatoes", "w": "薯仔" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "切", "jp": "cit3", "e": "chop", "w": "切" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "椰菜", "jp": "je4 coi3", "e": "cabbage", "w": "椰菜" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "磨", "jp": "mo4", "e": "grate", "w": "磨" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "紅蘿蔔", "jp": "hung4 lo4 baak6", "e": "carrots", "w": "紅蘿蔔" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "洗", "jp": "sai2", "e": "wash", "w": "洗" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "豆仔", "jp": "dau2 zai2", "e": "beans", "w": "豆仔" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "切", "jp": "cit3", "e": "cut", "w": "切" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "冬南瓜", "jp": "dung1 naam4 gwaa1", "e": "butternut squash", "w": "冬南瓜" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "斫", "jp": "zoek3", "e": "chop", "w": "斫" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "菠菜", "jp": "bo1 coi3", "e": "spinach", "w": "菠菜" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "阿媽", "jp": "aa3 maa1", "e": "mom", "w": "阿媽" },
+        { "c": "切", "jp": "cit3", "e": "chop", "w": "切" },
+        { "c": "緊", "jp": "gan2", "e": "(in progress)", "w": "緊" },
+        { "c": "洋蔥", "jp": "joeng4 cung1", "e": "onions", "w": "洋蔥" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "每次", "jp": "mui5 ci3", "e": "every time", "w": "每次" },
+        { "c": "切", "jp": "cit3", "e": "chop", "w": "切" },
+        { "c": "洋蔥", "jp": "joeng4 cung1", "e": "onions", "w": "洋蔥" },
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "都", "jp": "dou1", "e": "always", "w": "都" },
+        { "c": "會", "jp": "wui5", "e": "will", "w": "會" },
+        { "c": "流", "jp": "lau4", "e": "shed", "w": "流" },
+        { "c": "眼水", "jp": "ngaan5 seoi2", "e": "tears", "w": "眼水" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "id": "sbc-0027",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "決定", "jp": "kyut3 ding6", "e": "decision", "w": "決定" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "my", "w": "我" },
+        { "c": "條", "jp": "tiu4", "e": "(classifier)", "w": "條" },
+        { "c": "村", "jp": "cyun1", "e": "village", "w": "村" },
+        { "c": "要", "jp": "jiu3", "e": "have to", "w": "要" },
+        { "c": "面對", "jp": "min6 deoi3", "e": "face", "w": "面對" },
+        { "c": "好多", "jp": "hou2 do1", "e": "many", "w": "好多" },
+        { "c": "問題", "jp": "man6 tai4", "e": "problems", "w": "問題" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "村中", "jp": "cyun1 zung1", "e": "in the village", "w": "村中" },
+        { "c": "剩係", "jp": "zing6 hai6", "e": "only", "w": "剩係" },
+        { "c": "有", "jp": "jau5", "e": "have; there is", "w": "有" },
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "水喉", "jp": "seoi2 hau4", "e": "water tap", "w": "水喉" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we", "w": "我哋" },
+        { "c": "日日", "jp": "jat6 jat6", "e": "every day", "w": "日日" },
+        { "c": "都", "jp": "dou1", "e": "all; always", "w": "都" },
+        { "c": "要", "jp": "jiu3", "e": "have to", "w": "要" },
+        { "c": "排", "jp": "paai4", "e": "queue up in", "w": "排" },
+        { "c": "長龍", "jp": "coeng4 lung4", "e": "long line", "w": "長龍" },
+        { "c": "去", "jp": "heoi3", "e": "go to", "w": "去" },
+        { "c": "打水", "jp": "daa2 seoi2", "e": "fetch water", "w": "打水" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we", "w": "我哋" },
+        { "c": "要", "jp": "jiu3", "e": "have to", "w": "要" },
+        { "c": "等", "jp": "dang2", "e": "wait for", "w": "等" },
+        { "c": "住", "jp": "zyu6", "e": "(continuously)", "w": "住" },
+        { "c": "第二", "jp": "dai6 ji6", "e": "other", "w": "第二" },
+        { "c": "啲", "jp": "di1", "e": "(plural)", "w": "啲" },
+        { "c": "人", "jp": "jan4", "e": "people", "w": "人" },
+        { "c": "捐", "jp": "gyun1", "e": "donate", "w": "捐" },
+        { "c": "嘢", "jp": "je5", "e": "things", "w": "嘢" },
+        { "c": "俾", "jp": "bei2", "e": "to", "w": "俾" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "us", "w": "我哋" },
+        { "c": "食", "jp": "sik6", "e": "eat", "w": "食" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we", "w": "我哋" },
+        { "c": "晚晚", "jp": "maan5 maan5", "e": "every night", "w": "晚晚" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "早", "jp": "zou2", "e": "early", "w": "早" },
+        { "c": "都", "jp": "dou1", "e": "always", "w": "都" },
+        { "c": "要", "jp": "jiu3", "e": "have to", "w": "要" },
+        { "c": "鎖", "jp": "so2", "e": "lock", "w": "鎖" },
+        { "c": "住", "jp": "zyu6", "e": "(keep shut)", "w": "住" },
+        { "c": "大門", "jp": "daai6 mun4", "e": "front door", "w": "大門" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "因為", "jp": "jan1 wai6", "e": "because", "w": "因為" },
+        { "c": "驚", "jp": "geng1", "e": "be afraid of", "w": "驚" },
+        { "c": "賊", "jp": "caak6", "e": "thieves", "w": "賊" },
+        { "c": "入嚟", "jp": "jap6 lai4", "e": "come in", "w": "入嚟" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there are", "w": "有" },
+        { "c": "唔少", "jp": "m4 siu2", "e": "many", "w": "唔少" },
+        { "c": "細蚊仔", "jp": "sai3 man1 zai2", "e": "children", "w": "細蚊仔" },
+        { "c": "未", "jp": "mei6", "e": "not yet", "w": "未" },
+        { "c": "讀", "jp": "duk6", "e": "study", "w": "讀" },
+        { "c": "完", "jp": "jyun4", "e": "finish", "w": "完" },
+        { "c": "書", "jp": "syu1", "e": "school", "w": "書" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "停學", "jp": "ting4 hok6", "e": "drop out of school", "w": "停學" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "後生", "jp": "hau6 saang1", "e": "young", "w": "後生" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "女仔", "jp": "neoi5 zai2", "e": "girls", "w": "女仔" },
+        { "c": "被逼", "jp": "bei6 bik1", "e": "be forced to", "w": "被逼" },
+        { "c": "去", "jp": "heoi3", "e": "go", "w": "去" },
+        { "c": "到", "jp": "dou3", "e": "to", "w": "到" },
+        { "c": "隔籬", "jp": "gaak3 lei4", "e": "neighboring", "w": "隔籬" },
+        { "c": "村", "jp": "cyun1", "e": "village", "w": "村" },
+        { "c": "做", "jp": "zou6", "e": "work as", "w": "做" },
+        { "c": "女傭", "jp": "neoi5 jung4", "e": "maid", "w": "女傭" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "後生", "jp": "hau6 saang1", "e": "young", "w": "後生" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "男仔", "jp": "naam4 zai2", "e": "boys", "w": "男仔" },
+        { "c": "唔係", "jp": "m4 hai6", "e": "either; if not", "w": "唔係" },
+        { "c": "成日", "jp": "seng4 jat6", "e": "all day", "w": "成日" },
+        { "c": "喺", "jp": "hai2", "e": "in", "w": "喺" },
+        { "c": "條", "jp": "tiu4", "e": "(classifier)", "w": "條" },
+        { "c": "村", "jp": "cyun1", "e": "village", "w": "村" },
+        { "c": "度", "jp": "dou6", "e": "(place marker)", "w": "度" },
+        { "c": "遊蕩", "jp": "jau4 dong6", "e": "roam around", "w": "遊蕩" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "就係", "jp": "zau6 hai6", "e": "or else", "w": "就係" },
+        { "c": "去", "jp": "heoi3", "e": "go to", "w": "去" },
+        { "c": "人哋", "jp": "jan4 dei6", "e": "other people", "w": "人哋" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive)", "w": "嘅" },
+        { "c": "農場", "jp": "nung4 coeng4", "e": "farm", "w": "農場" },
+        { "c": "度", "jp": "dou6", "e": "(place marker)", "w": "度" },
+        { "c": "打工", "jp": "daa2 gung1", "e": "work for wages", "w": "打工" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "返風", "jp": "faan1 fung1", "e": "the wind blows", "w": "返風" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "時候", "jp": "si4 hau6", "e": "when", "w": "時候" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "啲", "jp": "di1", "e": "(plural)", "w": "啲" },
+        { "c": "廢紙", "jp": "fai3 zi2", "e": "waste paper", "w": "廢紙" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "周圍", "jp": "zau1 wai4", "e": "everywhere", "w": "周圍" },
+        { "c": "亂", "jp": "lyun6", "e": "wildly", "w": "亂" },
+        { "c": "噉", "jp": "gam2", "e": "(adverbial linker)", "w": "噉" },
+        { "c": "飛", "jp": "fei1", "e": "fly", "w": "飛" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "掛", "jp": "gwaa3", "e": "hang", "w": "掛" },
+        { "c": "喺", "jp": "hai2", "e": "on", "w": "喺" },
+        { "c": "樹頂", "jp": "syu6 deng2", "e": "treetops", "w": "樹頂" },
+        { "c": "同", "jp": "tung4", "e": "and", "w": "同" },
+        { "c": "籬笆", "jp": "lei4 baa1", "e": "fences", "w": "籬笆" },
+        { "c": "上面", "jp": "soeng6 min6", "e": "on top of", "w": "上面" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "玻璃碎", "jp": "bo1 lei1 seoi3", "e": "broken glass", "w": "玻璃碎" },
+        { "c": "掟", "jp": "deng3", "e": "throw", "w": "掟" },
+        { "c": "到", "jp": "dou3", "e": "(extent: so that)", "w": "到" },
+        { "c": "周圍", "jp": "zau1 wai4", "e": "everywhere", "w": "周圍" },
+        { "c": "都", "jp": "dou1", "e": "all", "w": "都" },
+        { "c": "係", "jp": "hai6", "e": "be", "w": "係" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "好多", "jp": "hou2 do1", "e": "many", "w": "好多" },
+        { "c": "人", "jp": "jan4", "e": "people", "w": "人" },
+        { "c": "都", "jp": "dou1", "e": "all", "w": "都" },
+        { "c": "被", "jp": "bei6", "e": "by (passive)", "w": "被" },
+        { "c": "玻璃碎", "jp": "bo1 lei1 seoi3", "e": "broken glass", "w": "玻璃碎" },
+        { "c": "劃", "jp": "waak6", "e": "cut", "w": "劃" },
+        { "c": "親", "jp": "can1", "e": "(accidentally hurt)", "w": "親" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 10,
+      "tokens": [
+        { "c": "終於", "jp": "zung1 jyu1", "e": "finally", "w": "終於" },
+        { "c": "有", "jp": "jau5", "e": "there was", "w": "有" },
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "日", "jp": "jat6", "e": "day", "w": "日" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "水龍頭", "jp": "seoi2 lung4 tau4", "e": "water tap", "w": "水龍頭" },
+        { "c": "乾涸", "jp": "gon1 kok3", "e": "dry up", "w": "乾涸" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "大家", "jp": "daai6 gaa1", "e": "everyone", "w": "大家" },
+        { "c": "接", "jp": "zip3", "e": "collect", "w": "接" },
+        { "c": "唔", "jp": "m4", "e": "not", "w": "唔" },
+        { "c": "到", "jp": "dou2", "e": "(able to)", "w": "到" },
+        { "c": "水", "jp": "seoi2", "e": "water", "w": "水" },
+        { "c": "嘞", "jp": "laak3", "e": "(particle)", "w": "嘞" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 11,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "my", "w": "我" },
+        { "c": "老竇", "jp": "lou5 dau6", "e": "father", "w": "老竇" },
+        { "c": "逐家逐戶", "jp": "zuk6 gaa1 zuk6 wu6", "e": "house to house", "w": "逐家逐戶" },
+        { "c": "噉", "jp": "gam2", "e": "(adverbial linker)", "w": "噉" },
+        { "c": "勸", "jp": "hyun3", "e": "persuade", "w": "勸" },
+        { "c": "人", "jp": "jan4", "e": "people", "w": "人" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "召集", "jp": "ziu6 zaap6", "e": "call together", "w": "召集" },
+        { "c": "條", "jp": "tiu4", "e": "(classifier)", "w": "條" },
+        { "c": "村", "jp": "cyun1", "e": "village", "w": "村" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive)", "w": "嘅" },
+        { "c": "居民", "jp": "geoi1 man4", "e": "residents", "w": "居民" },
+        { "c": "開會", "jp": "hoi1 wui2", "e": "hold a meeting", "w": "開會" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 12,
+      "tokens": [
+        { "c": "大家", "jp": "daai6 gaa1", "e": "everyone", "w": "大家" },
+        { "c": "聚", "jp": "zeoi6", "e": "gather", "w": "聚" },
+        { "c": "到", "jp": "dou3", "e": "at", "w": "到" },
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "棵", "jp": "fo2", "e": "(classifier)", "w": "棵" },
+        { "c": "大", "jp": "daai6", "e": "big", "w": "大" },
+        { "c": "樹", "jp": "syu6", "e": "tree", "w": "樹" },
+        { "c": "底下", "jp": "dai2 haa6", "e": "underneath", "w": "底下" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "準備", "jp": "zeon2 bei6", "e": "prepare to", "w": "準備" },
+        { "c": "開會", "jp": "hoi1 wui2", "e": "hold a meeting", "w": "開會" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 13,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "my", "w": "我" },
+        { "c": "老竇", "jp": "lou5 dau6", "e": "father", "w": "老竇" },
+        { "c": "企", "jp": "kei5", "e": "stand", "w": "企" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "起身", "jp": "hei2 san1", "e": "up", "w": "起身" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we", "w": "我哋" },
+        { "c": "一定", "jp": "jat1 ding6", "e": "must", "w": "一定" },
+        { "c": "要", "jp": "jiu3", "e": "need to", "w": "要" },
+        { "c": "團結", "jp": "tyun4 git3", "e": "unite", "w": "團結" },
+        { "c": "合作", "jp": "hap6 zok3", "e": "work together", "w": "合作" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "解決", "jp": "gaai2 kyut3", "e": "solve", "w": "解決" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "our", "w": "我哋" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive)", "w": "嘅" },
+        { "c": "問題", "jp": "man6 tai4", "e": "problems", "w": "問題" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 14,
+      "tokens": [
+        { "c": "八", "jp": "baat3", "e": "eight", "w": "八" },
+        { "c": "歲", "jp": "seoi3", "e": "years old", "w": "歲" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "珠瑪", "jp": "zyu1 maa5", "e": "Juma", "w": "珠瑪" },
+        { "c": "坐", "jp": "co5", "e": "sit", "w": "坐" },
+        { "c": "喺", "jp": "hai2", "e": "on", "w": "喺" },
+        { "c": "樹幹", "jp": "syu6 gon3", "e": "tree trunk", "w": "樹幹" },
+        { "c": "上面", "jp": "soeng6 min6", "e": "on top of", "w": "上面" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "大聲", "jp": "daai6 seng1", "e": "loudly", "w": "大聲" },
+        { "c": "噉", "jp": "gam2", "e": "(adverbial linker)", "w": "噉" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "可以", "jp": "ho2 ji5", "e": "can", "w": "可以" },
+        { "c": "幫手", "jp": "bong1 sau2", "e": "help", "w": "幫手" },
+        { "c": "清理", "jp": "cing1 lei5", "e": "clean up", "w": "清理" },
+        { "c": "條", "jp": "tiu4", "e": "(classifier)", "w": "條" },
+        { "c": "村", "jp": "cyun1", "e": "village", "w": "村" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 15,
+      "tokens": [
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "女人", "jp": "neoi5 jan2", "e": "woman", "w": "女人" },
+        { "c": "又", "jp": "jau6", "e": "also", "w": "又" },
+        { "c": "企", "jp": "kei5", "e": "stand", "w": "企" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "起身", "jp": "hei2 san1", "e": "up", "w": "起身" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "可以", "jp": "ho2 ji5", "e": "can", "w": "可以" },
+        { "c": "搵", "jp": "wan2", "e": "get; gather", "w": "搵" },
+        { "c": "班", "jp": "baan1", "e": "(classifier for a group)", "w": "班" },
+        { "c": "女仔", "jp": "neoi5 zai2", "e": "girls; women", "w": "女仔" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "一齊", "jp": "jat1 cai4", "e": "together", "w": "一齊" },
+        { "c": "種", "jp": "zung3", "e": "grow; plant", "w": "種" },
+        { "c": "莊稼", "jp": "zong1 gaa3", "e": "crops", "w": "莊稼" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 16,
+      "tokens": [
+        { "c": "又", "jp": "jau6", "e": "also", "w": "又" },
+        { "c": "有", "jp": "jau5", "e": "there was", "w": "有" },
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "男人", "jp": "naam4 jan2", "e": "man", "w": "男人" },
+        { "c": "企", "jp": "kei5", "e": "stand", "w": "企" },
+        { "c": "起身", "jp": "hei2 san1", "e": "up", "w": "起身" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "班", "jp": "baan1", "e": "(classifier for a group)", "w": "班" },
+        { "c": "男仔", "jp": "naam4 zai2", "e": "boys; men", "w": "男仔" },
+        { "c": "可以", "jp": "ho2 ji5", "e": "can", "w": "可以" },
+        { "c": "幫", "jp": "bong1", "e": "help", "w": "幫" },
+        { "c": "住", "jp": "zyu6", "e": "(continuously)", "w": "住" },
+        { "c": "打井", "jp": "daa2 zeng2", "e": "dig a well", "w": "打井" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 17,
+      "tokens": [
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we", "w": "我哋" },
+        { "c": "異口同聲", "jp": "ji6 hau2 tung4 sing1", "e": "with one voice", "w": "異口同聲" },
+        { "c": "噉", "jp": "gam2", "e": "(adverbial linker)", "w": "噉" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we", "w": "我哋" },
+        { "c": "一定", "jp": "jat1 ding6", "e": "must", "w": "一定" },
+        { "c": "要", "jp": "jiu3", "e": "have to", "w": "要" },
+        { "c": "改變", "jp": "goi2 bin3", "e": "change", "w": "改變" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "our", "w": "我哋" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive)", "w": "嘅" },
+        { "c": "生活", "jp": "sang1 wut6", "e": "lives", "w": "生活" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "由", "jp": "jau4", "e": "from", "w": "由" },
+        { "c": "嗰", "jp": "go2", "e": "that", "w": "嗰" },
+        { "c": "日", "jp": "jat6", "e": "day", "w": "日" },
+        { "c": "開始", "jp": "hoi1 ci2", "e": "start", "w": "開始" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "大家", "jp": "daai6 gaa1", "e": "everyone", "w": "大家" },
+        { "c": "都", "jp": "dou1", "e": "all", "w": "都" },
+        { "c": "齊心協力", "jp": "cai4 sam1 hip3 lik6", "e": "work together as one", "w": "齊心協力" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "解決", "jp": "gaai2 kyut3", "e": "solve", "w": "解決" },
+        { "c": "問題", "jp": "man6 tai4", "e": "problems", "w": "問題" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

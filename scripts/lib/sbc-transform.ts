@@ -2,30 +2,9 @@ import type {
   StoryDetail,
   StoryIndexItem,
   StorySentence,
+  StoryToken,
 } from "../../src/types/index.js";
-import {
-  buildHblWordDict,
-  cleanDictGloss,
-  EXCLUDED_SBC_COMPOUNDS,
-  EXTRA_CANTO_ENTRIES,
-  isPureCjk,
-  parseCantoReadingsLines,
-  parseCcCantoLines,
-  tokenizeCantoneseSentence,
-  type CantoDictEntry,
-} from "./sbc-dict.js";
-
-export {
-  buildHblWordDict,
-  cleanDictGloss,
-  EXCLUDED_SBC_COMPOUNDS,
-  EXTRA_CANTO_ENTRIES,
-  isPureCjk,
-  parseCantoReadingsLines,
-  parseCcCantoLines,
-  tokenizeCantoneseSentence,
-  type CantoDictEntry,
-};
+import { hasCjk } from "./hbl-transform.js";
 
 export interface ParsedSbcPage {
   pg: number;
@@ -48,6 +27,19 @@ export interface ParsedSbcStory {
   sourceUrl: string;
   pages: ParsedSbcPage[];
 }
+
+export interface SbcAnnotatedSentence {
+  sent: number;
+  tokens: StoryToken[];
+}
+
+export interface SbcStoryAnnotation {
+  id: string;
+  sentences: SbcAnnotatedSentence[];
+}
+
+const PURE_CJK_RE = /^\p{Script=Han}+$/u;
+const JYUTPING_SYL_RE = /^[a-z]+[1-6]$/;
 
 function decodeHtmlEntities(input: string): string {
   return input
@@ -157,16 +149,73 @@ export function buildSbcAttribs(story: ParsedSbcStory): string {
   return parts.join(" · ");
 }
 
-export function buildSbcStoryRecord(
+function normalizeToken(
+  storyId: string,
+  sentNum: number,
+  tok: StoryToken,
+): StoryToken {
+  const c = tok.c.trim();
+  const jp = tok.jp.trim().toLowerCase();
+  const e = tok.e.trim();
+  if (!hasCjk(c)) {
+    return { c, jp: "", e: "" };
+  }
+  if (!PURE_CJK_RE.test(c)) {
+    throw new Error(
+      `${storyId} sent ${sentNum}: CJK token "${c}" contains non-CJK characters`,
+    );
+  }
+  const syls = jp.split(/\s+/).filter(Boolean);
+  const charCount = [...c].length;
+  if (syls.length !== charCount || syls.some((s) => !JYUTPING_SYL_RE.test(s))) {
+    throw new Error(
+      `${storyId} sent ${sentNum}: invalid Jyutping "${tok.jp}" for "${c}"`,
+    );
+  }
+  if (!e) {
+    throw new Error(
+      `${storyId} sent ${sentNum}: missing English gloss for "${c}"`,
+    );
+  }
+  return { c, jp: syls.join(" "), e, w: c };
+}
+
+export function validateSentenceTokens(
+  storyId: string,
+  page: ParsedSbcPage,
+  rawTokens: StoryToken[] | undefined,
+): StoryToken[] {
+  if (!rawTokens || rawTokens.length === 0) {
+    throw new Error(
+      `${storyId} sent ${page.pg}: missing hand-annotated tokens`,
+    );
+  }
+  const normalized = rawTokens.map((t) => normalizeToken(storyId, page.pg, t));
+  const expected = page.c.replace(/\s+/g, "");
+  const actual = normalized
+    .map((t) => t.c)
+    .join("")
+    .replace(/\s+/g, "");
+  if (actual !== expected) {
+    throw new Error(
+      `${storyId} sent ${page.pg}: token mismatch ("${actual}" !== "${expected}")`,
+    );
+  }
+  return normalized;
+}
+
+export function buildSbcStoryRecordFromAnnotation(
   parsed: ParsedSbcStory,
+  annotation: SbcStoryAnnotation,
   order: number,
-  dict: Map<string, CantoDictEntry>,
-  charJp: Map<string, string>,
   coreWordSet: Set<string>,
 ): { indexItem: StoryIndexItem; detail: StoryDetail } {
+  const bySent = new Map<number, StoryToken[]>(
+    annotation.sentences.map((s) => [s.sent, s.tokens]),
+  );
   const wordSet = new Set<string>();
   const sentences: StorySentence[] = parsed.pages.map((p) => {
-    const tokens = tokenizeCantoneseSentence(p.c, dict, charJp);
+    const tokens = validateSentenceTokens(parsed.id, p, bySent.get(p.pg));
     for (const tok of tokens) {
       if (tok.w) wordSet.add(tok.w);
     }

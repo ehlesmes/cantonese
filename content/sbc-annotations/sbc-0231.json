@@ -1,0 +1,86 @@
+{
+  "id": "sbc-0231",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "天氣", "jp": "tin1 hei3", "e": "weather", "w": "天氣" },
+        { "c": "書", "jp": "syu1", "e": "book", "w": "書" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "今日", "jp": "gam1 jat6", "e": "today", "w": "今日" },
+        { "c": "天氣", "jp": "tin1 hei3", "e": "weather", "w": "天氣" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "乾燥", "jp": "gon1 cou3", "e": "dry", "w": "乾燥" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "今日", "jp": "gam1 jat6", "e": "today", "w": "今日" },
+        { "c": "太陽", "jp": "taai3 joeng4", "e": "sun", "w": "太陽" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "熱", "jp": "jit6", "e": "hot", "w": "熱" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "今日", "jp": "gam1 jat6", "e": "today", "w": "今日" },
+        { "c": "吹", "jp": "ceoi1", "e": "blow", "w": "吹" },
+        { "c": "大風", "jp": "daai6 fung1", "e": "strong wind", "w": "大風" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "今日", "jp": "gam1 jat6", "e": "today", "w": "今日" },
+        { "c": "天氣", "jp": "tin1 hei3", "e": "weather", "w": "天氣" },
+        { "c": "多雲", "jp": "do1 wan4", "e": "cloudy", "w": "多雲" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "今日", "jp": "gam1 jat6", "e": "today", "w": "今日" },
+        { "c": "天氣", "jp": "tin1 hei3", "e": "weather", "w": "天氣" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "凍", "jp": "dung3", "e": "cold", "w": "凍" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "今日", "jp": "gam1 jat6", "e": "today", "w": "今日" },
+        { "c": "落雨", "jp": "lok6 jyu5", "e": "rain", "w": "落雨" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "今日", "jp": "gam1 jat6", "e": "today", "w": "今日" },
+        { "c": "行雷", "jp": "haang4 leoi4", "e": "thunder", "w": "行雷" },
+        { "c": "閃電", "jp": "sim2 din6", "e": "lightning", "w": "閃電" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "見到", "jp": "gin3 dou2", "e": "see", "w": "見到" },
+        { "c": "彩虹", "jp": "coi2 hung4", "e": "rainbow", "w": "彩虹" },
+        { "c": "！", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}

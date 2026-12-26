@@ -1,0 +1,257 @@
+{
+  "id": "sbc-0342",
+  "sentences": [
+    {
+      "sent": 1,
+      "tokens": [
+        { "c": "懲罰", "jp": "cing4 fat6", "e": "punishment", "w": "懲罰" }
+      ]
+    },
+    {
+      "sent": 2,
+      "tokens": [
+        { "c": "有", "jp": "jau5", "e": "there was", "w": "有" },
+        { "c": "一", "jp": "jat1", "e": "one", "w": "一" },
+        { "c": "日", "jp": "jat6", "e": "day", "w": "日" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "媽咪", "jp": "maa1 mi4", "e": "mama", "w": "媽咪" },
+        { "c": "買", "jp": "maai5", "e": "buy", "w": "買" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "好多", "jp": "hou2 do1", "e": "a lot of", "w": "好多" },
+        { "c": "生果", "jp": "saang1 gwo2", "e": "fruit", "w": "生果" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 3,
+      "tokens": [
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we", "w": "我哋" },
+        { "c": "問", "jp": "man6", "e": "ask", "w": "問" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "幾時", "jp": "gei2 si4", "e": "when", "w": "幾時" },
+        { "c": "可以", "jp": "ho2 ji5", "e": "can", "w": "可以" },
+        { "c": "食", "jp": "sik6", "e": "eat", "w": "食" },
+        { "c": "生果", "jp": "saang1 gwo2", "e": "fruit", "w": "生果" },
+        { "c": "呀", "jp": "aa3", "e": "(question particle)", "w": "呀" },
+        { "c": "？", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "媽咪", "jp": "maa1 mi4", "e": "mama", "w": "媽咪" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we", "w": "我哋" },
+        { "c": "今晚", "jp": "gam1 maan5", "e": "tonight", "w": "今晚" },
+        { "c": "先", "jp": "sin1", "e": "only then", "w": "先" },
+        { "c": "有得", "jp": "jau5 dak1", "e": "get to", "w": "有得" },
+        { "c": "食", "jp": "sik6", "e": "eat", "w": "食" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 4,
+      "tokens": [
+        { "c": "我", "jp": "ngo5", "e": "my", "w": "我" },
+        { "c": "大佬", "jp": "daai6 lou2", "e": "older brother", "w": "大佬" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "貪心", "jp": "taam1 sam1", "e": "greedy", "w": "貪心" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "樣樣", "jp": "joeng6 joeng6", "e": "every kind of", "w": "樣樣" },
+        { "c": "生果", "jp": "saang1 gwo2", "e": "fruit", "w": "生果" },
+        { "c": "都", "jp": "dou1", "e": "all", "w": "都" },
+        { "c": "想", "jp": "soeng2", "e": "want to", "w": "想" },
+        { "c": "試", "jp": "si3", "e": "taste; try", "w": "試" },
+        { "c": "吓", "jp": "haa5", "e": "a bit", "w": "吓" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "結果", "jp": "git3 gwo2", "e": "as a result", "w": "結果" },
+        { "c": "食", "jp": "sik6", "e": "eat", "w": "食" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "好多", "jp": "hou2 do1", "e": "a lot", "w": "好多" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 5,
+      "tokens": [
+        { "c": "細佬", "jp": "sai3 lou2", "e": "younger brother", "w": "細佬" },
+        { "c": "大叫", "jp": "daai6 giu3", "e": "shout", "w": "大叫" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "睇", "jp": "tai2", "e": "look", "w": "睇" },
+        { "c": "吓", "jp": "haa5", "e": "a bit", "w": "吓" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "做", "jp": "zou6", "e": "do", "w": "做" },
+        { "c": "嘅", "jp": "ge3", "e": "(linker)", "w": "嘅" },
+        { "c": "好事", "jp": "hou2 si6", "e": "fine mess (ironic)", "w": "好事" },
+        { "c": "！", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "跟住", "jp": "gan1 zyu6", "e": "next; following", "w": "跟住" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "曳", "jp": "jai5", "e": "naughty", "w": "曳" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "自私", "jp": "zi6 si1", "e": "selfish", "w": "自私" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 6,
+      "tokens": [
+        { "c": "媽咪", "jp": "maa1 mi4", "e": "mama", "w": "媽咪" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "嬲", "jp": "nau1", "e": "angry with", "w": "嬲" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 7,
+      "tokens": [
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we", "w": "我哋" },
+        { "c": "亦都", "jp": "jik6 dou1", "e": "also", "w": "亦都" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "嬲", "jp": "nau1", "e": "angry with", "w": "嬲" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "但係", "jp": "daan6 hai6", "e": "but", "w": "但係" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "一啲", "jp": "jat1 di1", "e": "a bit; at all", "w": "一啲" },
+        { "c": "都", "jp": "dou1", "e": "(emphasis)", "w": "都" },
+        { "c": "唔", "jp": "m4", "e": "not", "w": "唔" },
+        { "c": "慚愧", "jp": "caam4 kwai3", "e": "ashamed; sorry", "w": "慚愧" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 8,
+      "tokens": [
+        { "c": "小", "jp": "siu2", "e": "little", "w": "小" },
+        { "c": "細佬", "jp": "sai3 lou2", "e": "younger brother", "w": "細佬" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "問", "jp": "man6", "e": "ask", "w": "問" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "你", "jp": "nei5", "e": "you", "w": "你" },
+        { "c": "會", "jp": "wui5", "e": "will", "w": "會" },
+        { "c": "唔", "jp": "m4", "e": "not", "w": "唔" },
+        { "c": "會", "jp": "wui5", "e": "will", "w": "會" },
+        { "c": "罰", "jp": "fat6", "e": "punish", "w": "罰" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "呀", "jp": "aa3", "e": "(question particle)", "w": "呀" },
+        { "c": "？", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 9,
+      "tokens": [
+        { "c": "媽咪", "jp": "maa1 mi4", "e": "mama", "w": "媽咪" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "警告", "jp": "ging2 gou3", "e": "warn", "w": "警告" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "你", "jp": "nei5", "e": "you", "w": "你" },
+        { "c": "好快", "jp": "hou2 faai3", "e": "soon", "w": "好快" },
+        { "c": "就", "jp": "zau6", "e": "then", "w": "就" },
+        { "c": "會", "jp": "wui5", "e": "will", "w": "會" },
+        { "c": "後悔", "jp": "hau6 fui3", "e": "regret; be sorry", "w": "後悔" },
+        { "c": "㗎", "jp": "gaa3", "e": "(particle)", "w": "㗎" },
+        { "c": "啦", "jp": "laa1", "e": "(particle)", "w": "啦" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 10,
+      "tokens": [
+        { "c": "冇幾耐", "jp": "mou5 gei2 noi6", "e": "not long after", "w": "冇幾耐" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "果然", "jp": "gwo2 jin4", "e": "sure enough", "w": "果然" },
+        { "c": "開始", "jp": "hoi1 ci2", "e": "start to", "w": "開始" },
+        { "c": "唔", "jp": "m4", "e": "not", "w": "唔" },
+        { "c": "舒服", "jp": "syu1 fuk6", "e": "feel well", "w": "舒服" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 11,
+      "tokens": [
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "細細聲", "jp": "sai3 sai3 seng1", "e": "softly; in a whisper", "w": "細細聲" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "我", "jp": "ngo5", "e": "my", "w": "我" },
+        { "c": "個", "jp": "go3", "e": "(classifier)", "w": "個" },
+        { "c": "肚", "jp": "tou5", "e": "tummy", "w": "肚" },
+        { "c": "好", "jp": "hou2", "e": "very", "w": "好" },
+        { "c": "痛", "jp": "tung3", "e": "sore; hurting", "w": "痛" },
+        { "c": "呀", "jp": "aa3", "e": "(particle)", "w": "呀" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 12,
+      "tokens": [
+        { "c": "媽咪", "jp": "maa1 mi4", "e": "mama", "w": "媽咪" },
+        { "c": "預", "jp": "jyu6", "e": "expect", "w": "預" },
+        { "c": "咗", "jp": "zo2", "e": "(completed)", "w": "咗" },
+        { "c": "會", "jp": "wui5", "e": "would", "w": "會" },
+        { "c": "噉樣", "jp": "gam2 joeng2", "e": "like this", "w": "噉樣" },
+        { "c": "嘅", "jp": "ge3", "e": "(emphasis)", "w": "嘅" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "正", "jp": "zing3", "e": "currently", "w": "正" },
+        { "c": "受到", "jp": "sau6 dou3", "e": "receiving", "w": "受到" },
+        { "c": "生果", "jp": "saang1 gwo2", "e": "fruit", "w": "生果" },
+        { "c": "嘅", "jp": "ge3", "e": "(possessive)", "w": "嘅" },
+        { "c": "懲罰", "jp": "cing4 fat6", "e": "punishment", "w": "懲罰" },
+        { "c": "！", "jp": "", "e": "" }
+      ]
+    },
+    {
+      "sent": 13,
+      "tokens": [
+        { "c": "後來", "jp": "hau6 loi4", "e": "later", "w": "後來" },
+        { "c": "，", "jp": "", "e": "" },
+        { "c": "拉希姆", "jp": "laai1 hei1 mou5", "e": "Rahim", "w": "拉希姆" },
+        { "c": "同", "jp": "tung4", "e": "to", "w": "同" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "us", "w": "我哋" },
+        { "c": "道歉", "jp": "dou6 hip3", "e": "apologize", "w": "道歉" },
+        { "c": "話", "jp": "waa6", "e": "say", "w": "話" },
+        { "c": "：", "jp": "", "e": "" },
+        { "c": "「", "jp": "", "e": "" },
+        { "c": "我", "jp": "ngo5", "e": "I", "w": "我" },
+        { "c": "以後", "jp": "ji5 hau6", "e": "in the future", "w": "以後" },
+        { "c": "唔", "jp": "m4", "e": "not", "w": "唔" },
+        { "c": "會", "jp": "wui5", "e": "will", "w": "會" },
+        { "c": "再", "jp": "zoi3", "e": "again", "w": "再" },
+        { "c": "咁", "jp": "gam3", "e": "so", "w": "咁" },
+        { "c": "貪心", "jp": "taam1 sam1", "e": "greedy", "w": "貪心" },
+        { "c": "㗎", "jp": "gaa3", "e": "(particle)", "w": "㗎" },
+        { "c": "喇", "jp": "laa3", "e": "(particle)", "w": "喇" },
+        { "c": "。", "jp": "", "e": "" },
+        { "c": "」", "jp": "", "e": "" },
+        { "c": "我哋", "jp": "ngo5 dei6", "e": "we", "w": "我哋" },
+        { "c": "全部", "jp": "cyun4 bou6", "e": "all", "w": "全部" },
+        { "c": "人", "jp": "jan4", "e": "people", "w": "人" },
+        { "c": "都", "jp": "dou1", "e": "all", "w": "都" },
+        { "c": "相信", "jp": "soeng1 seon3", "e": "believe", "w": "相信" },
+        { "c": "佢", "jp": "keoi5", "e": "him", "w": "佢" },
+        { "c": "。", "jp": "", "e": "" }
+      ]
+    }
+  ]
+}
